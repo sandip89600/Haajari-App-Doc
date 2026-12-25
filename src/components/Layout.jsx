@@ -252,7 +252,7 @@ const Layout = ({ children }) => {
                 </form>
                 {subscribed && (
                   <p className="text-xs text-brand-orange font-medium animate-pulse">
-                    Thanks! You're on our early access list.
+                    Thanks! You&apos;re subscribed to Haajari Manager updates.
                   </p>
                 )}
               </div>
@@ -344,7 +344,7 @@ const Layout = ({ children }) => {
           {/* Bottom Copyright */}
           <div className="pt-8 border-t border-white/10 flex flex-col md:flex-row items-center justify-between text-xs text-slate-500 gap-4">
             <div>
-              &copy; {new Date().getFullYear()} Haajari App. All rights reserved.
+              &copy; {new Date().getFullYear()} Haajari Manager. All rights reserved.
             </div>
             <div className="flex items-center gap-1.5 font-medium">
               <span>Powered by</span>

@@ -100,7 +100,25 @@ const TermsConditions = () => {
       title: 'Data Privacy',
       content: (
         <p className="text-slate-600 dark:text-slate-300 leading-relaxed text-sm">
-          Your use of the Haajari App is also governed by our <Link to="/privacy" className="text-brand-orange underline">Privacy Policy</Link>. Please review the Privacy Policy to understand our practices.
+          Your use of Haajari Manager is also governed by our <Link to="/privacy" className="text-brand-orange underline">Privacy Policy</Link> (India DPDP Act 2023 &amp; Google Play compliant). Please review the Privacy Policy to understand our practices.
+        </p>
+      )
+    },
+    {
+      num: '11',
+      title: 'Subscriptions, Billing & Cancellations',
+      content: (
+        <p className="text-slate-600 dark:text-slate-300 leading-relaxed text-sm">
+          Haajari Manager offers a Free tier alongside paid commercial plans (Starter, Pro, Business, and Enterprise) billed on 3-month, yearly, or custom cycles via Google Play Billing and Razorpay. You may cancel a paid subscription anytime in <em>Settings &gt; Subscription</em> or Google Play Subscriptions; paid access remains active until the end of the current billing cycle before reverting to the Free plan.
+        </p>
+      )
+    },
+    {
+      num: '12',
+      title: 'Eligibility & Contact',
+      content: (
+        <p className="text-slate-600 dark:text-slate-300 leading-relaxed text-sm">
+          Haajari Manager is intended for business and workforce users aged 18 years and older. For questions, billing support, or grievance redressal, contact <strong>Sandeep Pandit</strong> at <a href="mailto:info.haajariapp@gmail.com" className="text-brand-orange underline">info.haajariapp@gmail.com</a> or <a href="tel:+917057942248" className="text-brand-orange underline">+91 70579 42248</a>.
         </p>
       )
     }

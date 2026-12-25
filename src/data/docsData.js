@@ -34,31 +34,28 @@ Welcome to Haajari App! Getting started takes less than two minutes. Follow this
       {
         id: "how-to-login",
         title: "How to Login",
-        summary: "Access your account using secure OTP login or passwords.",
+        summary: "Access your account using Firebase OTP, Google Sign-In, Password, or Biometric Lock.",
         readTime: "2 min read",
-        lastUpdated: "July 5, 2026",
+        lastUpdated: "December 1, 2026",
         content: `
-# How to Login to Haajari App
+# How to Login to Haajari Manager
 
-Accessing your workforce dashboard is simple. We support secure passwordless login for ease of use on busy sites.
+Accessing your workforce dashboard is fast and secure. Haajari Manager supports multiple sign-in methods:
 
-### Standard OTP Login (Recommended)
-
-1. Open the Haajari App.
+### 1. Mobile OTP Login (Firebase Auth)
+1. Open the Haajari Manager app.
 2. Enter your registered **10-digit Mobile Number**.
-3. Tap **Request OTP**.
-4. Enter the **6-digit verification code** sent to your phone.
-5. You'll be automatically logged in to your active workspace.
+3. Tap **Request OTP** and enter the **6-digit verification code** sent via SMS.
 
-### Password Login
+### 2. Google Sign-In
+- Tap **Continue with Google** on the login screen to sign in with your linked Google account.
 
-If you have configured a password in your Profile Settings:
-1. Tap **Login with Password** on the login screen.
-2. Enter your mobile number/email and your password.
-3. Tap **Sign In**.
+### 3. Username / Email & Password + Biometric Lock
+- Sign in with your registered email or username and password.
+- Once enabled in **Settings > Security**, you can unlock the app instantly with **On-Device Biometric Login** (Fingerprint / Face ID).
 
 > [!WARNING]
-> Never share your OTP code with anyone, including individuals claiming to represent Haajari App Support.
+> Never share your OTP code with anyone, including individuals claiming to represent Haajari Manager Support.
 `
       },
       {
@@ -148,22 +145,20 @@ You can also submit a deletion request online at [/delete-account](/delete-accou
       },
       {
         id: "two-factor-authentication",
-        title: "Two-Factor Authentication",
-        summary: "Secure your financial data with an extra layer of protection.",
+        title: "Biometric Lock & Device Security",
+        summary: "Protect your account with on-device biometrics, OTP verification, and new-device alerts.",
         readTime: "3 min read",
-        lastUpdated: "June 20, 2026",
+        lastUpdated: "December 1, 2026",
         content: `
-# Two-Factor Authentication (2FA)
+# Biometric Lock & Device Security
 
-Add an extra layer of security to your payroll dashboards.
+Add extra layers of protection to your payroll and site records:
 
-### Enabling 2FA
-1. Go to **Settings** -> **Security**.
-2. Toggle **Two-Factor Authentication**.
-3. Select your verification method:
-   - **SMS OTP**: Sent to your mobile phone.
-   - **Authenticator App** (Google Authenticator): Scan the QR code to set up.
-4. Save the backup recovery codes in a safe place.
+### Security Features in Haajari Manager
+1. Go to **Settings > Security & Privacy**.
+2. **On-Device Biometric Login**: Enable Fingerprint or Face ID unlock (biometric data stays strictly on your device).
+3. **OTP Verification**: Require mobile OTP verification for sensitive account actions.
+4. **Device Management & New-Device Alerts**: View active sessions in **Device Management** and receive real-time security alert modals whenever a new device logs into your account.
 `
       }
     ]
@@ -176,50 +171,46 @@ Add an extra layer of security to your payroll dashboards.
       {
         id: "mark-attendance",
         title: "Mark Attendance",
-        summary: "How to check workers in/out, set half days, and add photo verification.",
+        summary: "How to mark Present, Absent, Half-Day, Overtime, and foreground GPS verification.",
         readTime: "3 min read",
-        lastUpdated: "July 6, 2026",
+        lastUpdated: "December 1, 2026",
         content: `
 # How to Mark Attendance
 
-Marking daily attendance is the core feature of Haajari App. Supervisors can record attendance in seconds.
+Marking daily attendance is the core feature of Haajari Manager. Contractors and Supervisors can record attendance in seconds from the **Dashboard** or **Monthly Grid**.
 
 ### Quick Attendance Marking
 
-1. Open the app and select your **Active Site**.
-2. Tap the **Mark Attendance** tab.
-3. You will see a list of workers assigned to this site.
-4. For each worker, choose status:
-   * **Present (P)**: Green icon. Worker was present for the full shift.
-   * **Absent (A)**: Red icon. Worker was not present.
-   * **Half Day (HD)**: Yellow icon. Marks half shift.
-   * **Overtime (OT)**: Add overtime hours if applicable.
-5. Tap **Submit Attendance** at the bottom.
+1. Open the app and select your **Active Site** from the **Dashboard** (first tab in the 5-tab Floating Pill bar).
+2. Open the daily attendance list or switch to the **Monthly Spreadsheet Grid**.
+3. For each worker, choose their status:
+   * **Present (P)**: Full shift attendance.
+   * **Absent (A)**: Not present on site.
+   * **Half Day (HD)**: Marks half shift (50% daily wage).
+   * **Overtime (OT)**: Record overtime hours/shifts if applicable.
+4. Tap **Save / Submit** to sync in real time via Socket.IO.
 
 > [!IMPORTANT]
-> If Photo Verification is enabled for the site, you will be prompted to take a selfie/photo of the worker at the site before submission.
+> When GPS Attendance is enabled on Pro/Business plans, foreground GPS location is captured only when you tap to mark attendance—never in the background.
 `
       },
       {
         id: "edit-attendance",
         title: "Edit Attendance",
-        summary: "Correct mistakes in past attendance sheets.",
+        summary: "Correct mistakes in past attendance sheets from the Monthly Grid.",
         readTime: "2 min read",
-        lastUpdated: "July 4, 2026",
+        lastUpdated: "December 1, 2026",
         content: `
 # Editing Past Attendance
 
-Mistakes happen. Haajari App allows you to correct attendance for past dates within the permitted lock window.
+Mistakes happen. Haajari Manager allows authorized users to update past attendance records directly from the **Attendance** screen or **Monthly Grid**.
 
 ### Correction Steps:
-1. Tap the **History** tab in the bottom menu.
-2. Select the date from the calendar calendar.
-3. Find the worker whose status needs modification.
-4. Change the selection (e.g., from Absent to Present).
-5. Add a brief reason for change (e.g., "Late arrival approved").
-6. Click **Update Sheet**.
+1. Open the **Dashboard** or **Attendance** view and select the target site.
+2. Select the date from the calendar or tap the cell in the **Monthly Grid**.
+3. Update the worker's status (e.g., from Absent to Present or Half-Day) and save.
 
-*Note: Only users with Contractor permissions can edit attendance beyond 3 days old.*
+*Note: Supervisors follow the permissions configured by the Contractor for editing past dates.*
 `
       },
       {
@@ -294,20 +285,19 @@ Get a bird's eye view of worker engagement.
       {
         id: "export-attendance",
         title: "Export Attendance Reports",
-        summary: "Download attendance sheets as PDF or Excel spreadsheets.",
+        summary: "Download attendance sheets as PDF, CSV/Excel, or Print HTML.",
         readTime: "3 min read",
-        lastUpdated: "June 18, 2026",
+        lastUpdated: "December 1, 2026",
         content: `
 # Exporting Attendance Reports
 
-Need data offline? You can export clean reports in seconds.
+Need to save or share attendance records? Export clean, audit-ready reports in seconds.
 
 ### Exporting:
-1. Navigate to **Reports**.
-2. Choose **Attendance Sheet**.
-3. Select date range (e.g., "This Month", "Last Month", or "Custom").
-4. Choose file format: **PDF** (ready for printing) or **Excel** (for raw numbers).
-5. Tap **Export & Share** to send directly via WhatsApp, email, or download.
+1. Navigate to **Payroll** (Summary) or **Reports** inside **Site Control**.
+2. Choose **Attendance Sheet** and select your date range (e.g., "This Month", "Last Month", or "Custom").
+3. Choose your format: **Attendance PDF** (ready for printing), **CSV / Excel**, or **Print HTML**.
+4. Tap **Export & Share** to send directly via WhatsApp, email, or save to your device.
 `
       }
     ]
@@ -662,36 +652,36 @@ Make payroll handovers easy.
     articles: [
       {
         id: "ai-chat",
-        title: "AI Chat Assistant",
-        summary: "How to chat with Haajari AI to query attendance details.",
+        title: "Ask HAI (AI Chat Assistant)",
+        summary: "Chat with Ask HAI (powered by Groq & Gemini AI) to query attendance, wages, and sites.",
         readTime: "3 min read",
-        lastUpdated: "July 1, 2026",
+        lastUpdated: "December 1, 2026",
         content: `
-# Haajari AI Chat Assistant
+# Ask HAI — Construction AI Assistant
 
-Haajari App features an advanced AI system that understands construction terms and worker queries.
+Haajari Manager includes **Ask HAI**, a RAG-powered AI assistant built with **Groq** and **Google Gemini AI** that understands construction workflows and worker queries.
 
-### Things you can ask Haajari AI:
+### Things you can ask HAI:
 - *"Who was absent yesterday at the central site?"*
-- *"Calculate the total outstanding salary for Rajan this month."*
-- *"Which site has the lowest attendance rate this week?"*
+- *"Rajan ka is mahine ka total peshgi aur net salary kitna hai?"*
+- *"Which site has pending material requests today?"*
 
-Just open the **AI Assistant** tab and start typing in your regional language.
+Open **Ask HAI** from your Dashboard and type or speak in **English, Hindi, Hinglish, or Marathi**.
 `
       },
       {
         id: "voice-assistant",
-        title: "Voice Assistant Integration",
-        summary: "Ask questions out loud in regional languages.",
+        title: "Voice Queries in Regional Languages",
+        summary: "Speak naturally to Ask HAI in English, Hindi, Hinglish, or Marathi.",
         readTime: "2 min read",
-        lastUpdated: "June 28, 2026",
+        lastUpdated: "December 1, 2026",
         content: `
-# Voice Assistant
+# Voice Queries with Ask HAI
 
-No typing required. Tap the microphone icon, speak, and let the AI process calculations.
+No typing required. Tap the microphone icon in **Ask HAI**, speak your question, and get instant answers powered by **Sarvam AI**, **Groq**, and **Google Gemini AI**.
 
-- Available in Hindi, English, Marathi, Telugu, and more.
-- Perfect for contractors on the move.
+- Understands **English, Hindi, Hinglish, and Marathi** voice queries.
+- The full app interface is also localized across **23 Indian languages**.
 `
       },
       {
@@ -780,17 +770,17 @@ Stay updated with real-time activities.
       },
       {
         id: "whatsapp-notifications",
-        title: "WhatsApp Alerts Integration",
-        summary: "Send daily attendance and payslip notifications via WhatsApp.",
-        readTime: "3 min read",
-        lastUpdated: "June 28, 2026",
+        title: "WhatsApp Sharing & Priority Support",
+        summary: "Share PDF salary slips, reports, and connect with WhatsApp support directly from the app.",
+        readTime: "2 min read",
+        lastUpdated: "December 1, 2026",
         content: `
-# WhatsApp Alerts
+# WhatsApp Sharing & Support
 
-Send PDF reports and payroll sheets directly to your workers or clients on WhatsApp.
+Share Attendance PDFs, Salary Slips, and Payment Summaries directly with workers, supervisors, or clients via WhatsApp.
 
-- Enable **WhatsApp Integration** in settings.
-- The app will automatically send a summary text to the contractor every evening at 7:00 PM.
+- Tap **Export & Share** on any report or salary slip to send via WhatsApp.
+- Business and Enterprise subscribers also get **WhatsApp Priority Support** (+91 70579 42248) directly from **Settings > Support**.
 `
       },
       {
@@ -817,17 +807,17 @@ Receive weekly and monthly PDF invoices and reports automatically.
     articles: [
       {
         id: "daily-report",
-        title: "Daily Reports",
-        summary: "Overview of daily site metrics.",
+        title: "Daily Progress Reports (DPR)",
+        summary: "Submit and review daily site progress, photos, and workforce summaries.",
         readTime: "2 min read",
-        lastUpdated: "July 2, 2026",
+        lastUpdated: "December 1, 2026",
         content: `
-# Daily Reports
+# Daily Progress Reports (DPR)
 
-Get a daily summary of site operations.
+Get a structured daily summary of site operations inside **Site Control**.
 
-- Highlights: Total Present Count, Total Advances Paid, Weather/Photo updates.
-- Auto-sent to contractor daily.
+- Supervisors submit daily work progress, attendance counts, morning/evening site photos, and remarks.
+- Contractors receive push notifications and can review or approve DPRs from their dashboard.
 `
       },
       {
@@ -877,16 +867,17 @@ Generate clean, branded PDF pages.
       },
       {
         id: "export-excel",
-        title: "Export to Excel (.xlsx)",
-        summary: "Export raw attendance and salary spreadsheets for Excel.",
+        title: "Export to CSV / Excel",
+        summary: "Export attendance and payroll spreadsheets compatible with Excel.",
         readTime: "2 min read",
-        lastUpdated: "June 15, 2026",
+        lastUpdated: "December 1, 2026",
         content: `
-# Export to Excel
+# Export to CSV / Excel
 
-Load data directly into Tally, QuickBooks, or Microsoft Excel.
+Export structured attendance and wage data directly into spreadsheet format for Microsoft Excel or accounting tools.
 
-- Formatted tables with separate tabs for Attendance and Payouts.
+- Available on **Pro**, **Business**, and **Enterprise** plans.
+- Includes separate summaries for Attendance, Wages, and Peshgi deductions.
 `
       }
     ]
@@ -968,14 +959,14 @@ Share your referral code to unlock bonus Pro days (1 referral = 7 days, 2 = 14 d
         title: "How to Cancel Subscription",
         summary: "Cancel subscription and return to Free plan safely.",
         readTime: "2 min read",
-        lastUpdated: "June 20, 2026",
+        lastUpdated: "December 1, 2026",
         content: `
 # Canceling Subscription
 
 You can cancel anytime.
 
-- Tap **Settings** -> **Billing** -> **Cancel Subscription**.
-- Your premium access will continue until the end of the current billing cycle.
+- Tap **Settings** -> **Subscription** (or manage via **Google Play Store > Subscriptions**).
+- Your paid plan access will continue until the end of the current billing cycle, after which your account safely returns to the **Free** plan.
 `
       }
     ]

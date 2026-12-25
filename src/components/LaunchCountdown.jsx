@@ -108,10 +108,10 @@ const LaunchCountdown = ({ id = 'countdown' }) => {
 
           <h3 className="font-sans font-extrabold text-xl sm:text-2xl md:text-3xl text-white tracking-tight flex items-center justify-center gap-2">
             {timeLeft.isLive ? (
-              <span className="gradient-text">🎉 HAajari is Live!</span>
+              <span className="gradient-text">🎉 Haajari is Live!</span>
             ) : (
               <>
-                <span>HAajari Launches In</span>
+                <span>Haajari Launches In</span>
               </>
             )}
           </h3>
@@ -128,7 +128,7 @@ const LaunchCountdown = ({ id = 'countdown' }) => {
               Welcome to the Future of Construction Management
             </div>
             <p className="text-slate-300 text-sm sm:text-base max-w-lg mx-auto">
-              HAajari is officially live! Start managing your construction sites, workforce attendance, and payroll seamlessly today.
+              Haajari Manager is officially live on Google Play! Start managing your construction sites, workforce attendance, and payroll seamlessly today.
             </p>
             <div className="pt-4">
               <a

@@ -557,7 +557,7 @@ const Home = () => {
               animate={{ opacity: 1, y: 0 }}
               className="text-center text-sm text-brand-orange font-medium mt-4"
             >
-              🎉 You&rsquo;re on the list! We&rsquo;ll notify you as soon as we launch.
+              🎉 Subscribed! We&rsquo;ll send you Haajari Manager product updates and release notes.
             </motion.p>
           )}
         </motion.div>

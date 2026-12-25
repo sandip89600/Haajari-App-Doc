@@ -51,18 +51,18 @@ const PrivacyPolicy = () => {
     {
       id: 'dpdp-rights',
       num: '3',
-      title: "Your Rights Under India's DPDP Act (2023)",
+      title: "Your Data & Privacy Rights",
       content: (
         <div className="space-y-2">
           <p className="text-slate-600 dark:text-slate-300 leading-relaxed text-sm">
-            You have full control over your personal data under the Digital Personal Data Protection Act, 2023:
+            You have full control over your personal data inside Haajari Manager:
           </p>
           <ul className="list-disc pl-5 text-slate-600 dark:text-slate-300 text-sm space-y-1.5">
-            <li><strong>Access &amp; Portability:</strong> View, edit, and download your personal data anytime in <em>Settings &gt; Privacy &amp; Security &gt; Download My Personal Data (DPDP)</em>.</li>
+            <li><strong>Access &amp; Portability:</strong> View, edit, and download your personal data anytime in <em>Settings &gt; Privacy &amp; Security &gt; Download My Personal Data</em>.</li>
             <li><strong>Withdraw Consent:</strong> Manage or withdraw marketing and optional consents anytime in <em>Settings &gt; Privacy &amp; Security &gt; Manage Consents</em>.</li>
-            <li><strong>Delete Account &amp; Data:</strong> Permanently delete your account and all associated data in <em>Settings &gt; Delete Account</em>, or online at <Link to="/delete-account" className="text-brand-orange underline">/delete-account</Link>.</li>
+            <li><strong>Delete Account &amp; Data:</strong> Permanently delete your account and all associated data in <em>Settings &gt; Delete Account</em>, or see <Link to="/delete-account" className="text-brand-orange underline">/delete-account</Link>.</li>
             <li><strong>Age Requirement (18+):</strong> Haajari Manager is intended strictly for users aged 18 years and older. We do not knowingly collect personal data from minors.</li>
-            <li><strong>Data Fiduciary &amp; Grievance Officer:</strong> Haajari Manager (India) — Grievance Officer: <strong>Sandeep Pandit</strong> | Email: <a href="mailto:info.haajariapp@gmail.com" className="text-brand-orange underline">info.haajariapp@gmail.com</a> | Response SLA: Within 7 business days (max 30 days under DPDP Rules).</li>
+            <li><strong>Data Fiduciary &amp; Grievance Officer:</strong> Haajari Manager (India) — Grievance Officer: <strong>Sandeep Pandit</strong> | Email: <a href="mailto:info.haajariapp@gmail.com" className="text-brand-orange underline">info.haajariapp@gmail.com</a> | Response Time: Within 7 business days.</li>
           </ul>
         </div>
       )
@@ -73,7 +73,7 @@ const PrivacyPolicy = () => {
       title: 'Data Security, Retention & Cross-Border Processing',
       content: (
         <p className="text-slate-600 dark:text-slate-300 leading-relaxed text-sm">
-          All data is encrypted in transit via HTTPS/TLS, passwords are hashed with bcrypt, and tokens are stored in encrypted device storage (SecureStore). Cloud service providers (such as Google/Firebase, AWS, Cloudinary, Sentry, Resend, and Groq/Gemini) may process encrypted data outside India subject to strict security safeguards. In the event of any personal data breach, we will notify affected Data Principals and the Data Protection Board of India as required by law.
+          All data is encrypted in transit via HTTPS/TLS, passwords are stored using secure one-way hashing, and session tokens are stored in encrypted device storage. Cloud service providers (such as Google/Firebase, AWS, Cloudinary, Sentry, Resend, and Groq/Gemini) may process encrypted data outside India subject to strict security safeguards. In the event of any personal data breach, we will notify affected users and relevant authorities as required by applicable law.
         </p>
       )
     }
@@ -87,7 +87,7 @@ const PrivacyPolicy = () => {
     <div className="min-h-screen bg-slate-50 dark:bg-brand-navyDeep transition-colors duration-300 py-12 px-4 sm:px-6 lg:px-8">
       <Helmet>
         <title>Privacy Policy — Haajari Manager</title>
-        <meta name="description" content="Official Privacy Policy for Haajari Manager (v2026-12-01) — India DPDP Act 2023 & Google Play compliant." />
+        <meta name="description" content="Official Privacy Policy for Haajari Manager (v2026-12-01) — how we collect, protect, and manage your workforce data." />
       </Helmet>
 
       <div className="max-w-[900px] mx-auto">
@@ -125,12 +125,12 @@ const PrivacyPolicy = () => {
           </h1>
 
           <p className="text-sm text-slate-500 dark:text-slate-400">
-            Digital Personal Data Protection (DPDP) Act 2023 &amp; Google Play Compliant.
+            How Haajari Manager collects, uses, and protects your account and workforce data.
           </p>
 
           <div className="mt-6 pt-4 border-t border-slate-100 dark:border-slate-800/80 flex flex-wrap gap-4 text-xs font-semibold text-slate-400">
             <span>Version / Effective Date: 2026-12-01</span>
-            <span className="text-orange-500">DPDP Act 2023 Compliant</span>
+            <span className="text-orange-500">User Data Controls Included</span>
             <span>Grievance Officer: Sandeep Pandit</span>
           </div>
         </div>

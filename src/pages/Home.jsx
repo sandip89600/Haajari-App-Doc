@@ -45,13 +45,13 @@ const capabilities = [
     icon: HiCurrencyRupee,
     title: 'Payroll, Advances & Handovers',
     desc: 'Auto-calculate wages from attendance logs, track worker advances, log payment handovers with proof, and share PDF Salary Slips.',
-    tag: 'Zero Math Errors',
+    tag: 'Auto Wage Calc',
     color: 'bg-emerald-500/10 text-emerald-600 dark:text-emerald-400',
   },
   {
     icon: FaBrain,
     title: 'Ask HAI AI Assistant',
-    desc: 'RAG-powered assistant (Groq & Google Gemini AI) that answers attendance, advance, and site queries in English, Hindi, Hinglish, or Marathi.',
+    desc: 'Smart construction assistant (Groq & Google Gemini AI) that answers attendance, advance, and site queries in English, Hindi, Hinglish, or Marathi.',
     tag: 'Read-Only Safe',
     color: 'bg-purple-500/10 text-purple-600 dark:text-purple-400',
   },
@@ -64,8 +64,8 @@ const capabilities = [
   },
   {
     icon: HiShieldCheck,
-    title: '23 Languages & DPDP Security',
-    desc: 'Full app interface in 23 Indian languages, on-device biometric lock, new-device login alerts, and DPDP Act 2023 compliance.',
+    title: '23 Languages & Privacy Controls',
+    desc: 'Full app interface in 23 Indian languages, on-device biometric lock, new-device login alerts, and built-in data export & deletion controls.',
     tag: 'India Ready',
     color: 'bg-teal-500/10 text-teal-600 dark:text-teal-400',
   },
@@ -106,7 +106,7 @@ const roles = [
     headline: 'Transparent attendance, advances, and daily wage visibility.',
     points: [
       'Connect to any Contractor instantly via Scan QR or Unique ID',
-      'Check your own daily attendance (/my-attendance) anytime',
+      'Check your own daily attendance anytime',
       'View earned wages, advance deductions, and net payable balance',
       'Share site camera updates directly from your workspace',
     ],
@@ -177,7 +177,7 @@ const Home = () => {
               <div className="inline-flex items-center gap-2 px-4 py-1.5 rounded-full bg-white dark:bg-slate-800 border border-slate-200 dark:border-slate-700 shadow-sm text-xs font-bold text-slate-700 dark:text-slate-200">
                 <span className="w-2 h-2 rounded-full bg-emerald-500 animate-pulse" />
                 <span>Live on Google Play • v1.0.0</span>
-                <span className="text-brand-orange">• India DPDP Compliant</span>
+                <span className="text-brand-orange">• Built for Indian Sites</span>
               </div>
 
               <h1 className="font-sans font-extrabold text-4xl sm:text-5xl lg:text-6xl text-brand-navy dark:text-white tracking-tight leading-[1.08]">
@@ -243,7 +243,7 @@ const Home = () => {
                       />
                       <div>
                         <p className="text-xs font-bold leading-none">HaajariManager</p>
-                        <p className="text-[9px] text-slate-400 mt-0.5">Live Socket.IO Sync</p>
+                        <p className="text-[9px] text-slate-400 mt-0.5">Live Cloud Sync</p>
                       </div>
                     </div>
                     <span className="px-2 py-0.5 rounded-full bg-emerald-500/20 text-emerald-400 text-[9px] font-bold">
@@ -343,7 +343,7 @@ const Home = () => {
               Everything Built for <span className="gradient-text">Real Construction Sites</span>
             </h2>
             <p className="section-subheading mx-auto">
-              Every module inside Haajari Manager works together in real time over an online-first Socket.IO cloud architecture.
+              Every module inside Haajari Manager works together in real time over an online-first cloud architecture.
             </p>
           </motion.div>
 

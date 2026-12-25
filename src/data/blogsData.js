@@ -16,7 +16,7 @@ export const blogsData = [
     content: `
 # Meet Ask HAI: Your Construction AI Assistant
 
-Managing multiple construction sites means constantly checking attendance registers, worker advances, and daily expenses. **Ask HAI** brings RAG-powered AI directly into Haajari Manager using **Groq** and **Google Gemini AI**.
+Managing multiple construction sites means constantly checking attendance registers, worker advances, and daily expenses. **Ask HAI** brings smart AI directly into Haajari Manager using **Groq** and **Google Gemini AI**.
 
 ## Talk or Type in Your Language
 
@@ -48,7 +48,7 @@ Ask HAI operates strictly in **read-only mode**. It analyzes your live attendanc
     content: `
 # Preventing Proxy Attendance with Foreground GPS & Site Photos
 
-Labor costs make up a major share of every construction project. Haajari Manager eliminates buddy punching and register errors without invading background privacy.
+Labor costs make up a major share of every construction project. Haajari Manager helps reduce buddy punching and register errors without invading background privacy.
 
 ### 1. Foreground-Only GPS Verification
 Site geofences and GPS-verified attendance are captured **only when you tap** to mark attendance or set a site boundary — never tracked in the background.
@@ -57,7 +57,7 @@ Site geofences and GPS-verified attendance are captured **only when you tap** to
 Supervisors and Workers can capture GPS-stamped morning and evening progress photos inside **Site Control** and **Site Cam**.
 
 ### 3. QR & Unique ID Connections
-Workers connect directly to Contractors via **Scan QR** or **Unique ID**, so every worker can view their own attendance (/my-attendance) and wages transparently.
+Workers connect directly to Contractors via **Scan QR** or **Unique ID**, so every worker can view their own attendance and wages transparently.
 `,
     relatedPosts: ["introducing-haajari-ai", "paper-diaries-to-digital"]
   },
@@ -106,7 +106,7 @@ Supervisors can mark **Present (P)**, **Absent (A)**, **Half-Day (HD)**, and **O
     content: `
 # Inside Site Control: Everything Beyond Attendance
 
-Attendance is only half the story. **SiteDetailControlScreen** brings every daily site operation into a single hub:
+Attendance is only half the story. **Site Control** brings every daily site operation into a single hub:
 
 - **Daily Work & DPRs:** Assign daily tasks and submit Daily Progress Reports with remarks and approval.
 - **Materials Inventory:** Track stock-in, consumption, history, and material requests across sites.

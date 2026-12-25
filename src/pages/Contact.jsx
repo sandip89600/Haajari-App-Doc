@@ -136,7 +136,7 @@ const Contact = () => {
                     info.haajariapp@gmail.com
                   </a>
                   <p className="text-xs text-slate-500 dark:text-slate-400">
-                    Grievance Officer: Sandeep Pandit (SLA: 7 business days)
+                    Grievance Officer: Sandeep Pandit (Response within 7 business days)
                   </p>
                 </div>
 
@@ -184,7 +184,7 @@ const Contact = () => {
                 <h4 className="text-xs font-bold text-slate-400 uppercase tracking-wider">Connect With Us</h4>
                 <p className="text-xs text-slate-500 dark:text-slate-400 mt-0.5 flex items-center gap-1">
                   <HiShieldCheck className="w-4 h-4 text-emerald-500" />
-                  <span>India DPDP Act 2023 Compliant</span>
+                  <span>User Privacy &amp; Data Controls</span>
                 </p>
               </div>
               <div className="flex items-center gap-3">

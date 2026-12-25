@@ -91,13 +91,13 @@ const HelpCenter = () => {
       const text = children[0]?.props?.children || '';
       let alertClass = "border-brand-orange bg-brand-orange/5 dark:bg-brand-orange/10";
       
-      if (text.toString().includes('[!IMPORTANT]') || text.toString().includes('IMPORTANT')) {
-        alertClass = "border-red-500 bg-red-55/50 dark:bg-red-950/20";
-      } else if (text.toString().includes('[!WARNING]') || text.toString().includes('WARNING')) {
-        alertClass = "border-amber-500 bg-amber-55/50 dark:bg-amber-950/20";
-      } else if (text.toString().includes('[!TIP]') || text.toString().includes('TIP')) {
-        alertClass = "border-green-500 bg-green-55/50 dark:bg-green-950/20";
-      } else if (text.toString().includes('[!CAUTION]') || text.toString().includes('CAUTION')) {
+      if (text.toString().includes('[!IMPORTANT]') || text.toString().includes('Important:')) {
+        alertClass = "border-red-500 bg-red-50/60 dark:bg-red-950/20";
+      } else if (text.toString().includes('[!WARNING]') || text.toString().includes('Warning:')) {
+        alertClass = "border-amber-500 bg-amber-50/60 dark:bg-amber-950/20";
+      } else if (text.toString().includes('[!TIP]') || text.toString().includes('Tip:')) {
+        alertClass = "border-green-500 bg-green-50/60 dark:bg-green-950/20";
+      } else if (text.toString().includes('[!CAUTION]') || text.toString().includes('Caution:')) {
         alertClass = "border-red-600 bg-red-100/30 dark:bg-red-950/40";
       }
 

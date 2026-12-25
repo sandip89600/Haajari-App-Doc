@@ -7,28 +7,27 @@ export const docsData = [
       {
         id: "how-to-sign-up",
         title: "How to Sign Up",
-        summary: "Learn how to register a new supervisor or contractor account on Haajari Manager.",
+        summary: "Learn how to register a Contractor, Supervisor, or Worker account on Haajari Manager.",
         readTime: "2 min read",
-        lastUpdated: "July 7, 2026",
+        lastUpdated: "December 1, 2026",
         content: `
 # How to Sign Up on Haajari Manager
 
-Welcome to Haajari Manager! Getting started takes less than two minutes. Follow this guide to set up your contractor or supervisor account.
+Welcome to Haajari Manager! Getting started takes less than two minutes. Follow this guide to set up your Contractor, Supervisor, or Worker account.
 
 ### Step-by-Step Registration
 
 1. **Download the App**: Install Haajari Manager directly from the [Google Play Store](https://play.google.com/store/apps/details?id=com.haajari.app).
 2. **Open the App**: Tap the Haajari Manager icon on your device.
-3. **Select Language**: Choose your preferred language (English, Hindi, Marathi, Gujarati, etc.).
-4. **Enter Mobile Number**: Input your 10-digit mobile phone number.
-5. **Verify OTP**: You will receive a 6-digit One-Time Password via SMS. Enter it to verify your number.
-6. **Choose Your Role**:
-   * **Contractor/Builder**: Select this if you manage multiple construction sites and supervisors.
-   * **Supervisor**: Select this if you manage attendance on-site.
-7. **Complete Your Profile**: Input your full name, company name (optional), and email address.
+3. **Select Language**: Choose your preferred language from 23 Indian languages (English, Hindi, Marathi, Gujarati, etc.).
+4. **Sign In / Verify**: Enter your 10-digit mobile number for SMS OTP verification, or use **Continue with Google**.
+5. **Choose Your Role**:
+   * **Contractor / Builder**: Select this if you manage construction sites, supervisors, and worker payroll.
+   * **Site Supervisor**: Select this if you manage daily attendance, photos, and materials on-site.
+   * **Worker / Labour**: Select this if you want to connect via QR/Unique ID and view your own attendance, advances, and wages.
+6. **Complete Your Profile**: Enter your full name, company/firm name (optional), and email address.
 
-> [!TIP]
-> Keep your mobile number active, as all OTP verifications and WhatsApp summaries will be routed to this number.
+> **Tip:** Keep your mobile number active so you can receive OTP verifications and account security alerts.
 `
       },
       {
@@ -54,8 +53,7 @@ Accessing your workforce dashboard is fast and secure. Haajari Manager supports 
 - Sign in with your registered email or username and password.
 - Once enabled in **Settings > Security**, you can unlock the app instantly with **On-Device Biometric Login** (Fingerprint / Face ID).
 
-> [!WARNING]
-> Never share your OTP code with anyone, including individuals claiming to represent Haajari Manager Support.
+> **Warning:** Never share your OTP code with anyone, including individuals claiming to represent Haajari Manager Support.
 `
       },
       {
@@ -63,7 +61,7 @@ Accessing your workforce dashboard is fast and secure. Haajari Manager supports 
         title: "Forgot Password",
         summary: "Recover or reset your account password quickly.",
         readTime: "2 min read",
-        lastUpdated: "July 2, 2026",
+        lastUpdated: "December 1, 2026",
         content: `
 # Forgot Password
 
@@ -84,7 +82,7 @@ If you forgot your password, you can reset it instantly using OTP verification.
         title: "Change Password",
         summary: "Update your existing password for security.",
         readTime: "2 min read",
-        lastUpdated: "July 1, 2026",
+        lastUpdated: "December 1, 2026",
         content: `
 # Change Password
 
@@ -103,7 +101,7 @@ We recommend updating your password every 90 days to keep your workforce payroll
         title: "Update Profile",
         summary: "Edit your personal info, company name, and language settings.",
         readTime: "3 min read",
-        lastUpdated: "June 28, 2026",
+        lastUpdated: "December 1, 2026",
         content: `
 # Update Profile
 
@@ -130,17 +128,16 @@ Keep your information up to date to ensure accurate invoices and receipts.
         content: `
 # Delete Account
 
-> [!CAUTION]
-> Deleting your account is permanent. This action permanently erases your profile, company registry, sites, worker rosters, and attendance/salary logs.
+> **Caution:** Deleting your account is permanent. This action permanently erases your profile, company registry, sites, worker rosters, and attendance/salary logs.
 
 ### In-App Deletion:
 1. Open **Settings** from the menu or profile drawer.
 2. Tap **Delete Account**.
-3. Confirm in the **"Delete Account Permanently?"** modal (calls DELETE /api/auth/delete-account).
-4. Your local AsyncStorage and biometric SecureStore keys are cleared and you are logged out.
+3. Confirm in the **"Delete Account Permanently?"** prompt.
+4. Your local session and saved login/biometric preferences are cleared and you are logged out.
 
-### Web Deletion Request:
-You can also submit a deletion request online at [/delete-account](/delete-account) or email **info.haajariapp@gmail.com**.
+### Support-Assisted Deletion:
+You can also review deletion instructions at [/delete-account](/delete-account) or email **info.haajariapp@gmail.com** from your registered email.
 `
       },
       {
@@ -188,10 +185,9 @@ Marking daily attendance is the core feature of Haajari Manager. Contractors and
    * **Absent (A)**: Not present on site.
    * **Half Day (HD)**: Marks half shift (50% daily wage).
    * **Overtime (OT)**: Record overtime hours/shifts if applicable.
-4. Tap **Save / Submit** to sync in real time via Socket.IO.
+4. Tap **Save / Submit** to sync in real time across your team.
 
-> [!IMPORTANT]
-> When GPS Attendance is enabled on Pro/Business plans, foreground GPS location is captured only when you tap to mark attendance—never in the background.
+> **Important:** When GPS Attendance is enabled on Pro/Business plans, foreground GPS location is captured only when you tap to mark attendance—never in the background.
 `
       },
       {
@@ -218,7 +214,7 @@ Mistakes happen. Haajari Manager allows authorized users to update past attendan
         title: "Half Day Settings",
         summary: "Understand how half-days impact wages and reports.",
         readTime: "2 min read",
-        lastUpdated: "July 2, 2026",
+        lastUpdated: "December 1, 2026",
         content: `
 # Half Day Settings
 
@@ -235,7 +231,7 @@ Setting half days automatically adjusts the worker's daily wage by **50%**.
         title: "Overtime (OT)",
         summary: "Calculate hourly and shift-based overtime.",
         readTime: "3 min read",
-        lastUpdated: "June 30, 2026",
+        lastUpdated: "December 1, 2026",
         content: `
 # Overtime (OT)
 
@@ -256,7 +252,7 @@ Manage hours worked beyond standard shifts to compensate your workers fairly.
         title: "Attendance History",
         summary: "View daily, weekly, and monthly registers.",
         readTime: "2 min read",
-        lastUpdated: "June 25, 2026",
+        lastUpdated: "December 1, 2026",
         content: `
 # Attendance History
 
@@ -272,7 +268,7 @@ Keep track of historical attendance logs for compliance and auditing.
         title: "Monthly Summary",
         summary: "Review workforce presence trends and summaries.",
         readTime: "2 min read",
-        lastUpdated: "June 22, 2026",
+        lastUpdated: "December 1, 2026",
         content: `
 # Monthly Summary
 
@@ -312,7 +308,7 @@ Need to save or share attendance records? Export clean, audit-ready reports in s
         title: "Create Site",
         summary: "Step-by-step to register a new construction site project.",
         readTime: "2 min read",
-        lastUpdated: "July 3, 2026",
+        lastUpdated: "December 1, 2026",
         content: `
 # Creating a Construction Site
 
@@ -333,7 +329,7 @@ Organizing your work by site is crucial for tracking attendance, materials, and 
         title: "Add Supervisor",
         summary: "Delegate site management to supervisors with custom permissions.",
         readTime: "3 min read",
-        lastUpdated: "June 29, 2026",
+        lastUpdated: "December 1, 2026",
         content: `
 # Add Supervisor to Site
 
@@ -352,7 +348,7 @@ Contractors can delegate day-to-day attendance tracking to supervisors.
         title: "Assign Workers",
         summary: "Link workers to specific sites for easy check-ins.",
         readTime: "2 min read",
-        lastUpdated: "June 25, 2026",
+        lastUpdated: "December 1, 2026",
         content: `
 # Assign Workers to Site
 
@@ -370,7 +366,7 @@ Ensure that only active workers assigned to a specific site show up on the super
         title: "Daily Work Plan",
         summary: "Create checklist goals for supervisors and teams.",
         readTime: "3 min read",
-        lastUpdated: "June 20, 2026",
+        lastUpdated: "December 1, 2026",
         content: `
 # Daily Work Plan
 
@@ -386,7 +382,7 @@ Keep everyone aligned on project deliverables.
         title: "Voice Instructions",
         summary: "Send audio instructions to non-literate workers or supervisors.",
         readTime: "2 min read",
-        lastUpdated: "June 15, 2026",
+        lastUpdated: "December 1, 2026",
         content: `
 # Voice Instructions
 
@@ -400,9 +396,9 @@ In construction, clear communication is critical. Haajari supports direct audio 
       {
         id: "photo-verification",
         title: "Photo Verification",
-        summary: "Enable geolocation and facial snaps to eliminate proxy attendance.",
+        summary: "Enable geolocation and site photos to help reduce proxy attendance.",
         readTime: "3 min read",
-        lastUpdated: "June 10, 2026",
+        lastUpdated: "December 1, 2026",
         content: `
 # Photo Verification
 
@@ -420,7 +416,7 @@ Prevent 'buddy punching' and proxy attendance using real-time photo confirmation
         title: "Material Requests",
         summary: "Log site inventory demands and track approvals.",
         readTime: "3 min read",
-        lastUpdated: "June 05, 2026",
+        lastUpdated: "December 1, 2026",
         content: `
 # Material Requests
 
@@ -436,7 +432,7 @@ Log and manage cement, steel, bricks, and sand requirements.
         title: "Site Progress Tracker",
         summary: "Visualize project completion timelines.",
         readTime: "2 min read",
-        lastUpdated: "June 01, 2026",
+        lastUpdated: "December 1, 2026",
         content: `
 # Site Progress
 
@@ -459,7 +455,7 @@ Track milestones and project completion percentages.
         title: "Add Worker",
         summary: "Create new worker profiles with custom skills and contact details.",
         readTime: "2 min read",
-        lastUpdated: "July 2, 2026",
+        lastUpdated: "December 1, 2026",
         content: `
 # Onboarding a New Worker
 
@@ -479,7 +475,7 @@ Keep your employee records complete. Follow these steps to register workers.
         title: "Remove Worker",
         summary: "Remove workers from active rosters while keeping historic data.",
         readTime: "2 min read",
-        lastUpdated: "June 28, 2026",
+        lastUpdated: "December 1, 2026",
         content: `
 # Removing Workers
 
@@ -495,7 +491,7 @@ If a worker leaves your project, you can archive their profile.
         title: "Update Worker Details",
         summary: "Modify worker profile photos, phone numbers, and emergency contacts.",
         readTime: "2 min read",
-        lastUpdated: "June 25, 2026",
+        lastUpdated: "December 1, 2026",
         content: `
 # Updating Worker Profiles
 
@@ -512,7 +508,7 @@ Edit worker credentials easily.
         title: "Wage Settings",
         summary: "Configure daily rates, piece rates, or monthly salaries.",
         readTime: "3 min read",
-        lastUpdated: "June 22, 2026",
+        lastUpdated: "December 1, 2026",
         content: `
 # Wage Settings
 
@@ -528,7 +524,7 @@ Configure custom payout parameters for different types of workers.
         title: "Worker Profile Overview",
         summary: "Review worker contact info and emergency numbers.",
         readTime: "2 min read",
-        lastUpdated: "June 18, 2026",
+        lastUpdated: "December 1, 2026",
         content: `
 # Worker Profile
 
@@ -544,7 +540,7 @@ The worker profile card serves as the central hub for:
         title: "Worker History",
         summary: "Track past sites, attendance consistency, and past wages.",
         readTime: "3 min read",
-        lastUpdated: "June 15, 2026",
+        lastUpdated: "December 1, 2026",
         content: `
 # Worker History Logs
 
@@ -567,14 +563,14 @@ View historic performance metrics.
         title: "Salary Calculation",
         summary: "How daily wages, overtime, and advances calculate totals automatically.",
         readTime: "3 min read",
-        lastUpdated: "July 5, 2026",
+        lastUpdated: "December 1, 2026",
         content: `
 # Salary Calculation Engine
 
-Haajari Manager calculates wages in real-time, eliminating manual diary errors.
+Haajari Manager calculates wages in real time, helping reduce manual diary errors.
 
 ### The Formula:
-$$\\text{Total Payable} = (\\text{Days Worked} \\times \\text{Daily Rate}) + \\text{Overtime Pay} - \\text{Advance Payments}$$
+**Total Payable = (Days Worked × Daily Rate) + Overtime Pay - Advance Payments**
 
 ### How It Works:
 - Attendance registers automatically feed into the salary module.
@@ -587,7 +583,7 @@ $$\\text{Total Payable} = (\\text{Days Worked} \\times \\text{Daily Rate}) + \\t
         title: "Daily Rate Settings",
         summary: "Set default rates and override them for specific days.",
         readTime: "2 min read",
-        lastUpdated: "June 30, 2026",
+        lastUpdated: "December 1, 2026",
         content: `
 # Daily Rate Configuration
 
@@ -602,7 +598,7 @@ Assign specific daily values to skilled vs. unskilled workers.
         title: "Custom Wages & Advances",
         summary: "Log advances (kharchi) and custom payouts.",
         readTime: "2 min read",
-        lastUpdated: "June 27, 2026",
+        lastUpdated: "December 1, 2026",
         content: `
 # Custom Wages & Advances
 
@@ -618,7 +614,7 @@ Workers frequently require advance cash (kharchi). Haajari Manager handles this 
         title: "Payment History",
         summary: "Review paid amounts and outstanding balances.",
         readTime: "2 min read",
-        lastUpdated: "June 22, 2026",
+        lastUpdated: "December 1, 2026",
         content: `
 # Payment History
 
@@ -633,7 +629,7 @@ A transaction ledger for every worker.
         title: "Export Salary Report",
         summary: "Get payslips and PDF summaries for accountant records.",
         readTime: "3 min read",
-        lastUpdated: "June 18, 2026",
+        lastUpdated: "December 1, 2026",
         content: `
 # Exporting Salary Reports
 
@@ -659,7 +655,7 @@ Make payroll handovers easy.
         content: `
 # Ask HAI — Construction AI Assistant
 
-Haajari Manager includes **Ask HAI**, a RAG-powered AI assistant built with **Groq** and **Google Gemini AI** that understands construction workflows and worker queries.
+Haajari Manager includes **Ask HAI**, a smart AI assistant built with **Groq** and **Google Gemini AI** that understands construction workflows and worker queries.
 
 ### Things you can ask HAI:
 - *"Who was absent yesterday at the central site?"*
@@ -689,7 +685,7 @@ No typing required. Tap the microphone icon in **Ask HAI**, speak your question,
         title: "AI Limitations",
         summary: "Understand what queries the AI can and cannot handle.",
         readTime: "2 min read",
-        lastUpdated: "June 25, 2026",
+        lastUpdated: "December 1, 2026",
         content: `
 # AI Limitations
 
@@ -704,7 +700,7 @@ While our AI is advanced, it has boundaries:
         title: "AI Permissions Setup",
         summary: "Grant or restrict AI data indexing permissions.",
         readTime: "2 min read",
-        lastUpdated: "June 22, 2026",
+        lastUpdated: "December 1, 2026",
         content: `
 # AI Permissions
 
@@ -719,7 +715,7 @@ Control which datasets the AI can read.
         title: "AI Read-only Mode",
         summary: "Ensure AI only analyses data without modifying sheets.",
         readTime: "2 min read",
-        lastUpdated: "June 18, 2026",
+        lastUpdated: "December 1, 2026",
         content: `
 # AI Read-only Mode
 
@@ -731,7 +727,7 @@ By default, the AI operate in Read-Only Mode. It cannot delete worker profiles o
         title: "AI Data Privacy & Security",
         summary: "Learn how your private site data is secured.",
         readTime: "3 min read",
-        lastUpdated: "June 15, 2026",
+        lastUpdated: "December 1, 2026",
         content: `
 # AI Privacy
 
@@ -753,7 +749,7 @@ Your project details are secure.
         title: "Push Notifications",
         summary: "Set up mobile push notifications for instant alerts.",
         readTime: "2 min read",
-        lastUpdated: "July 1, 2026",
+        lastUpdated: "December 1, 2026",
         content: `
 # Push Notifications
 
@@ -788,7 +784,7 @@ Share Attendance PDFs, Salary Slips, and Payment Summaries directly with workers
         title: "Email Reports Configuration",
         summary: "Automate delivery of reports to your accounting inbox.",
         readTime: "2 min read",
-        lastUpdated: "June 25, 2026",
+        lastUpdated: "December 1, 2026",
         content: `
 # Email Notifications
 
@@ -825,7 +821,7 @@ Get a structured daily summary of site operations inside **Site Control**.
         title: "Weekly Reports",
         summary: "Weekly wage summaries and workforce analysis.",
         readTime: "2 min read",
-        lastUpdated: "June 29, 2026",
+        lastUpdated: "December 1, 2026",
         content: `
 # Weekly Reports
 
@@ -840,14 +836,14 @@ Analyze weekly spending.
         title: "Monthly Reports",
         summary: "Complete payroll overview for month-end reconciliation.",
         readTime: "3 min read",
-        lastUpdated: "June 25, 2026",
+        lastUpdated: "December 1, 2026",
         content: `
 # Monthly Reports
 
 The ultimate reconciliation document for your business.
 
 - Displays month-long grid for all active workers.
-- Includes total tax calculations, advance tallies, and final payments.
+- Includes daily wage totals, advance tallies, and net payable summaries.
 `
       },
       {
@@ -855,7 +851,7 @@ The ultimate reconciliation document for your business.
         title: "Export to PDF",
         summary: "Save files as printer-friendly PDF documents.",
         readTime: "2 min read",
-        lastUpdated: "June 20, 2026",
+        lastUpdated: "December 1, 2026",
         content: `
 # Export to PDF
 
@@ -981,7 +977,7 @@ You can cancel anytime.
         title: "App Not Opening",
         summary: "Steps to fix crash on launch or loading freezes.",
         readTime: "2 min read",
-        lastUpdated: "July 5, 2026",
+        lastUpdated: "December 1, 2026",
         content: `
 # App Not Opening Troubleshooting
 
@@ -1001,7 +997,7 @@ If the app freezes on the splash screen, follow these fixes:
         content: `
 # Online-First Architecture
 
-Haajari Manager uses a clean **online-first architecture** powered by **Socket.IO** for instant real-time updates across Contractors, Supervisors, and Workers.
+Haajari Manager uses a clean **online-first architecture** with live cloud sync for instant real-time updates across Contractors, Supervisors, and Workers.
 
 - An active internet connection (mobile data or Wi-Fi) is required to mark attendance, upload site photos, and sync payroll.
 - Changes made by a Supervisor appear immediately on the Contractor's dashboard.
@@ -1012,7 +1008,7 @@ Haajari Manager uses a clean **online-first architecture** powered by **Socket.I
         title: "Data Sync Issues",
         summary: "Forces updates when cloud is not in sync.",
         readTime: "2 min read",
-        lastUpdated: "June 28, 2026",
+        lastUpdated: "December 1, 2026",
         content: `
 # Data Sync Issues
 
@@ -1026,7 +1022,7 @@ If sheets aren't updating:
         title: "Attendance Not Saving",
         summary: "Resolutions for submission failure warnings.",
         readTime: "2 min read",
-        lastUpdated: "June 25, 2026",
+        lastUpdated: "December 1, 2026",
         content: `
 # Attendance Not Saving
 
@@ -1040,7 +1036,7 @@ If you get save errors:
         title: "Login Errors",
         summary: "Resolving incorrect OTP or registration locks.",
         readTime: "2 min read",
-        lastUpdated: "June 22, 2026",
+        lastUpdated: "December 1, 2026",
         content: `
 # Login Errors
 
@@ -1054,7 +1050,7 @@ Common issues:
         title: "Camera Permission Details",
         summary: "How to grant camera permissions for photo verify.",
         readTime: "2 min read",
-        lastUpdated: "June 18, 2026",
+        lastUpdated: "December 1, 2026",
         content: `
 # Camera Permission Setup
 
@@ -1069,7 +1065,7 @@ Photo verification requires camera access.
         title: "Microphone Permission Details",
         summary: "Setting up mic access for voice notes and AI.",
         readTime: "2 min read",
-        lastUpdated: "June 15, 2026",
+        lastUpdated: "December 1, 2026",
         content: `
 # Microphone Permission
 

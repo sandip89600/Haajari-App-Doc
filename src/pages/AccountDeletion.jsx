@@ -29,7 +29,7 @@ const AccountDeletion = () => {
         <title>Account Deletion Information — Haajari Manager</title>
         <meta
           name="description"
-          content="Information on how to permanently delete your Haajari Manager account and personal data under India DPDP Act 2023 and Google Play Data Safety guidelines."
+          content="Information on how to permanently delete your Haajari Manager account and personal data under our Privacy Policy and Google Play Data Safety guidelines."
         />
       </Helmet>
 
@@ -71,7 +71,7 @@ const AccountDeletion = () => {
           </h1>
 
           <p className="text-slate-600 dark:text-slate-300 text-sm leading-relaxed">
-            In compliance with India&apos;s <strong>Digital Personal Data Protection (DPDP) Act, 2023</strong> and <strong>Google Play Data Safety</strong> requirements, you have full control to permanently delete your Haajari Manager account and associated personal data at any time.
+            In line with our <strong>Privacy Policy</strong> and <strong>Google Play Data Safety</strong> guidelines, you have full control to permanently delete your Haajari Manager account and associated personal data at any time.
           </p>
         </motion.div>
 
@@ -98,7 +98,7 @@ const AccountDeletion = () => {
               <li>Open the <strong>Haajari Manager</strong> mobile app and log in to your account.</li>
               <li>Go to <strong>Settings &rarr; Delete Account</strong>.</li>
               <li>Review the warning and tap <strong>&ldquo;Delete Account Permanently?&rdquo;</strong> to confirm.</li>
-              <li>Your account, active sessions, tokens, and biometric SecureStore keys are cleared immediately.</li>
+              <li>Your account, active sessions, and saved login/biometric preferences are cleared immediately.</li>
             </ol>
           </motion.div>
 
@@ -174,7 +174,7 @@ const AccountDeletion = () => {
               <ul className="list-disc pl-5 text-xs sm:text-sm text-slate-600 dark:text-slate-300 space-y-1.5">
                 <li>Once confirmed, deletion is <strong>permanent and irreversible</strong>.</li>
                 <li>Minimal billing/invoice audit records may be retained only where required by Indian tax or statutory law.</li>
-                <li>Want to keep a copy first? Export your personal data in <em>Settings &gt; Privacy &amp; Security &gt; Download My Personal Data (DPDP)</em> before deleting.</li>
+                <li>Want to keep a copy first? Export your personal data in <em>Settings &gt; Privacy &amp; Security &gt; Download My Personal Data</em> before deleting.</li>
               </ul>
             </div>
           </div>

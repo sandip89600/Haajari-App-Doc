@@ -24,7 +24,7 @@ export const faqData = [
     answer: "New accounts receive a 30-day free trial. Plans include Free (₹0 forever: 5 Labour, 1 Site), Starter (₹199/3 mo or ₹599/yr), Pro (₹499/3 mo or ₹1,499/yr), Business (₹999/3 mo or ₹2,999/yr), and Enterprise (₹7,999 custom). Payments are handled via Google Play Billing and Razorpay."
   },
   {
-    question: "How do I download my data or delete my account (DPDP Act 2023)?",
-    answer: "Go to Settings > Privacy & Security > Download My Personal Data (DPDP) to export your data, or Settings > Delete Account to permanently delete your account. You can also submit a request at /delete-account or email info.haajariapp@gmail.com."
+    question: "How do I download my data or delete my account?",
+    answer: "Go to Settings > Privacy & Security > Download My Personal Data to export your data, or Settings > Delete Account to permanently delete your account. See /delete-account for full details or email info.haajariapp@gmail.com."
   }
 ];

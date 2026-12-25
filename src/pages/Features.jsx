@@ -33,7 +33,7 @@ const features = [
       'Present, Absent, Half-Day & Overtime tracking',
       'Monthly spreadsheet attendance grid view',
       'Foreground GPS-verified site check-in',
-      'Worker self-view (/my-attendance)',
+      'Worker self-view for daily attendance',
     ],
     accent: true,
   },
@@ -84,11 +84,11 @@ const features = [
     icon: FaBrain,
     title: 'Ask HAI (AI Assistant)',
     description:
-      'RAG-powered construction AI assistant built with Groq & Google Gemini AI. Query attendance, wages, payments, and site progress naturally in English, Hindi, Hinglish, or Marathi.',
+      'Smart construction AI assistant built with Groq & Google Gemini AI. Query attendance, wages, payments, and site progress naturally in English, Hindi, Hinglish, or Marathi.',
     bullets: [
       'Understands English, Hindi, Hinglish & Marathi',
       'Instant wage, advance & attendance queries',
-      'Voice command processing (/voice/process)',
+      'Voice command processing in regional languages',
       'Read-only safety — never alters registers without approval',
     ],
     accent: true,
@@ -102,7 +102,7 @@ const features = [
     bullets: [
       'Full UI localized in 23 Indian languages',
       'Voice notes in site Instructions & Ask HAI (Sarvam AI)',
-      'Real-time Socket.IO updates & Expo push alerts',
+      'Real-time cloud updates & mobile push alerts',
     ],
     accent: false,
   },
@@ -123,14 +123,14 @@ const features = [
   {
     category: 'security',
     icon: HiCamera,
-    title: 'Site Photos, Biometric & DPDP Security',
+    title: 'Site Photos, Biometric & Privacy Controls',
     description:
-      'Capture GPS-stamped morning & evening site photos, secure your account with on-device biometric lock and new-device login alerts, and stay compliant with India’s DPDP Act 2023.',
+      'Capture GPS-stamped morning & evening site photos, secure your account with on-device biometric lock and new-device login alerts, and manage your personal data export and consent settings anytime.',
     bullets: [
       'Morning & evening site progress photo logs',
       'On-device biometric lock & device management',
       'Real-time new-device security alert modals',
-      'DPDP Act 2023 data export & consent controls',
+      'Personal data export & consent controls',
     ],
     accent: false,
   },

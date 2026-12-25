@@ -8,7 +8,7 @@ const About = () => {
     {
       id: 'fraud',
       title: 'Attendance Fraud',
-      description: 'Foreground GPS geofencing combined with morning & evening site photo logs eliminate proxy attendance and buddy punching.',
+      description: 'Foreground GPS geofencing combined with morning & evening site photo logs help reduce proxy attendance and buddy punching.',
       icon: HiShieldCheck
     },
     {
@@ -42,13 +42,13 @@ const About = () => {
       quarter: 'Phase 3',
       status: 'Live',
       title: 'Ask HAI AI (Groq & Gemini) + 23 Languages',
-      description: 'Added RAG-powered Ask HAI assistant with voice entry in Hindi, Hinglish, Marathi, and English, plus full localization across 23 Indian languages.'
+      description: 'Added Ask HAI assistant with voice entry in Hindi, Hinglish, Marathi, and English, plus full localization across 23 Indian languages.'
     },
     {
       quarter: 'Phase 4',
       status: 'Live',
-      title: 'DPDP Act 2023 Compliance & Biometric Security',
-      description: 'Implemented on-device biometric lock, new-device login security alerts, consent controls, and one-tap DPDP personal data export.'
+      title: 'Privacy Controls & Biometric Security',
+      description: 'Implemented on-device biometric lock, new-device login security alerts, consent controls, and one-tap personal data export.'
     }
   ];
 
@@ -97,7 +97,7 @@ const About = () => {
               Haajari Manager (India) is an online-first construction workforce and site management platform designed for Contractors, Site Supervisors, and Workers.
             </p>
             <p className="text-gray-600 dark:text-slate-300 leading-relaxed text-sm md:text-base">
-              By replacing paper diaries with real-time Socket.IO cloud sync, Haajari Manager handles GPS-verified attendance, monthly grids, advances &amp; payroll, materials, site expenses, Daily Progress Reports, and Ask HAI AI in 23 Indian languages.
+              By replacing paper diaries with real-time cloud sync, Haajari Manager handles GPS-verified attendance, monthly grids, advances &amp; payroll, materials, site expenses, Daily Progress Reports, and Ask HAI AI in 23 Indian languages.
             </p>
             <div className="pt-2">
               <Link to="/features" className="btn-primary inline-flex">

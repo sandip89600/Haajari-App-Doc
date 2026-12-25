@@ -82,7 +82,7 @@ const TermsConditions = () => {
       title: 'Governing Law',
       content: (
         <p className="text-slate-600 dark:text-slate-300 leading-relaxed text-sm">
-          These terms and conditions are governed by and construed in accordance with the laws of India, and you irrevocably submit to the exclusive jurisdiction of the courts in that location.
+          These terms and conditions are governed by and construed in accordance with the laws of India, and you irrevocably submit to the exclusive jurisdiction of the courts in <strong>Nashik, Maharashtra, India</strong>.
         </p>
       )
     },
@@ -100,17 +100,22 @@ const TermsConditions = () => {
       title: 'Data Privacy',
       content: (
         <p className="text-slate-600 dark:text-slate-300 leading-relaxed text-sm">
-          Your use of Haajari Manager is also governed by our <Link to="/privacy" className="text-brand-orange underline">Privacy Policy</Link> (India DPDP Act 2023 &amp; Google Play compliant). Please review the Privacy Policy to understand our practices.
+          Your use of Haajari Manager is also governed by our <Link to="/privacy" className="text-brand-orange underline">Privacy Policy</Link>. Please review the Privacy Policy to understand how we collect, use, and protect your data.
         </p>
       )
     },
     {
       num: '11',
-      title: 'Subscriptions, Billing & Cancellations',
+      title: 'Subscriptions, Cancellations & Refund Policy',
       content: (
-        <p className="text-slate-600 dark:text-slate-300 leading-relaxed text-sm">
-          Haajari Manager offers a Free tier alongside paid commercial plans (Starter, Pro, Business, and Enterprise) billed on 3-month, yearly, or custom cycles via Google Play Billing and Razorpay. You may cancel a paid subscription anytime in <em>Settings &gt; Subscription</em> or Google Play Subscriptions; paid access remains active until the end of the current billing cycle before reverting to the Free plan.
-        </p>
+        <div className="space-y-2 text-slate-600 dark:text-slate-300 leading-relaxed text-sm">
+          <p>
+            Haajari Manager offers a Free tier alongside paid commercial plans (Starter, Pro, Business, and Enterprise) billed on 3-month, yearly, or custom cycles via Google Play Billing and Razorpay. You may cancel a paid subscription anytime in <em>Settings &gt; Subscription</em> or Google Play Subscriptions; paid access remains active until the end of the current billing cycle before reverting to the Free plan.
+          </p>
+          <p>
+            <strong>Refund Policy:</strong> Subscriptions purchased via Google Play Billing are subject to Google Play&apos;s refund policies. For Razorpay transactions, fees are generally non-refundable for partial or unused billing periods; however, verified duplicate charges or failed plan activations will be refunded or credited within 7 business days when reported to <a href="mailto:info.haajariapp@gmail.com" className="text-brand-orange underline">info.haajariapp@gmail.com</a>.
+          </p>
+        </div>
       )
     },
     {
@@ -172,7 +177,7 @@ const TermsConditions = () => {
           </p>
 
           <div className="mt-6 pt-4 border-t border-slate-100 dark:border-slate-800/80 flex flex-wrap gap-4 text-xs font-semibold text-slate-400">
-            <span>Governing Law: India</span>
+            <span>Governing Law: Nashik, Maharashtra, India</span>
             <span>Effective Version: 2026-12-01</span>
           </div>
         </div>

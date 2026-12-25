@@ -571,7 +571,7 @@ const Pricing = () => {
               Need Custom Construction Enterprise Features?
             </h2>
             <p className="text-gray-600 dark:text-slate-400 max-w-xl mx-auto text-sm sm:text-base">
-              Get dedicated account managers, custom ERP integrations, multi-site analytics, and SLA-backed support for your enterprise workforce.
+              Get custom worker, site, and admin limits, multi-site analytics, and dedicated account support for your enterprise workforce.
             </p>
             <div className="pt-2">
               <Link

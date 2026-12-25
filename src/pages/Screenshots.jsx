@@ -37,7 +37,7 @@ const Screenshots = () => {
     {
       id: 'Navigation & Tabs',
       title: '5-Tab Floating Pill & QR Dock',
-      description: 'Real FloatingPillNavigation with 5 role-specific slots and an elevated center Scan QR button for instant Contractor, Supervisor & Worker linking.',
+      description: '5-tab Floating Pill navigation with an elevated center Scan QR button for instant Contractor, Supervisor & Worker linking.',
       badge: 'Tab Center',
       render: () => (
         <div className="bg-[#0b132b] text-white p-4 h-full flex flex-col justify-between font-sans select-none text-left">
@@ -84,7 +84,7 @@ const Screenshots = () => {
     {
       id: 'Dashboard',
       title: 'Contractor & Supervisor Dashboard',
-      description: 'Live overview of today’s attendance, active sites, worker stats, and quick actions — synced in real time via Socket.IO.',
+      description: 'Live overview of today’s attendance, active sites, worker stats, and quick actions — synced in real time.',
       badge: 'Control Center',
       render: () => (
         <div className="bg-[#0b132b] text-white p-4 h-full flex flex-col font-sans select-none text-left">
@@ -140,7 +140,7 @@ const Screenshots = () => {
               <span className="font-bold">Active Site • GPS Verified</span>
               <span className="text-green-400 font-bold">Online</span>
             </div>
-            <p className="text-[9px] text-slate-400 mt-0.5">23 Indian Languages • Socket.IO Live</p>
+            <p className="text-[9px] text-slate-400 mt-0.5">23 Indian Languages • Live Sync</p>
           </div>
         </div>
       )
@@ -149,7 +149,7 @@ const Screenshots = () => {
       id: 'Attendance',
       title: 'Daily & Monthly Attendance Grid',
       description: 'Mark Present, Absent, Half-Day, or Overtime with foreground GPS verification, plus a monthly spreadsheet grid.',
-      badge: 'AttendanceScreen',
+      badge: 'Attendance',
       render: () => (
         <div className="bg-[#0b132b] text-white p-4 h-full flex flex-col font-sans select-none text-left">
           <div className="flex items-center justify-between mb-3">
@@ -195,7 +195,7 @@ const Screenshots = () => {
       render: () => (
         <div className="bg-[#0b132b] text-white p-4 h-full flex flex-col font-sans select-none text-left">
           <div className="mb-3">
-            <p className="text-[9px] text-brand-orange font-bold uppercase tracking-wider">SiteDetailControlScreen</p>
+            <p className="text-[9px] text-brand-orange font-bold uppercase tracking-wider">Site Control Hub</p>
             <h4 className="text-xs font-bold">Site Operations Hub</h4>
           </div>
           <div className="grid grid-cols-2 gap-2 flex-1">
@@ -226,7 +226,7 @@ const Screenshots = () => {
       id: 'Payroll',
       title: 'Payroll, Advances & Handovers',
       description: 'Automated wage calculation from attendance, advance deductions, payment handover menu with proofs, and salary slips.',
-      badge: 'SummaryScreen',
+      badge: 'Payroll Summary',
       render: () => (
         <div className="bg-[#0b132b] text-white p-4 h-full flex flex-col font-sans select-none text-left">
           <div className="flex justify-between items-center mb-3">
@@ -269,7 +269,7 @@ const Screenshots = () => {
     {
       id: 'Ask HAI',
       title: 'Ask HAI — Groq & Gemini AI',
-      description: 'RAG-powered AI assistant & voice entry in English, Hindi, Hinglish, and Marathi for instant attendance and salary answers.',
+      description: 'Smart AI assistant & voice entry in English, Hindi, Hinglish, and Marathi for instant attendance and salary answers.',
       badge: 'AI Assistant',
       render: () => (
         <div className="bg-[#0b132b] text-white p-4 h-full flex flex-col font-sans select-none text-left">

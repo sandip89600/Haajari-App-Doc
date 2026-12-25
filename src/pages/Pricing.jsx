@@ -44,7 +44,7 @@ const plansData = [
     name: 'Starter',
     badge: 'Growing Teams',
     popular: false,
-    description: 'Peshgi advances, PDF salary slips, daily work logs, and cloud backup.',
+    description: 'Worker advances, PDF salary slips, daily work logs, and cloud backup.',
     workerLimit: '15 Labour',
     siteLimit: '3 Sites',
     extraLimits: '0 Supervisors • 1 Admin • 250 MB',
@@ -57,7 +57,7 @@ const plansData = [
     dailyRate: { yearly: '₹1.64/day' },
     features: [
       'All Free features included',
-      'Advance (Peshgi) & Payment History',
+      'Advances & Payment History',
       'PDF Salary Slips & PDF Reports',
       'Daily Work Progress Tracking',
       'Site Updates & Instructions',
@@ -447,7 +447,7 @@ const Pricing = () => {
                     <td className="p-4 sm:p-5 font-bold text-brand-orange">Starter</td>
                     <td className="p-4 sm:p-5 font-medium text-gray-700 dark:text-slate-300">15 Labour / 3 Sites</td>
                     <td className="p-4 sm:p-5 font-medium text-gray-700 dark:text-slate-300">0 Sup / 1 Admin / 250 MB</td>
-                    <td className="p-4 sm:p-5 text-gray-600 dark:text-slate-400">Peshgi, Payment History, PDF Salary Slips, Daily Work, Cloud Backup</td>
+                    <td className="p-4 sm:p-5 text-gray-600 dark:text-slate-400">Advances, Payment History, PDF Salary Slips, Daily Work, Cloud Backup</td>
                     <td className="p-4 sm:p-5 font-extrabold text-gray-900 dark:text-white text-right">₹199 / ₹599</td>
                   </tr>
                   <tr className="bg-brand-orange/5 hover:bg-brand-orange/10 transition-colors">

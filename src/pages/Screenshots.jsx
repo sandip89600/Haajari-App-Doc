@@ -224,13 +224,13 @@ const Screenshots = () => {
     },
     {
       id: 'Payroll',
-      title: 'Payroll, Peshgi & Handovers',
-      description: 'Automated wage calculation from attendance, advance (peshgi) deductions, payment handover menu with proofs, and salary slips.',
+      title: 'Payroll, Advances & Handovers',
+      description: 'Automated wage calculation from attendance, advance deductions, payment handover menu with proofs, and salary slips.',
       badge: 'SummaryScreen',
       render: () => (
         <div className="bg-[#0b132b] text-white p-4 h-full flex flex-col font-sans select-none text-left">
           <div className="flex justify-between items-center mb-3">
-            <span className="text-xs font-bold">Payroll &amp; Peshgi</span>
+            <span className="text-xs font-bold">Payroll &amp; Advances</span>
             <span className="text-[9px] bg-blue-500/20 text-blue-300 px-2 py-0.5 rounded-full">Auto-Calc</span>
           </div>
 
@@ -240,7 +240,7 @@ const Screenshots = () => {
               <span className="font-bold text-white">₹68,400</span>
             </div>
             <div className="flex justify-between text-[10px]">
-              <span className="text-slate-400">Peshgi (Advances)</span>
+              <span className="text-slate-400">Advances</span>
               <span className="font-bold text-red-400">- ₹12,500</span>
             </div>
             <div className="border-t border-white/10 pt-2 flex justify-between text-xs">
@@ -285,12 +285,12 @@ const Screenshots = () => {
 
           <div className="space-y-2.5 flex-1 text-[10px]">
             <div className="bg-brand-orange text-white p-2.5 rounded-2xl rounded-tr-sm ml-4">
-              &ldquo;Is mahine ka total peshgi aur net payable kitna hai?&rdquo;
+              &ldquo;Is mahine ka total advance aur net payable kitna hai?&rdquo;
             </div>
             <div className="bg-[#1c2541] text-slate-200 p-2.5 rounded-2xl rounded-tl-sm mr-2 border border-white/5 space-y-1">
               <p className="font-bold text-brand-orange">HAI Summary:</p>
               <p>• Gross Wages: ₹68,400</p>
-              <p>• Total Peshgi: ₹12,500</p>
+              <p>• Total Advance: ₹12,500</p>
               <p className="font-bold text-green-400">• Net Payable: ₹55,900</p>
             </div>
           </div>
@@ -386,7 +386,7 @@ const Screenshots = () => {
             Haajari Manager <span className="gradient-text">Screens &amp; Navigation</span>
           </h1>
           <p className="text-slate-400 text-sm md:text-base leading-relaxed">
-            Explore the real 5-tab Floating Pill navigation, Contractor/Supervisor/Worker workspaces, Site Control Center, Payroll &amp; Peshgi, and Ask HAI AI.
+            Explore the real 5-tab Floating Pill navigation, Contractor/Supervisor/Worker workspaces, Site Control Center, Payroll &amp; Advances, and Ask HAI AI.
           </p>
         </div>
 

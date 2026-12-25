@@ -43,15 +43,15 @@ const capabilities = [
   },
   {
     icon: HiCurrencyRupee,
-    title: 'Payroll, Peshgi & Handovers',
-    desc: 'Auto-calculate wages from attendance logs, track advances (peshgi), log payment handovers with proof, and share PDF Salary Slips.',
+    title: 'Payroll, Advances & Handovers',
+    desc: 'Auto-calculate wages from attendance logs, track worker advances, log payment handovers with proof, and share PDF Salary Slips.',
     tag: 'Zero Math Errors',
     color: 'bg-emerald-500/10 text-emerald-600 dark:text-emerald-400',
   },
   {
     icon: FaBrain,
     title: 'Ask HAI AI Assistant',
-    desc: 'RAG-powered assistant (Groq & Google Gemini AI) that answers attendance, peshgi, and site queries in English, Hindi, Hinglish, or Marathi.',
+    desc: 'RAG-powered assistant (Groq & Google Gemini AI) that answers attendance, advance, and site queries in English, Hindi, Hinglish, or Marathi.',
     tag: 'Read-Only Safe',
     color: 'bg-purple-500/10 text-purple-600 dark:text-purple-400',
   },
@@ -82,7 +82,7 @@ const roles = [
       'Manage multiple construction sites with foreground GPS geofencing',
       'Assign Site Supervisors with controlled permissions',
       'Approve Daily Progress Reports (DPRs), materials & site expenses',
-      'Track wages, peshgi advances, and export PDF/Excel reports',
+      'Track wages, worker advances, and export PDF/Excel reports',
     ],
   },
   {
@@ -103,11 +103,11 @@ const roles = [
     label: 'Worker / Labour',
     image: '/images/roles/role_labour.png',
     tabs: ['Home', 'Site Cam', 'Scan QR', 'Summary', 'Profile'],
-    headline: 'Transparent attendance, peshgi, and daily wage visibility.',
+    headline: 'Transparent attendance, advances, and daily wage visibility.',
     points: [
       'Connect to any Contractor instantly via Scan QR or Unique ID',
       'Check your own daily attendance (/my-attendance) anytime',
-      'View earned wages, peshgi deductions, and net payable balance',
+      'View earned wages, advance deductions, and net payable balance',
       'Share site camera updates directly from your workspace',
     ],
   },
@@ -128,9 +128,9 @@ const workerCategories = [
 const haiSamples = [
   {
     lang: 'Hinglish',
-    query: 'Rajan ka is mahine ka total peshgi aur net salary kitna hai?',
+    query: 'Rajan ka is mahine ka total advance aur net salary kitna hai?',
     answer:
-      'Rajan (Mistri • ₹850/day): 22 Present + 1 Half-Day = ₹19,125 gross. Total Peshgi: ₹3,500. Net Payable: ₹15,625.',
+      'Rajan (Mistri • ₹850/day): 22 Present + 1 Half-Day = ₹19,125 gross. Total Advance: ₹3,500. Net Payable: ₹15,625.',
   },
   {
     lang: 'Hindi',
@@ -187,7 +187,7 @@ const Home = () => {
               </h1>
 
               <p className="text-base sm:text-lg text-slate-600 dark:text-slate-300 max-w-2xl mx-auto lg:mx-0 leading-relaxed">
-                Replace paper registers with real-time attendance, Monthly Grid, Peshgi &amp; Salary Slips, Site Photos, Materials, and <strong>Ask HAI</strong> AI — built for Indian Contractors, Supervisors, and Workers in 23 languages.
+                Replace paper registers with real-time attendance, Monthly Grid, Advances &amp; Salary Slips, Site Photos, Materials, and <strong>Ask HAI</strong> AI — built for Indian Contractors, Supervisors, and Workers in 23 languages.
               </p>
 
               {/* CTA Buttons */}
@@ -302,7 +302,7 @@ const Home = () => {
                     <div className="flex items-center gap-2">
                       <FaBrain className="w-3.5 h-3.5 text-brand-orange" />
                       <span className="text-[10px] font-semibold text-orange-200">
-                        Ask HAI: &ldquo;Rajan ka peshgi?&rdquo;
+                        Ask HAI: &ldquo;Rajan ka advance?&rdquo;
                       </span>
                     </div>
                     <HiMicrophone className="w-3.5 h-3.5 text-brand-orange" />
@@ -513,7 +513,7 @@ const Home = () => {
                 Ask Anything in <span className="gradient-text">Your Own Language</span>
               </h2>
               <p className="text-sm sm:text-base text-slate-600 dark:text-slate-400 leading-relaxed">
-                Powered by <strong>Sarvam AI</strong>, <strong>Groq</strong>, and <strong>Google Gemini AI</strong>, Ask HAI answers attendance, peshgi, and site queries by voice or text in English, Hindi, Hinglish, and Marathi.
+                Powered by <strong>Sarvam AI</strong>, <strong>Groq</strong>, and <strong>Google Gemini AI</strong>, Ask HAI answers attendance, advance, and site queries by voice or text in English, Hindi, Hinglish, and Marathi.
               </p>
               <div className="flex items-center gap-3 p-4 rounded-2xl bg-emerald-50 dark:bg-emerald-950/30 border border-emerald-200 dark:border-emerald-800/60 text-xs text-emerald-800 dark:text-emerald-300">
                 <HiShieldCheck className="w-5 h-5 text-emerald-600 shrink-0" />

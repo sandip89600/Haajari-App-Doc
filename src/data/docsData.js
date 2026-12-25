@@ -606,7 +606,7 @@ Assign specific daily values to skilled vs. unskilled workers.
         content: `
 # Custom Wages & Advances
 
-Workers frequently require advance cash (kharchi / peshgi). Haajari Manager handles this gracefully.
+Workers frequently require advance cash (kharchi). Haajari Manager handles this gracefully.
 
 - Tap **Add Advance / Debit** on the worker's dashboard.
 - Input the amount (e.g., ₹2000) and the reason (e.g., festival advance).
@@ -663,7 +663,7 @@ Haajari Manager includes **Ask HAI**, a RAG-powered AI assistant built with **Gr
 
 ### Things you can ask HAI:
 - *"Who was absent yesterday at the central site?"*
-- *"Rajan ka is mahine ka total peshgi aur net salary kitna hai?"*
+- *"Rajan ka is mahine ka total advance aur net salary kitna hai?"*
 - *"Which site has pending material requests today?"*
 
 Open **Ask HAI** from your Dashboard and type or speak in **English, Hindi, Hinglish, or Marathi**.
@@ -877,7 +877,7 @@ Generate clean, branded PDF pages.
 Export structured attendance and wage data directly into spreadsheet format for Microsoft Excel or accounting tools.
 
 - Available on **Pro**, **Business**, and **Enterprise** plans.
-- Includes separate summaries for Attendance, Wages, and Peshgi deductions.
+- Includes separate summaries for Attendance, Wages, and Advance deductions.
 `
       }
     ]
@@ -917,7 +917,7 @@ New accounts receive a **30-day free trial**, plus a forever-free tier for small
 
 Choose the plan that fits your workforce and site count:
 
-- **Starter** (₹199 / 3 mo | ₹599 / yr): 15 Labour, 3 Sites, 250 MB — Peshgi, Payment History, PDF Salary Slips & Reports, Daily Work, Cloud Backup.
+- **Starter** (₹199 / 3 mo | ₹599 / yr): 15 Labour, 3 Sites, 250 MB — Advances, Payment History, PDF Salary Slips & Reports, Daily Work, Cloud Backup.
 - **Pro — Best Value** (₹499 / 3 mo | ₹1,499 / yr): 75 Labour, 10 Sites, 3 Supervisors, 2 GB — GPS Attendance, Site Photos, Materials, Site Expenses, Excel/CSV Export, Live Collaboration.
 - **Business** (₹999 / 3 mo | ₹2,999 / yr): 250 Labour, 30 Sites, 10 Supervisors, 2 Admins, 10 GB — Business Analytics, Multi-Site Financial Reports, RBAC, WhatsApp Priority Support.
 - **Enterprise** (₹7,999 Custom): 250+ / Custom Labour, Sites, Supervisors, Admins & Storage — Custom Reports & Chargeable Integrations.

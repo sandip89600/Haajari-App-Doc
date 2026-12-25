@@ -19,8 +19,8 @@ const About = () => {
     },
     {
       id: 'disputes',
-      title: 'Wage & Peshgi Disputes',
-      description: 'Automated wage calculation tracks daily rates, half-days, overtime, advances (peshgi), and payment handovers with proof uploads.',
+      title: 'Wage & Advance Disputes',
+      description: 'Automated wage calculation tracks daily rates, half-days, overtime, worker advances, and payment handovers with proof uploads.',
       icon: HiCurrencyRupee
     }
   ];
@@ -36,7 +36,7 @@ const About = () => {
       quarter: 'Phase 2',
       status: 'Live',
       title: 'Site Control Center & Payment Handovers',
-      description: 'Released Daily Work tasks, Morning/Evening site photos, Materials inventory, Site Expenses, Issues & Emergency SOS, and Peshgi/Payroll.'
+      description: 'Released Daily Work tasks, Morning/Evening site photos, Materials inventory, Site Expenses, Issues & Emergency SOS, and Advances/Payroll.'
     },
     {
       quarter: 'Phase 3',
@@ -97,7 +97,7 @@ const About = () => {
               Haajari Manager (India) is an online-first construction workforce and site management platform designed for Contractors, Site Supervisors, and Workers.
             </p>
             <p className="text-gray-600 dark:text-slate-300 leading-relaxed text-sm md:text-base">
-              By replacing paper diaries with real-time Socket.IO cloud sync, Haajari Manager handles GPS-verified attendance, monthly grids, peshgi &amp; payroll, materials, site expenses, Daily Progress Reports, and Ask HAI AI in 23 Indian languages.
+              By replacing paper diaries with real-time Socket.IO cloud sync, Haajari Manager handles GPS-verified attendance, monthly grids, advances &amp; payroll, materials, site expenses, Daily Progress Reports, and Ask HAI AI in 23 Indian languages.
             </p>
             <div className="pt-2">
               <Link to="/features" className="btn-primary inline-flex">
@@ -177,7 +177,7 @@ const About = () => {
             <span className="text-[10px] font-bold tracking-widest text-brand-orange uppercase">Our Mission</span>
             <h3 className="text-2xl font-extrabold leading-tight">To empower builders with simple, transparent, real-time tools that ensure fair records for every worker.</h3>
             <p className="text-slate-400 text-xs leading-relaxed max-w-lg">
-              We design software specifically for Indian construction sites — supporting 23 regional languages, QR team linking, and transparent peshgi &amp; wage tracking.
+              We design software specifically for Indian construction sites — supporting 23 regional languages, QR team linking, and transparent advance &amp; wage tracking.
             </p>
           </div>
 

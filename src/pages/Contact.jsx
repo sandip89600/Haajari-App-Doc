@@ -143,15 +143,15 @@ const Contact = () => {
                 <div className="p-4 rounded-2xl bg-slate-50 dark:bg-slate-800/70 border border-slate-200/70 dark:border-slate-700/60 space-y-1.5">
                   <div className="flex items-center gap-2 text-brand-orange text-xs font-bold uppercase tracking-wider">
                     <HiGlobeAlt className="w-4 h-4" />
-                    <span>Official Domain</span>
+                    <span>Google Play Store</span>
                   </div>
                   <a
-                    href="https://haajarimanager.com"
+                    href="https://play.google.com/store/apps/details?id=com.haajari.app"
                     target="_blank"
-                    rel="noreferrer"
+                    rel="noopener noreferrer"
                     className="text-sm font-bold text-brand-navy dark:text-white hover:text-brand-orange transition block"
                   >
-                    haajarimanager.com
+                    Haajari Manager on Play Store
                   </a>
                   <p className="text-xs text-slate-500 dark:text-slate-400">
                     Package ID: com.haajari.app

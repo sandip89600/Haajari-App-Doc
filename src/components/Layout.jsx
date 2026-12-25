@@ -217,7 +217,7 @@ const Layout = ({ children }) => {
                   </span>
                 </Link>
                 <p className="text-sm text-slate-400 mt-4 max-w-sm leading-relaxed">
-                  Construction workforce attendance, Site Control, peshgi &amp; payroll, and Ask HAI AI assistant — built for Contractors, Supervisors, and Workers across India.
+                  Construction workforce attendance, Site Control, advances &amp; payroll, and Ask HAI AI assistant — built for Contractors, Supervisors, and Workers across India.
                 </p>
               </div>
 
@@ -252,7 +252,7 @@ const Layout = ({ children }) => {
                 <li><Link to="/pricing" className="hover:text-brand-orange transition">Pricing Plans</Link></li>
                 <li><Link to="/help-center?category=ai-assistant" className="hover:text-brand-orange transition">Ask HAI AI</Link></li>
                 <li><Link to="/help-center?category=site-management" className="hover:text-brand-orange transition">Site Control</Link></li>
-                <li><Link to="/help-center?category=salary" className="hover:text-brand-orange transition">Payroll &amp; Peshgi</Link></li>
+                <li><Link to="/help-center?category=salary" className="hover:text-brand-orange transition">Payroll &amp; Advances</Link></li>
               </ul>
             </div>
 
@@ -286,9 +286,9 @@ const Layout = ({ children }) => {
               <h4 className="text-xs font-bold uppercase tracking-widest text-slate-300">Contact</h4>
               <ul className="space-y-3 text-sm text-slate-400">
                 <li>
-                  <span className="text-[10px] uppercase tracking-wider text-slate-500 block">Domain</span>
-                  <a href="https://haajarimanager.com" target="_blank" rel="noreferrer" className="hover:text-brand-orange transition font-medium">
-                    haajarimanager.com
+                  <span className="text-[10px] uppercase tracking-wider text-slate-500 block">Google Play</span>
+                  <a href="https://play.google.com/store/apps/details?id=com.haajari.app" target="_blank" rel="noopener noreferrer" className="hover:text-brand-orange transition font-medium">
+                    Play Store App
                   </a>
                 </li>
                 <li>

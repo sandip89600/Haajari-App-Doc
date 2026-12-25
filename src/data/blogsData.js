@@ -2,7 +2,7 @@ export const blogsData = [
   {
     id: "introducing-haajari-ai",
     title: "Meet Ask HAI: Your Construction AI Assistant in Hindi, Hinglish & Marathi",
-    summary: "How Ask HAI (powered by Groq and Google Gemini AI) answers attendance, peshgi, and payroll questions in seconds.",
+    summary: "How Ask HAI (powered by Groq and Google Gemini AI) answers attendance, advance, and payroll questions in seconds.",
     category: "AI",
     readTime: "4 min read",
     date: "December 1, 2026",
@@ -16,13 +16,13 @@ export const blogsData = [
     content: `
 # Meet Ask HAI: Your Construction AI Assistant
 
-Managing multiple construction sites means constantly checking attendance registers, peshgi advances, and daily expenses. **Ask HAI** brings RAG-powered AI directly into Haajari Manager using **Groq** and **Google Gemini AI**.
+Managing multiple construction sites means constantly checking attendance registers, worker advances, and daily expenses. **Ask HAI** brings RAG-powered AI directly into Haajari Manager using **Groq** and **Google Gemini AI**.
 
 ## Talk or Type in Your Language
 
 Ask HAI understands **English, Hindi, Hinglish, and Marathi**. Tap the microphone or type a query like:
 
-> *"Rajan ka is mahine ka total peshgi aur net salary kitna hai?"*
+> *"Rajan ka is mahine ka total advance aur net salary kitna hai?"*
 > *"Which site has pending material requests today?"*
 
 ## Read-Only Safety by Design

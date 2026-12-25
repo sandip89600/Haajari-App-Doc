@@ -160,7 +160,7 @@ const AccountDeletion = () => {
               <ul className="list-disc pl-5 text-xs sm:text-sm text-slate-600 dark:text-slate-300 space-y-1.5">
                 <li>Account profile (name, phone, email, username, role, photo)</li>
                 <li>Owned sites, workers, attendance registers &amp; daily work logs</li>
-                <li>Peshgi advances, payment records, materials &amp; site expenses</li>
+                <li>Worker advances, payment records, materials &amp; site expenses</li>
                 <li>Uploaded site photos, receipts &amp; push notification tokens</li>
                 <li>Consent logs &amp; active device sessions</li>
               </ul>

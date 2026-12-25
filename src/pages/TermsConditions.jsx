@@ -20,7 +20,7 @@ const TermsConditions = () => {
       content: (
         <div className="space-y-2">
           <p className="text-slate-600 dark:text-slate-300 leading-relaxed text-sm">
-            Haajari Manager is a commercial business-to-business (B2B) workforce and construction site management platform. Subject to your compliance with these Terms and any applicable subscription plan, we grant you a limited, non-exclusive, non-transferable, revocable license to access and use Haajari Manager and its services for your legitimate commercial, business, and site-management operations (including managing workers, attendance, payroll, peshgi, materials, and reports). Under this license, you may not:
+            Haajari Manager is a commercial business-to-business (B2B) workforce and construction site management platform. Subject to your compliance with these Terms and any applicable subscription plan, we grant you a limited, non-exclusive, non-transferable, revocable license to access and use Haajari Manager and its services for your legitimate commercial, business, and site-management operations (including managing workers, attendance, payroll, advances, materials, and reports). Under this license, you may not:
           </p>
           <ul className="list-disc pl-5 text-slate-600 dark:text-slate-300 text-sm space-y-1">
             <li>Resell, sublicense, rent, lease, or redistribute Haajari Manager software or platform as a standalone service to third parties</li>

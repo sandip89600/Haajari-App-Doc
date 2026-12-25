@@ -36,8 +36,8 @@ function App() {
         <Router>
           <Helmet>
             <title>Haajari Manager — Construction Attendance, Site Control & Payroll</title>
-            <meta name="description" content="Haajari Manager is a construction workforce & site management platform for Contractors, Supervisors, and Workers — with smart attendance, QR connections, Site Control, Peshgi & Payroll, Ask HAI AI assistant, and 23 Indian languages." />
-            <meta name="keywords" content="Haajari Manager, construction attendance app, site control, workforce tracking, peshgi salary slip, Ask HAI AI, contractor app India, com.haajari.app" />
+            <meta name="description" content="Haajari Manager is a construction workforce & site management platform for Contractors, Supervisors, and Workers — with smart attendance, QR connections, Site Control, Advances & Payroll, Ask HAI AI assistant, and 23 Indian languages." />
+            <meta name="keywords" content="Haajari Manager, construction attendance app, site control, workforce tracking, advance salary slip, Ask HAI AI, contractor app India, com.haajari.app" />
             <meta name="robots" content="index, follow" />
           </Helmet>
           <Layout>

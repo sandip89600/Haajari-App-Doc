@@ -13,7 +13,7 @@ export const faqData = [
   },
   {
     question: "Can Ask HAI AI approve or edit attendance automatically?",
-    answer: "No. Ask HAI (powered by Groq and Google Gemini AI) operates in read-only mode for safety. It answers queries in English, Hindi, Hinglish, and Marathi about attendance, wages, peshgi, and sites, but never alters registers without your approval."
+    answer: "No. Ask HAI (powered by Groq and Google Gemini AI) operates in read-only mode for safety. It answers queries in English, Hindi, Hinglish, and Marathi about attendance, wages, advances, and sites, but never alters registers without your approval."
   },
   {
     question: "How do I export Attendance PDFs, Salary Slips, or Excel/CSV?",

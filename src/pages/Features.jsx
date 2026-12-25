@@ -54,12 +54,12 @@ const features = [
   {
     category: 'payroll',
     icon: HiCurrencyRupee,
-    title: 'Salary, Peshgi & Payment Handover',
+    title: 'Salary, Advances & Payment Handover',
     description:
-      'Auto-calculate daily wages directly from attendance logs. Track cash advances (Peshgi), record payment handovers with proof uploads, and share PDF Salary Slips.',
+      'Auto-calculate daily wages directly from attendance logs. Track cash advances, record payment handovers with proof uploads, and share PDF Salary Slips.',
     bullets: [
       'Automatic attendance-based wage calculation',
-      'Advance (Peshgi) & deduction tracking',
+      'Advance & deduction tracking',
       'Payment handover menu with proof uploads',
       'Detailed payment history & PDF salary slips',
     ],
@@ -87,7 +87,7 @@ const features = [
       'RAG-powered construction AI assistant built with Groq & Google Gemini AI. Query attendance, wages, payments, and site progress naturally in English, Hindi, Hinglish, or Marathi.',
     bullets: [
       'Understands English, Hindi, Hinglish & Marathi',
-      'Instant wage, peshgi & attendance queries',
+      'Instant wage, advance & attendance queries',
       'Voice command processing (/voice/process)',
       'Read-only safety — never alters registers without approval',
     ],

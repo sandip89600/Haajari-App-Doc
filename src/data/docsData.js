@@ -127,20 +127,23 @@ Keep your information up to date to ensure accurate invoices and receipts.
       {
         id: "delete-account",
         title: "Delete Account",
-        summary: "Understand the implications and steps of account termination.",
+        summary: "How to permanently delete your Haajari Manager account in-app or online.",
         readTime: "2 min read",
-        lastUpdated: "June 25, 2026",
+        lastUpdated: "December 1, 2026",
         content: `
 # Delete Account
 
 > [!CAUTION]
-> Deleting your account is permanent. This action will permanently erase all site history, worker profiles, and attendance/salary spreadsheets.
+> Deleting your account is permanent. This action permanently erases your profile, company registry, sites, worker rosters, and attendance/salary logs.
 
-### Steps to Delete Account:
-1. Tap **Settings** -> **Account Settings**.
-2. Scroll to the bottom and click **Delete Account**.
-3. Confirm by entering your registered phone number.
-4. Complete the OTP challenge to finalize the deletion.
+### In-App Deletion:
+1. Open **Settings** from the menu or profile drawer.
+2. Tap **Delete Account**.
+3. Confirm in the **"Delete Account Permanently?"** modal (calls DELETE /api/auth/delete-account).
+4. Your local AsyncStorage and biometric SecureStore keys are cleared and you are logged out.
+
+### Web Deletion Request:
+You can also submit a deletion request online at [/delete-account](/delete-account) or email **info.haajariapp@gmail.com**.
 `
       },
       {
@@ -896,68 +899,68 @@ Load data directly into Tally, QuickBooks, or Microsoft Excel.
       {
         id: "free-plan",
         title: "Free Plan Details",
-        summary: "Understand what features are included in the Free tier.",
+        summary: "Understand what features are included in the Free tier and 30-day trial.",
         readTime: "2 min read",
-        lastUpdated: "July 3, 2026",
+        lastUpdated: "December 1, 2026",
         content: `
 # Free Plan Features
 
-The free version of Haajari App is designed for small teams.
+New accounts receive a **30-day free trial**, plus a forever-free tier for small teams:
 
-### Included:
-- Up to **1 Site**
-- Up to **10 Workers**
-- Standard Attendance (No photo validation)
-- Basic PDF reports
+### Included (₹0 Forever):
+- **5 Labour**, **1 Site**, **0 Supervisors**, **1 Admin**, **50 MB Storage**
+- Basic Attendance (Present, Absent, Half-Day, Overtime)
+- Monthly Spreadsheet Attendance Grid
+- QR & Unique ID Team Connection
+- Daily Wage Tracking, Emergency SOS & Basic Dashboard
 `
       },
       {
         id: "premium-plan",
-        title: "Premium Plan Details",
-        summary: "Explore advanced capabilities like Geofencing, Photo check-in, and AI.",
+        title: "Starter, Pro, Business & Enterprise Plans",
+        summary: "Compare paid plans, limits, and 3-month vs yearly pricing.",
         readTime: "3 min read",
-        lastUpdated: "July 1, 2026",
+        lastUpdated: "December 1, 2026",
         content: `
-# Premium Plan Features
+# Paid Subscription Plans
 
-Unlock maximum potential for growing construction firms.
+Choose the plan that fits your workforce and site count:
 
-### Included:
-- **Unlimited Sites** & **Unlimited Workers**
-- Geofencing & Photo Verification
-- AI Voice Assistant
-- Custom Excel Reports & WhatsApp automated messages
-- Multi-supervisor roles
+- **Starter** (₹199 / 3 mo | ₹599 / yr): 15 Labour, 3 Sites, 250 MB — Peshgi, Payment History, PDF Salary Slips & Reports, Daily Work, Cloud Backup.
+- **Pro — Best Value** (₹499 / 3 mo | ₹1,499 / yr): 75 Labour, 10 Sites, 3 Supervisors, 2 GB — GPS Attendance, Site Photos, Materials, Site Expenses, Excel/CSV Export, Live Collaboration.
+- **Business** (₹999 / 3 mo | ₹2,999 / yr): 250 Labour, 30 Sites, 10 Supervisors, 2 Admins, 10 GB — Business Analytics, Multi-Site Financial Reports, RBAC, WhatsApp Priority Support.
+- **Enterprise** (₹7,999 Custom): 250+ / Custom Labour, Sites, Supervisors, Admins & Storage — Custom Reports & Chargeable Integrations.
 `
       },
       {
         id: "payment-methods",
         title: "Supported Payment Methods",
-        summary: "Credit Cards, UPI, Netbanking, and Google Pay support.",
+        summary: "Google Play Billing and Razorpay (UPI, Cards, Netbanking).",
         readTime: "2 min read",
-        lastUpdated: "June 28, 2026",
+        lastUpdated: "December 1, 2026",
         content: `
 # Payment Methods
 
-We support multiple channels for subscription payments:
-- **UPI** (PhonePe, Google Pay, Paytm)
-- **Credit/Debit Cards** (Visa, Mastercard, RuPay)
-- **Netbanking**
+Subscriptions in Haajari Manager are processed securely via:
+- **Google Play Billing** (In-app Android subscriptions)
+- **Razorpay** (UPI, Credit/Debit Cards, Netbanking)
 `
       },
       {
         id: "upgrade",
-        title: "How to Upgrade",
-        summary: "Step-by-step walkthrough to transition to Premium.",
+        title: "How to Upgrade & Refer & Earn",
+        summary: "Upgrade your plan or earn bonus Pro days via Refer & Earn.",
         readTime: "2 min read",
-        lastUpdated: "June 25, 2026",
+        lastUpdated: "December 1, 2026",
         content: `
-# How to Upgrade to Premium
+# How to Upgrade
 
-1. Open the app and tap the **Premium Banner** or go to **Settings** -> **Billing**.
-2. Select your cycle: **Monthly** or **Annual** (Save 20%).
-3. Click **Upgrade Now**.
-4. Complete payment. Your account is upgraded instantly.
+1. Open **Settings** -> **Subscription** (or tap any Pro feature prompt).
+2. Choose **3-Month** or **Yearly** billing for Starter, Pro, Business, or Enterprise.
+3. Complete payment via **Google Play Billing** or **Razorpay**.
+
+### Refer & Earn Bonus Pro Days:
+Share your referral code to unlock bonus Pro days (1 referral = 7 days, 2 = 14 days, 3 = 30 days, 5 = 60 days, 10+ = 90 max days). Referred users also receive 30 bonus days.
 `
       },
       {
@@ -1000,18 +1003,17 @@ If the app freezes on the splash screen, follow these fixes:
       },
       {
         id: "internet-issues",
-        title: "Offline Mode & Syncing",
-        summary: "How Haajari works without internet connection.",
-        readTime: "3 min read",
-        lastUpdated: "June 30, 2026",
+        title: "Online-First & Real-Time Sync",
+        summary: "How Haajari Manager syncs attendance and site data in real time.",
+        readTime: "2 min read",
+        lastUpdated: "December 1, 2026",
         content: `
-# Offline Mode Support
+# Online-First Architecture
 
-Haajari App works 100% offline.
+Haajari Manager uses a clean **online-first architecture** powered by **Socket.IO** for instant real-time updates across Contractors, Supervisors, and Workers.
 
-- Mark attendance without internet connectivity.
-- Data is saved securely in local storage.
-- Once connection is restored, the app automatically syncs back with the cloud.
+- An active internet connection (mobile data or Wi-Fi) is required to mark attendance, upload site photos, and sync payroll.
+- Changes made by a Supervisor appear immediately on the Contractor's dashboard.
 `
       },
       {

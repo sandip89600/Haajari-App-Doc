@@ -77,9 +77,11 @@ const Layout = ({ children }) => {
             {/* Logo */}
             <div className="flex-shrink-0">
               <Link to="/" className="flex items-center gap-2.5 group">
-                <span className="w-10 h-10 rounded-2xl bg-gradient-to-br from-brand-orange to-orange-500 flex items-center justify-center text-white font-extrabold text-xl shadow-lg shadow-brand-orange/30 group-hover:shadow-xl group-hover:shadow-brand-orange/40 transition-all duration-300 group-hover:scale-105">
-                  H
-                </span>
+                <img
+                  src="/images/branding/app_icon_512.png"
+                  alt="Haajari Manager Logo"
+                  className="w-10 h-10 rounded-2xl object-cover shadow-lg shadow-brand-orange/30 group-hover:shadow-xl group-hover:shadow-brand-orange/40 transition-all duration-300 group-hover:scale-105"
+                />
                 <span className="font-sans font-bold text-xl md:text-2xl tracking-tight text-brand-navy dark:text-white">
                   Haajari<span className="text-brand-orange">.</span>
                 </span>
@@ -213,15 +215,17 @@ const Layout = ({ children }) => {
             <div className="lg:col-span-4 space-y-6">
               <div>
                 <Link to="/" className="flex items-center gap-2.5">
-                  <span className="w-10 h-10 rounded-2xl bg-gradient-to-br from-brand-orange to-orange-500 flex items-center justify-center text-white font-extrabold text-xl shadow-lg shadow-brand-orange/30">
-                    H
-                  </span>
+                  <img
+                    src="/images/branding/app_icon_512.png"
+                    alt="Haajari Manager Logo"
+                    className="w-10 h-10 rounded-2xl object-cover shadow-lg shadow-brand-orange/30"
+                  />
                   <span className="font-sans font-bold text-2xl tracking-tight text-white">
                     Haajari<span className="text-brand-orange">.</span>
                   </span>
                 </Link>
                 <p className="text-sm text-slate-400 mt-4 max-w-sm leading-relaxed">
-                  The future of construction workforce and site management. Premium SaaS built for builders, contractors, and supervisors.
+                  Construction workforce attendance, site control, peshgi &amp; payroll, and Ask HAI AI assistant — built for Contractors, Supervisors, and Workers across India.
                 </p>
               </div>
 
@@ -311,28 +315,26 @@ const Layout = ({ children }) => {
               </h4>
               <ul className="space-y-3 text-sm text-slate-400">
                 <li>
-                  <span className="text-[10px] uppercase tracking-wider text-slate-500 block">Website</span>
-                  <a href="https://www.haajari.deepitlabs.in" target="_blank" rel="noreferrer" className="hover:text-brand-orange transition font-medium">
-                    www.haajari.deepitlabs.in
+                  <span className="text-[10px] uppercase tracking-wider text-slate-500 block">Domain</span>
+                  <a href="https://haajarimanager.com" target="_blank" rel="noreferrer" className="hover:text-brand-orange transition font-medium">
+                    haajarimanager.com
                   </a>
                 </li>
                 <li>
-                  <span className="text-[10px] uppercase tracking-wider text-slate-500 block">Support</span>
-                  <a href="tel:+917058222107" className="hover:text-brand-orange transition font-medium">
-                    +91 70582 222107
-                  </a>
-                </li>
-                <li>
-                  <span className="text-[10px] uppercase tracking-wider text-slate-500 block">Sales</span>
+                  <span className="text-[10px] uppercase tracking-wider text-slate-500 block">Phone &amp; WhatsApp</span>
                   <a href="tel:+917057942248" className="hover:text-brand-orange transition font-medium">
                     +91 70579 42248
                   </a>
                 </li>
                 <li>
-                  <span className="text-[10px] uppercase tracking-wider text-slate-500 block">Email</span>
-                  <a href="mailto:support@haajari.deepitlabs.in" className="hover:text-brand-orange transition font-medium">
-                    support@haajari.deepitlabs.in
+                  <span className="text-[10px] uppercase tracking-wider text-slate-500 block">Support Email</span>
+                  <a href="mailto:info.haajariapp@gmail.com" className="hover:text-brand-orange transition font-medium">
+                    info.haajariapp@gmail.com
                   </a>
+                </li>
+                <li>
+                  <span className="text-[10px] uppercase tracking-wider text-slate-500 block">Support Hours</span>
+                  <span className="text-slate-300 font-medium">Mon – Sat, 9 AM – 7 PM IST</span>
                 </li>
               </ul>
             </div>

@@ -20,103 +20,104 @@ import { FaBrain } from 'react-icons/fa';
 const features = [
   {
     icon: HiCheckCircle,
-    title: 'Smart Attendance',
+    title: 'Smart Attendance & Monthly Grid',
     description:
-      'Mark daily attendance with a single tap. Track present, absent, half-day, and overtime statuses effortlessly — even for large teams spread across multiple sites.',
+      'Mark daily attendance (Present, Absent, Half-Day, Overtime) with foreground GPS verification, or manage the entire month in a spreadsheet-style Attendance Grid.',
     bullets: [
-      'One-tap check-in & check-out',
-      'Half-day and overtime tracking',
-      'Bulk attendance marking for supervisors',
-      'Real-time attendance dashboard',
+      'Present, Absent, Half-Day & Overtime tracking',
+      'Monthly spreadsheet attendance grid view',
+      'Foreground GPS-verified site check-in',
+      'Worker self-view (/my-attendance)',
     ],
     accent: true,
   },
   {
     icon: HiLocationMarker,
-    title: 'Site Management',
+    title: 'Site Control Center',
     description:
-      'Create unlimited construction sites, assign supervisors, and set geofencing boundaries. Monitor progress in real time from a single dashboard.',
+      'Manage multiple construction sites, assign supervisors, and run all site operations from one hub — Daily Work, Morning/Evening Photos, Materials, Expenses, Instructions, Issues & SOS, and DPRs.',
     bullets: [
-      'Unlimited site creation',
-      'Supervisor assignment & permissions',
-      'Geofencing with GPS boundaries',
-      'Live site progress tracking',
+      'Daily Work tasks & Morning/Evening GPS photos',
+      'Materials inventory (stock-in, consume & requests)',
+      'Site Expenses, Instructions (text/voice/call) & DPRs',
+      'Issues & Safety tracking with Emergency SOS',
     ],
     accent: false,
   },
   {
     icon: FaBrain,
-    title: 'AI Assistant',
+    title: 'Ask HAI (AI Assistant)',
     description:
-      'Ask questions in regional languages and get instant analytics, wage calculations, and workforce insights — powered by advanced AI that understands construction workflows.',
+      'RAG-powered construction AI assistant built with Groq & Google Gemini AI. Query attendance, wages, payments, and site progress naturally in English, Hindi, Hinglish, or Marathi.',
     bullets: [
-      'Regional language support (Hindi, Marathi & more)',
-      'Instant wage & cost calculations',
-      'Smart workforce analytics',
+      'Understands English, Hindi, Hinglish & Marathi',
+      'Instant wage, peshgi & attendance queries',
+      'Voice command processing (/voice/process)',
+      'Read-only safety — never alters registers without approval',
     ],
     accent: false,
   },
   {
     icon: HiCurrencyRupee,
-    title: 'Salary & Payouts',
+    title: 'Salary, Peshgi & Payment Handover',
     description:
-      'Auto-calculate wages directly from attendance records. Track cash advances, generate detailed pay slips, and keep every rupee accounted for.',
+      'Auto-calculate daily wages directly from attendance logs. Track cash advances (Peshgi), record payment handovers with proof uploads, and share PDF Salary Slips.',
     bullets: [
-      'Automatic wage calculation',
-      'Advance & deduction tracking',
-      'PDF pay slip generation',
-      'Monthly payout summaries',
+      'Automatic attendance-based wage calculation',
+      'Advance (Peshgi) & deduction tracking',
+      'Payment handover menu with proof uploads',
+      'Detailed payment history & PDF salary slips',
     ],
     accent: true,
   },
   {
     icon: HiChartBar,
-    title: 'Reports & Analytics',
+    title: 'Reports & Exports',
     description:
-      'Generate comprehensive daily, weekly, and monthly reports. Export data to PDF and Excel for seamless sharing with stakeholders and accountants.',
+      'Generate audit-ready Attendance PDFs, Payment Summary PDFs, and Salary Slips, or export raw data to CSV/Excel and Print HTML for accountants and clients.',
     bullets: [
-      'Daily, weekly & monthly breakdowns',
-      'Export to PDF and Excel',
-      'Cost vs. budget analysis',
-      'Visual charts & trend lines',
+      'Attendance PDF & Payment Summary PDF',
+      'Salary Slips & Daily Progress Reports (DPR)',
+      'CSV / Excel export & Print HTML support',
+      'Multi-site Business Pulse analytics',
     ],
     accent: true,
   },
   {
     icon: HiUserGroup,
-    title: 'Worker Management',
+    title: 'Workforce & QR / Unique ID Connections',
     description:
-      'Onboard workers in seconds, track individual skills, and maintain complete profiles with employment history — building a reliable workforce database.',
+      'Onboard workers across 10+ trade skill categories (Bandhkam, RCC, Plaster, Tiles, Sutar, Mistri, Labour, Bai, Electrician, Plumber) and link teams via Scan QR or Unique ID.',
     bullets: [
-      'Quick digital onboarding',
-      'Skill tagging & categorisation',
-      'Employment history tracking',
-      'Worker availability calendar',
+      '5-tab Floating Pill dock with center Scan QR button',
+      'Contractor, Supervisor & Worker role workspaces',
+      '10+ built-in construction skill categories',
+      'Optional contact sync to find & connect your team',
     ],
     accent: false,
   },
   {
     icon: HiMicrophone,
-    title: 'Voice Commands',
+    title: '23 Indian Languages & Voice Entry',
     description:
-      'Send voice instructions to supervisors on-site. Auto-transcription converts spoken messages in regional languages into text records instantly.',
+      'Operate Haajari Manager in 23 Indian languages — including Hindi, Marathi, Gujarati, Bengali, Tamil, Telugu, Kannada, Punjabi, and Urdu — with voice command support.',
     bullets: [
-      'Voice-to-text transcription',
-      'Regional language recognition',
-      'Instruction history & playback',
+      'Full UI localized in 23 Indian languages',
+      'Voice notes in site Instructions & Ask HAI',
+      'Real-time Socket.IO updates & Expo push alerts',
     ],
     accent: false,
   },
   {
     icon: HiCamera,
-    title: 'Photo Verification',
+    title: 'Site Photos, Biometric & DPDP Security',
     description:
-      'Eliminate proxy attendance with geo-fenced, time-stamped photo check-ins. Every verification is stored securely for audit-ready compliance.',
+      'Capture GPS-stamped morning & evening site photos, secure your account with on-device biometric lock and new-device login alerts, and stay compliant with India’s DPDP Act 2023.',
     bullets: [
-      'Geo-fenced photo check-ins',
-      'Timestamp & location metadata',
-      'Anti-spoofing safeguards',
-      'Audit-ready verification logs',
+      'Morning & evening site progress photo logs',
+      'On-device biometric lock & device management',
+      'Real-time new-device security alert modals',
+      'DPDP Act 2023 data export & consent controls',
     ],
     accent: true,
   },
@@ -307,8 +308,8 @@ export default function Features() {
             custom={1}
             className="mx-auto mt-6 max-w-xl text-lg text-gray-600 dark:text-gray-400"
           >
-            Join thousands of contractors and builders who are already
-            streamlining their construction management with Haajari.
+            Built for contractors, site supervisors, and builders who want to
+            streamline their construction management with Haajari.
           </motion.p>
 
           <motion.div

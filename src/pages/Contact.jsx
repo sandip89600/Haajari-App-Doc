@@ -110,12 +110,17 @@ const Contact = () => {
                   <HiPhone className="w-5.5 h-5.5" />
                 </div>
                 <div>
-                  <h4 className="text-xs font-bold text-gray-400 uppercase tracking-wider">Phone Support</h4>
+                  <h4 className="text-xs font-bold text-gray-400 uppercase tracking-wider">Phone &amp; WhatsApp Support</h4>
                   <p className="text-sm font-semibold text-gray-700 dark:text-slate-200 mt-1">
-                    Support: <a href="tel:+917058222107" className="hover:text-brand-orange transition">+91 70582 222107</a>
+                    Call / WhatsApp: <a href="tel:+917057942248" className="hover:text-brand-orange transition">+91 70579 42248</a>
                   </p>
-                  <p className="text-sm font-semibold text-gray-700 dark:text-slate-200">
-                    Sales: <a href="tel:+917057942248" className="hover:text-brand-orange transition">+91 70579 42248</a>
+                  <p className="text-xs text-gray-500 dark:text-slate-400 mt-0.5">
+                    <a href="https://wa.me/917057942248" target="_blank" rel="noreferrer" className="text-brand-orange hover:underline font-medium">
+                      Chat on WhatsApp →
+                    </a>
+                  </p>
+                  <p className="text-xs text-gray-500 dark:text-slate-400 mt-1">
+                    Hours: Mon – Sat, 9 AM – 7 PM IST
                   </p>
                 </div>
               </div>
@@ -126,11 +131,14 @@ const Contact = () => {
                   <HiMail className="w-5.5 h-5.5" />
                 </div>
                 <div>
-                  <h4 className="text-xs font-bold text-gray-400 uppercase tracking-wider">Email Inquiry</h4>
+                  <h4 className="text-xs font-bold text-gray-400 uppercase tracking-wider">Support &amp; Grievance Email</h4>
                   <p className="text-sm font-semibold text-gray-700 dark:text-slate-200 mt-1">
-                    <a href="mailto:support@haajari.deepitlabs.in" className="hover:text-brand-orange transition">
-                      support@haajari.deepitlabs.in
+                    <a href="mailto:info.haajariapp@gmail.com" className="hover:text-brand-orange transition">
+                      info.haajariapp@gmail.com
                     </a>
+                  </p>
+                  <p className="text-xs text-gray-500 dark:text-slate-400 mt-0.5">
+                    Grievance Officer: Sandeep Pandit (SLA: 7 business days)
                   </p>
                 </div>
               </div>
@@ -141,10 +149,10 @@ const Contact = () => {
                   <HiGlobeAlt className="w-5.5 h-5.5" />
                 </div>
                 <div>
-                  <h4 className="text-xs font-bold text-gray-400 uppercase tracking-wider">Official Website</h4>
+                  <h4 className="text-xs font-bold text-gray-400 uppercase tracking-wider">Official Domain</h4>
                   <p className="text-sm font-semibold text-gray-700 dark:text-slate-200 mt-1">
-                    <a href="https://www.haajari.deepitlabs.in" target="_blank" rel="noreferrer" className="hover:text-brand-orange transition">
-                      www.haajari.deepitlabs.in
+                    <a href="https://haajarimanager.com" target="_blank" rel="noreferrer" className="hover:text-brand-orange transition">
+                      haajarimanager.com
                     </a>
                   </p>
                 </div>
@@ -156,9 +164,9 @@ const Contact = () => {
                   <HiLocationMarker className="w-5.5 h-5.5" />
                 </div>
                 <div>
-                  <h4 className="text-xs font-bold text-gray-400 uppercase tracking-wider">Office Location</h4>
+                  <h4 className="text-xs font-bold text-gray-400 uppercase tracking-wider">Data Fiduciary</h4>
                   <p className="text-sm font-semibold text-gray-700 dark:text-slate-200 mt-1">
-                    Nashik, Maharashtra, India
+                    Haajari Manager (India)
                   </p>
                 </div>
               </div>

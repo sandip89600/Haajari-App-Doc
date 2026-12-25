@@ -1,475 +1,397 @@
-import React, { useState } from 'react';
+import React, { useState, useEffect } from 'react';
+import { useSearchParams } from 'react-router-dom';
 import { motion, AnimatePresence } from 'framer-motion';
-import { HiCheck, HiX, HiPlus, HiTrendingUp, HiUser, HiChevronRight, HiCog, HiDatabase, HiPhone, HiSparkles } from 'react-icons/hi';
-import { FaBrain, FaRegSmile } from 'react-icons/fa';
+import {
+  HiCheck, HiPlus, HiChevronRight, HiDatabase, HiSparkles,
+  HiQrcode, HiLocationMarker, HiDocumentReport, HiCurrencyRupee,
+  HiShieldCheck, HiCamera, HiClipboardList
+} from 'react-icons/hi';
+import { FaBrain } from 'react-icons/fa';
+
+const SCREENSHOT_TABS = [
+  'All',
+  'Navigation & Tabs',
+  'Dashboard',
+  'Attendance',
+  'Site Control',
+  'Payroll',
+  'Ask HAI',
+  'Reports',
+  'Roles & Trades'
+];
 
 const Screenshots = () => {
+  const [searchParams] = useSearchParams();
   const [activeTab, setActiveTab] = useState('All');
 
-  const tabs = [
-    'All',
-    'Dashboard',
-    'Attendance',
-    'Add Worker',
-    'Settings',
-    'AI Chat',
-    'Reports'
-  ];
+  const tabs = SCREENSHOT_TABS;
+
+  useEffect(() => {
+    const tabParam = searchParams.get('tab');
+    if (tabParam && SCREENSHOT_TABS.includes(tabParam)) {
+      setActiveTab(tabParam);
+    }
+  }, [searchParams]);
 
   const screens = [
     {
+      id: 'Navigation & Tabs',
+      title: '5-Tab Floating Pill & QR Dock',
+      description: 'Real FloatingPillNavigation with 5 role-specific slots and an elevated center Scan QR button for instant Contractor, Supervisor & Worker linking.',
+      badge: 'Tab Center',
+      render: () => (
+        <div className="bg-[#0b132b] text-white p-4 h-full flex flex-col justify-between font-sans select-none text-left">
+          <div>
+            <p className="text-[10px] font-bold uppercase tracking-widest text-brand-orange mb-2">Role-Based Tab Bar</p>
+            <div className="bg-[#1c2541] rounded-2xl p-3 border border-white/10 mb-3">
+              <p className="text-[11px] font-bold text-white mb-1.5">Contractor &amp; Supervisor</p>
+              <div className="grid grid-cols-5 gap-1 text-center text-[8px] text-slate-300">
+                <div className="bg-white/5 rounded-lg p-1.5"><span className="block text-xs">📊</span>Dashboard</div>
+                <div className="bg-white/5 rounded-lg p-1.5"><span className="block text-xs">🔗</span>Connection</div>
+                <div className="bg-brand-orange rounded-lg p-1.5 text-white font-bold"><span className="block text-xs">📷</span>Scan QR</div>
+                <div className="bg-white/5 rounded-lg p-1.5"><span className="block text-xs">💰</span>Payroll</div>
+                <div className="bg-white/5 rounded-lg p-1.5"><span className="block text-xs">🏗️</span>Site Ctrl</div>
+              </div>
+            </div>
+
+            <div className="bg-[#1c2541] rounded-2xl p-3 border border-white/10">
+              <p className="text-[11px] font-bold text-white mb-1.5">Worker / Labour</p>
+              <div className="grid grid-cols-5 gap-1 text-center text-[8px] text-slate-300">
+                <div className="bg-white/5 rounded-lg p-1.5"><span className="block text-xs">🏠</span>Home</div>
+                <div className="bg-white/5 rounded-lg p-1.5"><span className="block text-xs">📸</span>Site Cam</div>
+                <div className="bg-brand-orange rounded-lg p-1.5 text-white font-bold"><span className="block text-xs">📷</span>Scan QR</div>
+                <div className="bg-white/5 rounded-lg p-1.5"><span className="block text-xs">📋</span>Summary</div>
+                <div className="bg-white/5 rounded-lg p-1.5"><span className="block text-xs">👤</span>Profile</div>
+              </div>
+            </div>
+          </div>
+
+          {/* Floating Pill Dock Preview */}
+          <div className="relative mt-4">
+            <div className="bg-[#141d38] border border-white/15 rounded-full px-3 py-2 flex items-center justify-between text-[8px] text-slate-300 shadow-xl">
+              <span className="text-brand-orange font-bold">Dashboard</span>
+              <span>Connection</span>
+              <span className="w-9 h-9 -mt-5 rounded-full bg-brand-orange text-white flex items-center justify-center shadow-lg shadow-brand-orange/40 border-2 border-[#0b132b]">
+                <HiQrcode className="w-4 h-4" />
+              </span>
+              <span>Payroll</span>
+              <span>Site Ctrl</span>
+            </div>
+          </div>
+        </div>
+      )
+    },
+    {
       id: 'Dashboard',
-      title: 'Business Dashboard',
-      description: 'Get a real-time overview of workforce attendance, active construction projects, progress charts, and quick operations.',
+      title: 'Contractor & Supervisor Dashboard',
+      description: 'Live overview of today’s attendance, active sites, worker stats, and quick actions — synced in real time via Socket.IO.',
       badge: 'Control Center',
       render: () => (
         <div className="bg-[#0b132b] text-white p-4 h-full flex flex-col font-sans select-none text-left">
-          {/* Header */}
-          <div className="flex items-center justify-between mb-4">
+          <div className="flex items-center justify-between mb-3">
             <div className="flex items-center gap-2">
-              <span className="w-8 h-8 rounded-full bg-blue-500 flex items-center justify-center font-bold text-xs">RS</span>
+              <img src="/images/roles/role_contractor.png" alt="Contractor" className="w-8 h-8 rounded-full bg-brand-orange/20 object-contain p-0.5" />
               <div>
-                <p className="text-[10px] text-gray-400">Good Afternoon</p>
-                <p className="text-xs font-bold flex items-center gap-1">Rajesh Sharma <span className="text-yellow-400">👑</span></p>
+                <p className="text-[9px] text-gray-400">Contractor Workspace</p>
+                <p className="text-xs font-bold">Site Command</p>
               </div>
             </div>
-            <span className="bg-yellow-500/20 text-yellow-400 text-[10px] px-2 py-0.5 rounded-full font-bold">PRIME</span>
+            <span className="bg-brand-orange/20 text-brand-orange text-[9px] px-2 py-0.5 rounded-full font-bold">PRO</span>
           </div>
 
-          {/* Today Stats Card */}
-          <div className="bg-blue-600 rounded-2xl p-3.5 mb-4 shadow-lg shadow-blue-600/10">
+          <div className="bg-gradient-to-br from-brand-orange to-orange-600 rounded-2xl p-3 mb-3 shadow-lg">
             <div className="flex justify-between items-center mb-1">
-              <span className="text-xs font-medium text-blue-100">Today's Attendance</span>
-              <span className="text-lg font-bold">83%</span>
+              <span className="text-[11px] font-semibold text-orange-100">Today&apos;s Attendance</span>
+              <span className="text-base font-extrabold">88%</span>
             </div>
-            <p className="text-[9px] text-blue-200 mb-2">Live tracking statistics</p>
-            {/* Progress bar */}
-            <div className="w-full bg-blue-700/60 rounded-full h-1.5 mb-3">
-              <div className="bg-white h-1.5 rounded-full" style={{ width: '83%' }}></div>
+            <div className="w-full bg-black/20 rounded-full h-1.5 mb-2.5">
+              <div className="bg-white h-1.5 rounded-full" style={{ width: '88%' }} />
             </div>
-            <div className="grid grid-cols-5 text-center gap-1 text-[9px]">
-              <div>
-                <p className="text-blue-200">Total</p>
-                <p className="font-bold">42</p>
-              </div>
-              <div>
-                <p className="text-green-300">Present</p>
-                <p className="font-bold text-green-300">35</p>
-              </div>
-              <div>
-                <p className="text-red-300">Absent</p>
-                <p className="font-bold text-red-300">4</p>
-              </div>
-              <div>
-                <p className="text-yellow-200">Half Day</p>
-                <p className="font-bold text-yellow-200">2</p>
-              </div>
-              <div>
-                <p className="text-purple-300">Overtime</p>
-                <p className="font-bold text-purple-300">1</p>
-              </div>
+            <div className="grid grid-cols-4 text-center gap-1 text-[9px]">
+              <div><p className="text-orange-100">Present</p><p className="font-bold">35</p></div>
+              <div><p className="text-orange-100">Absent</p><p className="font-bold">3</p></div>
+              <div><p className="text-orange-100">Half Day</p><p className="font-bold">2</p></div>
+              <div><p className="text-orange-100">Overtime</p><p className="font-bold">4</p></div>
             </div>
           </div>
 
-          {/* Quick Operations Grid */}
-          <p className="text-[11px] font-bold text-gray-400 uppercase tracking-wider mb-2">Quick Operations</p>
-          <div className="grid grid-cols-2 gap-2 mb-4">
-            <div className="bg-[#1c2541] hover:bg-[#222c4e] p-2.5 rounded-xl flex items-center gap-2 border border-white/5 cursor-pointer transition">
-              <div className="w-7 h-7 rounded-lg bg-blue-500/10 flex items-center justify-center text-blue-400"><HiPlus /></div>
+          <p className="text-[10px] font-bold text-gray-400 uppercase tracking-wider mb-2">Quick Operations</p>
+          <div className="grid grid-cols-2 gap-2 mb-3">
+            <div className="bg-[#1c2541] p-2 rounded-xl flex items-center gap-2 border border-white/5">
+              <div className="w-6 h-6 rounded-lg bg-blue-500/15 flex items-center justify-center text-blue-400"><HiPlus className="w-3.5 h-3.5" /></div>
               <span className="text-[10px] font-bold">Add Worker</span>
             </div>
-            <div className="bg-[#1c2541] hover:bg-[#222c4e] p-2.5 rounded-xl flex items-center gap-2 border border-white/5 cursor-pointer transition">
-              <div className="w-7 h-7 rounded-lg bg-green-500/10 flex items-center justify-center text-green-400"><HiCheck /></div>
+            <div className="bg-[#1c2541] p-2 rounded-xl flex items-center gap-2 border border-white/5">
+              <div className="w-6 h-6 rounded-lg bg-green-500/15 flex items-center justify-center text-green-400"><HiCheck className="w-3.5 h-3.5" /></div>
               <span className="text-[10px] font-bold">Attendance</span>
             </div>
-            <div className="bg-[#1c2541] hover:bg-[#222c4e] p-2.5 rounded-xl flex items-center gap-2 border border-white/5 cursor-pointer transition">
-              <div className="w-7 h-7 rounded-lg bg-yellow-500/10 flex items-center justify-center text-yellow-400"><HiPlus /></div>
-              <span className="text-[10px] font-bold">Add Site</span>
+            <div className="bg-[#1c2541] p-2 rounded-xl flex items-center gap-2 border border-white/5">
+              <div className="w-6 h-6 rounded-lg bg-purple-500/15 flex items-center justify-center text-purple-400"><FaBrain className="w-3 h-3" /></div>
+              <span className="text-[10px] font-bold">Ask HAI</span>
             </div>
-            <div className="bg-[#1c2541] hover:bg-[#222c4e] p-2.5 rounded-xl flex items-center gap-2 border border-white/5 cursor-pointer transition">
-              <div className="w-7 h-7 rounded-lg bg-purple-500/10 flex items-center justify-center text-purple-400"><HiDatabase /></div>
-              <span className="text-[10px] font-bold">View Reports</span>
+            <div className="bg-[#1c2541] p-2 rounded-xl flex items-center gap-2 border border-white/5">
+              <div className="w-6 h-6 rounded-lg bg-yellow-500/15 flex items-center justify-center text-yellow-400"><HiDatabase className="w-3.5 h-3.5" /></div>
+              <span className="text-[10px] font-bold">Reports</span>
             </div>
           </div>
 
-          {/* Active Site Card */}
-          <p className="text-[11px] font-bold text-gray-400 uppercase tracking-wider mb-2">Active Site Information</p>
-          <div className="bg-[#1c2541] rounded-2xl p-3 border border-white/5 flex-1">
-            <div className="flex justify-between items-start mb-2">
-              <div>
-                <h4 className="text-xs font-bold">Metro Project</h4>
-                <p className="text-[9px] text-gray-400">👷 42 Workers • <span className="text-green-400">Active</span></p>
-              </div>
-              <div className="relative w-10 h-10 flex items-center justify-center">
-                {/* Simulated circular progress */}
-                <svg className="w-full h-full transform -rotate-90" viewBox="0 0 36 36">
-                  <path className="text-gray-700" strokeWidth="2.5" stroke="currentColor" fill="none" d="M18 2.0845 a 15.9155 15.9155 0 0 1 0 31.831 a 15.9155 15.9155 0 0 1 0 -31.831" />
-                  <path className="text-blue-500" strokeWidth="2.5" strokeDasharray="72, 100" strokeLinecap="round" stroke="currentColor" fill="none" d="M18 2.0845 a 15.9155 15.9155 0 0 1 0 31.831 a 15.9155 15.9155 0 0 1 0 -31.831" />
-                </svg>
-                <span className="absolute text-[8px] font-bold">72%</span>
-              </div>
+          <div className="bg-[#1c2541] rounded-xl p-2.5 border border-white/5 mt-auto">
+            <div className="flex justify-between items-center text-[10px]">
+              <span className="font-bold">Active Site • GPS Verified</span>
+              <span className="text-green-400 font-bold">Online</span>
             </div>
-            
-            <div className="space-y-1.5 text-[9px] border-t border-white/5 pt-2">
-              <div className="flex justify-between">
-                <span className="text-gray-400">✔️ Foundation</span>
-                <span className="text-green-400 font-bold">100%</span>
-              </div>
-              <div className="flex justify-between">
-                <span className="text-gray-400">✔️ Structure</span>
-                <span className="text-green-400 font-bold">85%</span>
-              </div>
-              <div className="flex justify-between">
-                <span className="text-gray-400">⚡ Plastering</span>
-                <span className="text-yellow-400 font-bold">40%</span>
-              </div>
-            </div>
+            <p className="text-[9px] text-slate-400 mt-0.5">23 Indian Languages • Socket.IO Live</p>
           </div>
         </div>
       )
     },
     {
       id: 'Attendance',
-      title: 'Smart Attendance Marking',
-      description: 'Tap any cell in the calendar matrix to launch the quick attendance card. Set status, log advances, and capture GPS locations instantly.',
-      badge: 'Time Tracking',
+      title: 'Daily & Monthly Attendance Grid',
+      description: 'Mark Present, Absent, Half-Day, or Overtime with foreground GPS verification, plus a monthly spreadsheet grid.',
+      badge: 'AttendanceScreen',
       render: () => (
-        <div className="bg-[#070d1e] text-white p-4 h-full flex flex-col font-sans select-none text-left relative overflow-hidden">
-          {/* Calendar Grid Header Background */}
-          <div className="bg-[#121c38] p-2.5 rounded-xl mb-3 text-center border border-white/5">
-            <span className="text-[10px] text-gray-400">July 2026</span>
+        <div className="bg-[#0b132b] text-white p-4 h-full flex flex-col font-sans select-none text-left">
+          <div className="flex items-center justify-between mb-3">
+            <span className="text-xs font-bold">Monthly Grid</span>
+            <span className="text-[9px] bg-green-500/20 text-green-400 px-2 py-0.5 rounded-full flex items-center gap-1">
+              <HiLocationMarker className="w-3 h-3" /> GPS Ready
+            </span>
           </div>
 
-          <div className="flex items-center gap-2 mb-3 bg-[#121c38]/50 p-2 rounded-lg text-[10px]">
-            <span className="w-5 h-5 rounded-full bg-orange-500/20 text-orange-400 flex items-center justify-center font-bold">A</span>
-            <span className="font-bold">Amit Pandit</span>
-            <span className="ml-auto text-gray-400">Daily Rate: ₹1200</span>
+          <div className="space-y-2 flex-1">
+            {[
+              { name: 'Ramesh Mistri', trade: 'Bandhkam', rate: '₹850/day', status: 'P', color: 'bg-green-500' },
+              { name: 'Suresh Yadav', trade: 'Plaster', rate: '₹750/day', status: 'OT', color: 'bg-purple-500' },
+              { name: 'Karan Sutar', trade: 'Sutar', rate: '₹800/day', status: 'HD', color: 'bg-yellow-500' },
+              { name: 'Anita Bai', trade: 'Bai', rate: '₹550/day', status: 'P', color: 'bg-green-500' },
+            ].map((w, idx) => (
+              <div key={idx} className="bg-[#1c2541] rounded-xl p-2.5 border border-white/5 flex items-center justify-between">
+                <div>
+                  <p className="text-[11px] font-bold">{w.name}</p>
+                  <p className="text-[9px] text-slate-400">{w.trade} • {w.rate}</p>
+                </div>
+                <span className={`${w.color} text-white text-[10px] font-bold px-2.5 py-1 rounded-lg`}>
+                  {w.status}
+                </span>
+              </div>
+            ))}
           </div>
 
-          {/* Quick Mark Popup Overlay (Framer Motion Mimic) */}
-          <div className="bg-[#0b132b] rounded-2xl p-4 border border-white/10 shadow-2xl flex-1 flex flex-col justify-between">
-            <div className="text-center">
-              <p className="text-[11px] font-medium text-gray-300">Tap cell to mark attendance</p>
-              <h3 className="text-sm font-bold text-white mt-0.5">Amit Pandit</h3>
-              <span className="inline-block bg-[#1c2541] px-2.5 py-0.5 rounded-full text-[10px] font-bold text-orange-400 mt-1 border border-orange-500/10">Daily Rate: ₹1200</span>
-            </div>
-
-            {/* Attendance Buttons Grid */}
-            <div className="grid grid-cols-2 gap-2 my-3">
-              <div className="bg-green-600 text-white rounded-xl p-3 flex flex-col items-center justify-center border border-green-500/20 cursor-pointer">
-                <span className="text-[10px] font-bold">✓</span>
-                <span className="text-[10px] font-bold uppercase mt-0.5">P (Present)</span>
-              </div>
-              <div className="bg-[#1c2541] hover:bg-[#222c4e] rounded-xl p-3 flex flex-col items-center justify-center border border-white/5 cursor-pointer">
-                <span className="text-[10px] text-red-400 font-bold">✕</span>
-                <span className="text-[10px] font-bold uppercase mt-0.5">A (Absent)</span>
-              </div>
-              <div className="bg-[#1c2541] hover:bg-[#222c4e] rounded-xl p-3 flex flex-col items-center justify-center border border-white/5 cursor-pointer">
-                <span className="text-[10px] text-yellow-400 font-bold">🕒</span>
-                <span className="text-[10px] font-bold uppercase mt-0.5">1/2 (Half Day)</span>
-              </div>
-              <div className="bg-[#1c2541] hover:bg-[#222c4e] rounded-xl p-3 flex flex-col items-center justify-center border border-white/5 cursor-pointer">
-                <span className="text-[10px] text-blue-400 font-bold">📈</span>
-                <span className="text-[10px] font-bold uppercase mt-0.5">Overtime (OT)</span>
-              </div>
-            </div>
-
-            {/* Optional Advance Inputs */}
-            <div className="space-y-2">
-              <div className="bg-[#1c2541] rounded-xl p-2 flex items-center border border-white/5">
-                <span className="text-[9px] text-gray-400 mr-2">Advance (Optional)</span>
-                <input type="text" placeholder="₹ Advance amount" disabled className="bg-transparent text-[10px] text-white focus:outline-none w-full" />
-              </div>
-              
-              {/* Daily calculations summary */}
-              <div className="bg-[#121c38]/60 rounded-xl p-2.5 text-[9px] space-y-1">
-                <div className="flex justify-between"><span className="text-gray-400">Status:</span><span className="text-green-400 font-bold">Present</span></div>
-                <div className="flex justify-between"><span className="text-gray-400">Daily Rate:</span><span>₹1200</span></div>
-                <div className="flex justify-between"><span className="text-gray-400">Final Today's Pay:</span><span className="text-green-400 font-bold">₹1200</span></div>
-              </div>
-            </div>
-
-            {/* Confirm Sign Button */}
-            <button className="bg-blue-600 hover:bg-blue-500 text-white font-bold rounded-xl py-2 mt-3 text-xs w-full transition flex items-center justify-center gap-1.5">
-              <span>✔️</span> Confirm / Sign
-            </button>
+          <div className="mt-3 bg-[#1c2541] rounded-xl p-2.5 border border-white/5 flex justify-between text-[9px] text-slate-300">
+            <span>P: Present</span>
+            <span>HD: Half Day</span>
+            <span>OT: Overtime</span>
+            <span>A: Absent</span>
           </div>
         </div>
       )
     },
     {
-      id: 'Add Worker',
-      title: 'Add Worker Form',
-      description: 'Easily onboard workers with profile photos, categories (Labour, Mistri, Plastering, Carpenter), wages, and skill levels.',
-      badge: 'HR & Onboarding',
+      id: 'Site Control',
+      title: 'Site Detail Control Center',
+      description: 'All site operations in one place: Daily Work, Morning/Evening Photos, Materials, Site Expenses, Instructions, Issues & SOS, and DPR.',
+      badge: 'SiteControlDashboard',
       render: () => (
-        <div className="bg-[#0b132b] text-white p-4 h-full flex flex-col font-sans select-none text-left overflow-y-auto">
-          {/* Header */}
-          <div className="flex items-center justify-between border-b border-white/5 pb-2 mb-3">
-            <span className="text-xs text-blue-400 cursor-pointer">Cancel</span>
-            <span className="text-xs font-bold">Add Worker</span>
-            <span className="w-8"></span>
+        <div className="bg-[#0b132b] text-white p-4 h-full flex flex-col font-sans select-none text-left">
+          <div className="mb-3">
+            <p className="text-[9px] text-brand-orange font-bold uppercase tracking-wider">SiteDetailControlScreen</p>
+            <h4 className="text-xs font-bold">Site Operations Hub</h4>
           </div>
-
-          {/* Photo upload mock */}
-          <div className="flex flex-col items-center mb-4">
-            <div className="w-16 h-16 rounded-full bg-emerald-500/20 border-2 border-emerald-500 flex items-center justify-center relative cursor-pointer hover:bg-emerald-500/30 transition">
-              <span className="text-2xl font-bold text-emerald-400">?</span>
-              <div className="absolute bottom-0 right-0 w-5 h-5 rounded-full bg-emerald-500 flex items-center justify-center text-[10px] text-white">📷</div>
-            </div>
-            <span className="text-[9px] text-gray-400 mt-1">Add Photo</span>
-          </div>
-
-          {/* Inputs */}
-          <div className="space-y-3 flex-1 text-[10px]">
-            <div>
-              <label className="text-gray-400 block mb-1 font-bold">Worker Name</label>
-              <input type="text" placeholder="Worker Name" disabled className="w-full bg-[#1c2541] border border-white/5 rounded-xl px-3 py-2 text-white" />
-            </div>
-
-            {/* Category Selectors */}
-            <div>
-              <label className="text-gray-400 block mb-1 font-bold">Category</label>
-              <div className="grid grid-cols-2 gap-1.5">
-                <div className="bg-emerald-950/40 border border-emerald-500/30 text-emerald-400 rounded-lg p-1.5 flex items-center gap-1.5">
-                  <span>👷</span> <span>Labour</span>
-                </div>
-                <div className="bg-[#1c2541] rounded-lg p-1.5 flex items-center gap-1.5 text-gray-300">
-                  <span>👩</span> <span>Bai (Wife)</span>
-                </div>
-                <div className="bg-[#1c2541] rounded-lg p-1.5 flex items-center gap-1.5 text-gray-300">
-                  <span>📐</span> <span>Mistri</span>
-                </div>
-                <div className="bg-[#1c2541] rounded-lg p-1.5 flex items-center gap-1.5 text-gray-300">
-                  <span>🧱</span> <span>Bandkam</span>
+          <div className="grid grid-cols-2 gap-2 flex-1">
+            {[
+              { icon: HiClipboardList, label: 'Daily Work', sub: 'Tasks & logs' },
+              { icon: HiCamera, label: 'Site Photos', sub: 'Morning / Eve GPS' },
+              { icon: HiDatabase, label: 'Materials', sub: 'Stock & requests' },
+              { icon: HiCurrencyRupee, label: 'Site Expenses', sub: 'Bills & receipts' },
+              { icon: HiSparkles, label: 'Instructions', sub: 'Text, voice & call' },
+              { icon: HiShieldCheck, label: 'Issues & SOS', sub: 'Safety alerts' },
+            ].map((item, i) => (
+              <div key={i} className="bg-[#1c2541] rounded-xl p-2.5 border border-white/5 flex flex-col justify-between">
+                <item.icon className="w-4 h-4 text-brand-orange mb-1" />
+                <div>
+                  <p className="text-[10px] font-bold">{item.label}</p>
+                  <p className="text-[8px] text-slate-400">{item.sub}</p>
                 </div>
               </div>
-            </div>
+            ))}
+          </div>
+          <div className="mt-2 bg-brand-orange/15 border border-brand-orange/30 rounded-xl p-2 text-center text-[10px] font-bold text-brand-orange">
+            Daily Progress Reports (DPR) + Approval
+          </div>
+        </div>
+      )
+    },
+    {
+      id: 'Payroll',
+      title: 'Payroll, Peshgi & Handovers',
+      description: 'Automated wage calculation from attendance, advance (peshgi) deductions, payment handover menu with proofs, and salary slips.',
+      badge: 'SummaryScreen',
+      render: () => (
+        <div className="bg-[#0b132b] text-white p-4 h-full flex flex-col font-sans select-none text-left">
+          <div className="flex justify-between items-center mb-3">
+            <span className="text-xs font-bold">Payroll &amp; Peshgi</span>
+            <span className="text-[9px] bg-blue-500/20 text-blue-300 px-2 py-0.5 rounded-full">Auto-Calc</span>
+          </div>
 
-            {/* Daily rate */}
-            <div>
-              <label className="text-gray-400 block mb-1 font-bold">Daily Rate (Rs)</label>
-              <input type="text" placeholder="500" disabled className="w-full bg-[#1c2541] border border-white/5 rounded-xl px-3 py-2 text-white font-bold" />
+          <div className="bg-[#1c2541] rounded-2xl p-3 border border-white/10 mb-3 space-y-2">
+            <div className="flex justify-between text-[10px]">
+              <span className="text-slate-400">Gross Wages</span>
+              <span className="font-bold text-white">₹68,400</span>
             </div>
+            <div className="flex justify-between text-[10px]">
+              <span className="text-slate-400">Peshgi (Advances)</span>
+              <span className="font-bold text-red-400">- ₹12,500</span>
+            </div>
+            <div className="border-t border-white/10 pt-2 flex justify-between text-xs">
+              <span className="font-bold text-brand-orange">Net Payable</span>
+              <span className="font-extrabold text-green-400">₹55,900</span>
+            </div>
+          </div>
 
-            {/* Skill Category */}
-            <div>
-              <label className="text-gray-400 block mb-1 font-bold">Skill Category</label>
-              <div className="flex gap-2">
-                <span className="bg-[#1c2541] border border-white/5 px-2.5 py-1 rounded-full text-[9px] text-gray-400">Skilled (Mistri)</span>
-                <span className="bg-[#1c2541] border border-white/5 px-2.5 py-1 rounded-full text-[9px] text-gray-400">Semi-Skilled</span>
-                <span className="bg-blue-600 px-2.5 py-1 rounded-full text-[9px] font-bold">Unskilled</span>
-              </div>
+          <div className="space-y-2 flex-1">
+            <div className="bg-[#1c2541] rounded-xl p-2.5 border border-white/5 flex items-center justify-between text-[10px]">
+              <span>Payment Handover Menu</span>
+              <HiChevronRight className="w-4 h-4 text-brand-orange" />
+            </div>
+            <div className="bg-[#1c2541] rounded-xl p-2.5 border border-white/5 flex items-center justify-between text-[10px]">
+              <span>Upload Payment Proof</span>
+              <HiChevronRight className="w-4 h-4 text-brand-orange" />
+            </div>
+            <div className="bg-[#1c2541] rounded-xl p-2.5 border border-white/5 flex items-center justify-between text-[10px]">
+              <span>Download PDF Salary Slip</span>
+              <HiChevronRight className="w-4 h-4 text-brand-orange" />
             </div>
           </div>
         </div>
       )
     },
     {
-      id: 'Settings',
-      title: 'App Settings & Subscriptions',
-      description: 'Manage users, supervise multi-site roles, adjust notifications, and view subscription details in one centralized location.',
-      badge: 'Configuration',
-      render: () => (
-        <div className="bg-[#0b132b] text-white p-4 h-full flex flex-col font-sans select-none text-left overflow-y-auto">
-          <h3 className="text-sm font-bold text-center border-b border-white/5 pb-2 mb-3">Settings</h3>
-
-          <div className="space-y-4 text-[10px]">
-            {/* Group 1 */}
-            <div>
-              <p className="text-[9px] text-gray-400 uppercase font-bold tracking-wider mb-1.5">Business Management</p>
-              <div className="bg-[#1c2541] rounded-2xl divide-y divide-white/5 overflow-hidden">
-                <div className="p-3 flex items-center justify-between hover:bg-[#222c4e] transition cursor-pointer">
-                  <div className="flex items-center gap-2">
-                    <span className="text-blue-400">👥</span>
-                    <div>
-                      <p className="font-bold">Manage Workers</p>
-                      <p className="text-[8px] text-gray-400">Quick directory of workers and wages</p>
-                    </div>
-                  </div>
-                  <HiChevronRight className="text-gray-500" />
-                </div>
-                <div className="p-3 flex items-center justify-between hover:bg-[#222c4e] transition cursor-pointer">
-                  <div className="flex items-center gap-2">
-                    <span className="text-orange-400">🗺️</span>
-                    <div>
-                      <p className="font-bold">Manage Projects</p>
-                      <p className="text-[8px] text-gray-400">Configure construction sites and structures</p>
-                    </div>
-                  </div>
-                  <HiChevronRight className="text-gray-500" />
-                </div>
-                <div className="p-3 flex items-center justify-between hover:bg-[#222c4e] transition cursor-pointer">
-                  <div className="flex items-center gap-2">
-                    <span className="text-purple-400">🛡️</span>
-                    <div>
-                      <p className="font-bold">Supervisor Management</p>
-                      <p className="text-[8px] text-gray-400">Create and assign site supervisor accounts</p>
-                    </div>
-                  </div>
-                  <HiChevronRight className="text-gray-500" />
-                </div>
-              </div>
-            </div>
-
-            {/* Group 2 */}
-            <div>
-              <p className="text-[9px] text-gray-400 uppercase font-bold tracking-wider mb-1.5">Subscription & Billing</p>
-              <div className="bg-[#1c2541] rounded-2xl divide-y divide-white/5 overflow-hidden p-3 space-y-2">
-                <div className="flex justify-between">
-                  <span className="text-gray-400">Current Plan</span>
-                  <span className="font-bold text-blue-400">Free</span>
-                </div>
-                <div className="flex justify-between pt-1">
-                  <span className="text-gray-400">Plan Expiry Date</span>
-                  <span className="text-gray-300">Auto-renews Monthly</span>
-                </div>
-              </div>
-            </div>
-
-            {/* Group 3 */}
-            <div>
-              <p className="text-[9px] text-gray-400 uppercase font-bold tracking-wider mb-1.5">Notifications</p>
-              <div className="bg-[#1c2541] rounded-2xl p-3 space-y-3">
-                <div className="flex justify-between items-center">
-                  <div>
-                    <p className="font-bold">Attendance Reminder</p>
-                    <p className="text-[8px] text-gray-400">Daily push notification reminder</p>
-                  </div>
-                  <div className="w-8 h-4 rounded-full bg-blue-600 flex items-center justify-end px-0.5"><span className="w-3.5 h-3.5 rounded-full bg-white"></span></div>
-                </div>
-              </div>
-            </div>
-          </div>
-        </div>
-      )
-    },
-    {
-      id: 'AI Chat',
-      title: 'Haajari AI Assistant',
-      description: 'Ask questions in regional languages. Track wages, get workforce summaries, and run analytics with voice or text commands.',
+      id: 'Ask HAI',
+      title: 'Ask HAI — Groq & Gemini AI',
+      description: 'RAG-powered AI assistant & voice entry in English, Hindi, Hinglish, and Marathi for instant attendance and salary answers.',
       badge: 'AI Assistant',
       render: () => (
         <div className="bg-[#0b132b] text-white p-4 h-full flex flex-col font-sans select-none text-left">
-          {/* Header */}
-          <div className="flex items-center gap-2 border-b border-white/5 pb-2 mb-3">
-            <span className="p-1 rounded bg-brand-orange/20 text-brand-orange"><FaBrain /></span>
-            <span className="text-xs font-bold">Haajari AI Assistant</span>
-            <span className="ml-auto text-[9px] bg-green-500/20 text-green-400 px-1.5 py-0.5 rounded-full">Online</span>
-          </div>
-
-          {/* Chat bubbles */}
-          <div className="space-y-3 flex-1 overflow-y-auto text-[9px] pr-1">
-            <div className="flex items-start gap-1.5">
-              <span className="w-5 h-5 rounded-full bg-blue-600 flex items-center justify-center text-[9px] font-bold shrink-0">U</span>
-              <div className="bg-[#1c2541] p-2.5 rounded-2xl rounded-tl-none max-w-[85%] text-gray-200">
-                Show me the salary summary for Metro Site from last week.
-              </div>
+          <div className="flex items-center gap-2 mb-3 pb-2 border-b border-white/10">
+            <div className="w-7 h-7 rounded-full bg-brand-orange/20 flex items-center justify-center text-brand-orange">
+              <FaBrain className="w-3.5 h-3.5" />
             </div>
-            
-            <div className="flex items-start gap-1.5 justify-end">
-              <div className="bg-brand-orange/15 border border-brand-orange/20 p-2.5 rounded-2xl rounded-tr-none max-w-[85%] text-gray-200">
-                <p className="font-bold text-brand-orange text-[8px] uppercase tracking-wider mb-1">Haajari AI</p>
-                For <span className="font-bold text-white">Metro Site</span> (July 6 - July 12):
-                <ul className="list-disc pl-3.5 mt-1 space-y-0.5">
-                  <li>Total Workers Present: <span className="text-green-400 font-bold">35</span></li>
-                  <li>Total Salaries Calculated: <span className="text-white font-bold">₹2,45,000</span></li>
-                  <li>Advances Disbursed: <span className="text-red-400 font-bold">₹12,500</span></li>
-                </ul>
-              </div>
-              <span className="w-5 h-5 rounded-full bg-brand-orange flex items-center justify-center text-[9px] font-bold text-white shrink-0"><FaBrain className="text-[10px]" /></span>
+            <div>
+              <p className="text-xs font-bold">Ask HAI</p>
+              <p className="text-[9px] text-slate-400">Groq &amp; Gemini • Read-Only Safe</p>
             </div>
           </div>
 
-          {/* Input */}
-          <div className="mt-3 bg-[#1c2541] border border-white/5 rounded-xl p-2 flex items-center gap-1.5">
-            <input type="text" placeholder="Type a message or voice command..." disabled className="bg-transparent text-[9px] text-white focus:outline-none w-full placeholder-gray-500" />
-            <button className="text-brand-orange hover:text-brand-orange/80">🎤</button>
+          <div className="space-y-2.5 flex-1 text-[10px]">
+            <div className="bg-brand-orange text-white p-2.5 rounded-2xl rounded-tr-sm ml-4">
+              &ldquo;Is mahine ka total peshgi aur net payable kitna hai?&rdquo;
+            </div>
+            <div className="bg-[#1c2541] text-slate-200 p-2.5 rounded-2xl rounded-tl-sm mr-2 border border-white/5 space-y-1">
+              <p className="font-bold text-brand-orange">HAI Summary:</p>
+              <p>• Gross Wages: ₹68,400</p>
+              <p>• Total Peshgi: ₹12,500</p>
+              <p className="font-bold text-green-400">• Net Payable: ₹55,900</p>
+            </div>
+          </div>
+
+          <div className="mt-2 bg-[#1c2541] rounded-full px-3 py-2 border border-white/10 flex items-center justify-between text-[9px] text-slate-400">
+            <span>Ask in Hindi, Hinglish, Marathi...</span>
+            <span className="text-brand-orange font-bold">🎤 Voice</span>
           </div>
         </div>
       )
     },
     {
       id: 'Reports',
-      title: 'Reports & Analytics',
-      description: 'Generate comprehensive summaries of site expenses, attendance logs, and salary payments, ready to export to PDF or Excel.',
-      badge: 'Analytics',
+      title: 'PDF, Excel / CSV & Print Reports',
+      description: 'Export Attendance PDFs, Payment Summary PDFs, Salary Slips, CSV/Excel spreadsheets, and Print HTML.',
+      badge: 'exportRoutes',
       render: () => (
         <div className="bg-[#0b132b] text-white p-4 h-full flex flex-col font-sans select-none text-left">
-          <div className="flex justify-between items-center border-b border-white/5 pb-2 mb-3">
-            <span className="text-xs font-bold">Workforce Reports</span>
-            <span className="text-[9px] bg-blue-500/20 text-blue-400 px-1.5 py-0.5 rounded-full">July 2026</span>
+          <div className="flex items-center gap-2 mb-3">
+            <HiDocumentReport className="w-5 h-5 text-brand-orange" />
+            <span className="text-xs font-bold">Export &amp; Reports</span>
           </div>
-
-          <div className="bg-[#1c2541] rounded-xl p-3 border border-white/5 space-y-2 text-[9px] flex-1">
-            <div className="flex justify-between border-b border-white/5 pb-1 font-bold">
-              <span>Site Name</span>
-              <span>Expenses</span>
-              <span>Uptime</span>
-            </div>
-            
-            <div className="flex justify-between">
-              <span className="text-gray-300">Metro Project</span>
-              <span>₹4,50,000</span>
-              <span className="text-green-400">99.8%</span>
-            </div>
-            <div className="flex justify-between">
-              <span className="text-gray-300">Highway Flyover</span>
-              <span>₹2,80,000</span>
-              <span className="text-green-400">100%</span>
-            </div>
-            <div className="flex justify-between">
-              <span className="text-gray-300">Residential Block</span>
-              <span>₹1,20,000</span>
-              <span className="text-yellow-400">98.5%</span>
-            </div>
-
-            {/* Visual graph simulation */}
-            <div className="pt-3 border-t border-white/5">
-              <p className="text-[8px] text-gray-400 uppercase tracking-widest mb-1.5 font-bold">Expense Trend</p>
-              <div className="flex items-end justify-between h-14 px-4 bg-[#121c38]/40 rounded-lg pt-2">
-                <div className="w-3 bg-blue-500 rounded-t-sm" style={{ height: '35%' }}></div>
-                <div className="w-3 bg-blue-500 rounded-t-sm" style={{ height: '55%' }}></div>
-                <div className="w-3 bg-blue-500 rounded-t-sm" style={{ height: '75%' }}></div>
-                <div className="w-3 bg-brand-orange rounded-t-sm" style={{ height: '90%' }}></div>
+          <div className="space-y-2 flex-1">
+            {[
+              { name: 'Attendance PDF', tag: 'PDF' },
+              { name: 'Payment Summary & Salary Slips', tag: 'PDF' },
+              { name: 'Monthly Grid Spreadsheet', tag: 'CSV / Excel' },
+              { name: 'Daily Progress Report (DPR)', tag: 'Print HTML' },
+            ].map((rep, i) => (
+              <div key={i} className="bg-[#1c2541] rounded-xl p-3 border border-white/5 flex items-center justify-between">
+                <span className="text-[10px] font-bold">{rep.name}</span>
+                <span className="text-[9px] font-bold bg-brand-orange/20 text-brand-orange px-2 py-0.5 rounded">{rep.tag}</span>
               </div>
+            ))}
+          </div>
+        </div>
+      )
+    },
+    {
+      id: 'Roles & Trades',
+      title: '3 Roles & 10+ Worker Categories',
+      description: 'Dedicated workspaces for Contractors, Supervisors, and Workers with built-in Indian construction trade categories.',
+      badge: 'Role Assets',
+      render: () => (
+        <div className="bg-[#0b132b] text-white p-4 h-full flex flex-col font-sans select-none text-left">
+          <p className="text-[10px] font-bold uppercase tracking-wider text-brand-orange mb-2">App Roles</p>
+          <div className="grid grid-cols-3 gap-2 mb-4">
+            <div className="bg-[#1c2541] rounded-xl p-2 text-center border border-white/5">
+              <img src="/images/roles/role_contractor.png" alt="Contractor" className="w-10 h-10 mx-auto object-contain mb-1" />
+              <p className="text-[9px] font-bold">Contractor</p>
+            </div>
+            <div className="bg-[#1c2541] rounded-xl p-2 text-center border border-white/5">
+              <img src="/images/roles/role_supervisor.png" alt="Supervisor" className="w-10 h-10 mx-auto object-contain mb-1" />
+              <p className="text-[9px] font-bold">Supervisor</p>
+            </div>
+            <div className="bg-[#1c2541] rounded-xl p-2 text-center border border-white/5">
+              <img src="/images/roles/role_labour.png" alt="Worker" className="w-10 h-10 mx-auto object-contain mb-1" />
+              <p className="text-[9px] font-bold">Worker</p>
             </div>
           </div>
 
-          {/* Export CTA */}
-          <button className="bg-blue-600 text-white font-bold rounded-xl py-2 mt-3 text-xs w-full transition flex items-center justify-center gap-1">
-            <span>📥</span> Export to PDF & Excel
-          </button>
+          <p className="text-[10px] font-bold uppercase tracking-wider text-brand-orange mb-2">Skill Categories</p>
+          <div className="grid grid-cols-3 gap-2 flex-1">
+            {[
+              { name: 'Bandhkam', img: '/images/categories/cat_bandkam.png' },
+              { name: 'Mistri', img: '/images/categories/cat_mistri.png' },
+              { name: 'Plaster', img: '/images/categories/cat_plaster.png' },
+              { name: 'Tiles', img: '/images/categories/cat_tiles.png' },
+              { name: 'Sutar', img: '/images/categories/cat_sutar.png' },
+              { name: 'Electrician', img: '/images/categories/cat_electrician.png' },
+            ].map((c) => (
+              <div key={c.name} className="bg-[#1c2541] rounded-xl p-1.5 text-center border border-white/5 flex flex-col items-center justify-center">
+                <img src={c.img} alt={c.name} className="w-7 h-7 object-contain mb-0.5" />
+                <p className="text-[8px] text-slate-300 font-semibold">{c.name}</p>
+              </div>
+            ))}
+          </div>
         </div>
       )
     }
   ];
 
-  const filteredScreens = activeTab === 'All' 
-    ? screens 
-    : screens.filter(s => s.id === activeTab || (activeTab === 'Attendance' && s.id === 'Attendance') || (activeTab === 'Add Worker' && s.id === 'Add Worker') || (activeTab === 'AI Chat' && s.id === 'AI Chat') || (activeTab === 'Reports' && s.id === 'Reports'));
+  const filteredScreens = activeTab === 'All' ? screens : screens.filter(s => s.id === activeTab);
 
   return (
-    <div className="min-h-screen py-16 md:py-24 bg-[#071424] text-white overflow-hidden relative">
-      {/* Background Orbs */}
-      <div className="absolute top-1/4 left-1/10 w-96 h-96 bg-brand-orange/5 rounded-full blur-[100px] pointer-events-none"></div>
-      <div className="absolute bottom-1/4 right-1/10 w-96 h-96 bg-blue-500/5 rounded-full blur-[100px] pointer-events-none"></div>
+    <div className="bg-brand-navyDeep text-white min-h-screen py-16 md:py-24 transition-colors duration-300">
+      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
 
-      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
-        
-        {/* Hero Info */}
-        <div className="text-center max-w-3xl mx-auto mb-16">
-          <span className="section-badge mb-3">App Preview</span>
-          <h1 className="section-heading mb-4 text-white">
-            See Haajari in <span className="gradient-text">Action</span>
+        {/* Hero Title */}
+        <div className="text-center max-w-3xl mx-auto mb-12">
+          <span className="section-badge mb-3">App Interface</span>
+          <h1 className="section-heading text-white mb-5">
+            Haajari Manager <span className="gradient-text">Screens &amp; Navigation</span>
           </h1>
-          <p className="section-subheading mx-auto text-slate-400">
-            Explore the high-fidelity mockups of Haajari App. Formulated for field efficiency, regional ease of use, and multi-supervisor capabilities.
+          <p className="text-slate-400 text-sm md:text-base leading-relaxed">
+            Explore the real 5-tab Floating Pill navigation, Contractor/Supervisor/Worker workspaces, Site Control Center, Payroll &amp; Peshgi, and Ask HAI AI.
           </p>
         </div>
 
         {/* Tab Selection */}
-        <div className="flex flex-wrap justify-center gap-2 mb-12 max-w-4xl mx-auto">
+        <div className="flex flex-wrap justify-center gap-2 mb-12 max-w-5xl mx-auto">
           {tabs.map((tab) => (
             <button
               key={tab}
@@ -486,7 +408,7 @@ const Screenshots = () => {
         </div>
 
         {/* Dynamic Showcase Grid */}
-        <motion.div 
+        <motion.div
           layout
           className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8 mb-20"
         >
@@ -501,15 +423,12 @@ const Screenshots = () => {
                 transition={{ duration: 0.4 }}
                 className="bg-white/5 border border-white/10 backdrop-blur-md rounded-3xl p-6 flex flex-col justify-between hover:border-brand-orange/30 transition-all duration-300 group"
               >
-                {/* Simulated Phone Frame container */}
                 <div className="phone-mockup mx-auto w-[250px] h-[480px] flex-shrink-0 mb-6 border border-white/10 relative shadow-2xl transition duration-500 group-hover:scale-[1.02]">
-                  {/* Speaker mesh & Notch */}
                   <div className="absolute top-4 left-1/2 -translate-x-1/2 w-28 h-5 bg-[#0b132b] rounded-full z-20 flex items-center justify-center gap-1.5 px-3">
                     <span className="w-1.5 h-1.5 rounded-full bg-gray-800"></span>
                     <span className="w-8 h-1 rounded-full bg-gray-700"></span>
                   </div>
-                  
-                  {/* Phone Screen */}
+
                   <div className="phone-mockup-screen w-full h-full overflow-hidden border border-white/5 pt-8 rounded-[2rem] bg-[#0b132b]">
                     {screen.render()}
                   </div>
@@ -529,30 +448,40 @@ const Screenshots = () => {
           </AnimatePresence>
         </motion.div>
 
-        {/* Real Compilation View Section */}
-        <div className="bg-gradient-to-r from-brand-navyDark/90 to-brand-navyDeep/95 border border-white/10 backdrop-blur-md rounded-3xl p-8 md:p-12 text-center relative overflow-hidden">
+        {/* Real App Media & Compilation Section */}
+        <div className="bg-gradient-to-r from-brand-navyDark/90 to-brand-navyDeep/95 border border-white/10 backdrop-blur-md rounded-3xl p-8 md:p-12 text-center relative overflow-hidden space-y-10">
           <div className="absolute top-0 right-0 w-64 h-64 bg-brand-orange/5 rounded-full blur-[100px] pointer-events-none"></div>
-          
-          <div className="max-w-3xl mx-auto mb-10">
-            <span className="section-badge mb-3">Actual App Interface</span>
-            <h2 className="text-2xl md:text-3xl font-extrabold text-white mb-4">Original Screenshots Compilation</h2>
+
+          <div className="max-w-3xl mx-auto">
+            <span className="section-badge mb-3">Actual App Visuals</span>
+            <h2 className="text-2xl md:text-3xl font-extrabold text-white mb-4">App Screenshots &amp; Brand Assets</h2>
             <p className="text-slate-400 text-sm leading-relaxed">
-              We've uploaded the actual Android/iOS app screenshots compilation below. You can see the real app interface with active site data tracking, worker categories, and attendance confirmation dialogs.
+              Real visuals from the Haajari Manager mobile app — including onboarding, active site screens, role illustrations, and trade category icons.
             </p>
           </div>
 
-          {/* Actual image in frame */}
           <div className="glass-card p-4 rounded-3xl inline-block max-w-full">
-            <img 
-              src="/screenshots/app_screens.jpg" 
-              alt="Haajari App Actual Screenshots" 
+            <img
+              src="/screenshots/app_screens.jpg"
+              alt="Haajari Manager App Screens"
               className="rounded-2xl shadow-2xl max-w-full md:max-w-2xl mx-auto border border-white/5"
             />
           </div>
-          
-          <p className="text-slate-500 text-xs mt-6 italic">
-            Screenshots represent the current application build. Final design elements may adapt to upcoming app store releases.
-          </p>
+
+          <div className="grid grid-cols-1 sm:grid-cols-3 gap-4 max-w-4xl mx-auto">
+            <div className="rounded-2xl overflow-hidden border border-white/10 bg-white/5">
+              <img src="/images/backgrounds/get_started_bg.jpg" alt="Get Started Screen Background" className="w-full h-44 object-cover" />
+              <p className="text-xs font-semibold text-slate-300 py-2.5">Onboarding &amp; Get Started</p>
+            </div>
+            <div className="rounded-2xl overflow-hidden border border-white/10 bg-white/5">
+              <img src="/images/backgrounds/login_site_bg.jpg" alt="Login Site Background" className="w-full h-44 object-cover" />
+              <p className="text-xs font-semibold text-slate-300 py-2.5">Role-Based Login &amp; OTP</p>
+            </div>
+            <div className="rounded-2xl overflow-hidden border border-white/10 bg-white/5">
+              <img src="/images/backgrounds/golden_hour_site.jpg" alt="Active Construction Site" className="w-full h-44 object-cover" />
+              <p className="text-xs font-semibold text-slate-300 py-2.5">Site Control &amp; DPRs</p>
+            </div>
+          </div>
         </div>
 
       </div>

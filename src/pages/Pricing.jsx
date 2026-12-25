@@ -8,111 +8,163 @@ import {
   HiArrowRight,
   HiStar,
   HiUsers,
-  HiOfficeBuilding,
-  HiShieldCheck,
-  HiSparkles,
-  HiLightningBolt
+  HiOfficeBuilding
 } from 'react-icons/hi';
 
 /* ───────────────────────── data ───────────────────────── */
 
 const plansData = [
   {
-    id: 'free-basic',
-    name: 'Free / Basic',
-    badge: 'Starter',
+    id: 'free',
+    name: 'Free',
+    badge: 'Forever Free',
     popular: false,
-    description: 'Essential attendance and worker management for small sites.',
-    workerLimit: 'Up to 20 Workers',
-    siteLimit: 'Up to 2 Sites',
+    description: 'Essential attendance, monthly grid, and QR linking for small teams.',
+    workerLimit: '5 Labour',
+    siteLimit: '1 Site',
+    extraLimits: '0 Supervisors • 1 Admin • 50 MB',
     pricing: {
-      monthly: 70,
-      quarterly: 149,
-      yearly: 499,
+      quarterly: 0,
+      yearly: 0,
     },
+    mrp: null,
+    saveText: null,
+    dailyRate: null,
     features: [
-      'Up to 20 Workers',
-      'Up to 2 Sites',
-      'Attendance Tracking',
-      'Worker Management',
-      'Salary Tracking',
-      'Basic PDF Reports',
-      'Standard Support',
+      'Basic Attendance (P / A / Half-Day / OT)',
+      'Monthly Spreadsheet Attendance Grid',
+      'QR & Unique ID Team Connection',
+      'Daily Wage Tracking & Basic Dashboard',
+      'Emergency SOS Contact',
+      'Basic Support',
     ],
   },
   {
-    id: 'super',
-    name: 'Super',
-    badge: 'Most Popular',
+    id: 'starter',
+    name: 'Starter',
+    badge: 'Growing Teams',
+    popular: false,
+    description: 'Peshgi advances, PDF salary slips, daily work logs, and cloud backup.',
+    workerLimit: '15 Labour',
+    siteLimit: '3 Sites',
+    extraLimits: '0 Supervisors • 1 Admin • 250 MB',
+    pricing: {
+      quarterly: 199,
+      yearly: 599,
+    },
+    mrp: { yearly: 796 },
+    saveText: { yearly: 'Save ₹197' },
+    dailyRate: { yearly: '₹1.64/day' },
+    features: [
+      'All Free features included',
+      'Advance (Peshgi) & Payment History',
+      'PDF Salary Slips & PDF Reports',
+      'Daily Work Progress Tracking',
+      'Site Updates & Instructions',
+      'Cloud Backup & Standard Support',
+    ],
+  },
+  {
+    id: 'pro',
+    name: 'Pro',
+    badge: 'Best Value',
     popular: true,
-    description: 'Full material, expense, and supervisor controls for growing sites.',
-    workerLimit: 'Up to 100 Workers',
-    siteLimit: 'Up to 10 Sites',
+    description: 'GPS attendance, site photos, materials, expenses, Excel export & live collab.',
+    workerLimit: '75 Labour',
+    siteLimit: '10 Sites',
+    extraLimits: '3 Supervisors • 1 Admin • 2 GB',
     pricing: {
-      monthly: 149,
-      quarterly: 249,
-      yearly: 999,
+      quarterly: 499,
+      yearly: 1499,
     },
+    mrp: { yearly: 1996 },
+    saveText: { yearly: 'Save ₹497' },
+    dailyRate: { yearly: '₹4.11/day' },
     features: [
-      'Up to 100 Workers',
-      'Up to 10 Sites',
-      'Materials Management',
-      'Expense Tracking',
-      'PDF & Excel Exports',
-      'Supervisor Roles',
-      'Priority Email Support',
+      'All Starter features included',
+      'GPS Attendance & Site Verification',
+      'Morning & Evening Site Photos',
+      'Material Management & Site Expenses',
+      'Excel & CSV Export + Business Pulse',
+      'Live Collaboration & Priority Support',
     ],
   },
   {
-    id: 'premium',
-    name: 'Premium',
-    badge: 'Ultimate Control',
+    id: 'business',
+    name: 'Business',
+    badge: 'Multi-Site Scale',
     popular: false,
-    description: 'Unlimited capacity with organization control & live analytics.',
-    workerLimit: 'Unlimited Workers',
-    siteLimit: 'Unlimited Sites',
+    description: 'Multi-site financial analytics, 10 supervisors, 2 admins & WhatsApp priority.',
+    workerLimit: '250 Labour',
+    siteLimit: '30 Sites',
+    extraLimits: '10 Supervisors • 2 Admins • 10 GB',
     pricing: {
-      monthly: 199,
-      quarterly: 499,
-      yearly: 1599,
+      quarterly: 999,
+      yearly: 2999,
     },
+    mrp: { yearly: 3996 },
+    saveText: { yearly: 'Save ₹997' },
+    dailyRate: { yearly: '₹8.22/day' },
     features: [
-      'Unlimited Workers',
-      'Unlimited Sites',
-      'Multi-Admin Control',
-      'Organization Control',
-      'Live Dashboards',
-      'Custom Reports',
-      'Priority 24/7 Support',
+      'All Pro features included',
+      'Advanced Business Analytics',
+      'Multi-Site Financial Reports',
+      'Role-Based Access Control (2 Admins)',
+      '10 Supervisors & 10 GB Storage',
+      'WhatsApp Priority Support',
+    ],
+  },
+  {
+    id: 'enterprise',
+    name: 'Enterprise',
+    badge: 'Custom Quotation',
+    popular: false,
+    description: '250+ / Custom workforce with multiple admins, custom reports & integrations.',
+    workerLimit: '250+ / Custom',
+    siteLimit: 'Custom Sites',
+    extraLimits: 'Custom Supervisors, Admins & Storage',
+    pricing: {
+      quarterly: 7999,
+      yearly: 7999,
+    },
+    mrp: null,
+    saveText: null,
+    dailyRate: null,
+    features: [
+      'All Business features included',
+      'Multiple Admin Accounts',
+      'Advanced Permissions & Custom Reports',
+      'Custom Integrations (Chargeable)',
+      'Dedicated Account Support',
     ],
   },
 ];
 
 const faqItems = [
   {
-    question: 'How do the billing cycles work?',
+    question: 'Is there a free trial and how does Refer & Earn work?',
     answer:
-      'You can choose between Monthly, 3-Month (Quarterly), or Yearly (Annual) billing. Longer billing cycles offer significant savings compared to monthly subscriptions.',
+      'Yes! New accounts get a 30-day free trial. With Refer & Earn, you can also unlock bonus Pro days (1 referral = 7 days, 2 = 14 days, 3 = 30 days, 5 = 60 days, 10+ = up to 90 days), and referred users receive 30 bonus days.',
   },
   {
-    question: 'Can I upgrade or downgrade my plan at any time?',
+    question: 'How do the 3-Month and Yearly billing cycles work?',
     answer:
-      'Yes, you can seamlessly upgrade your plan as your team or site count expands. Plan changes apply immediately with automatic prorated adjustment.',
+      'Paid plans (Starter, Pro, Business) are available in 3-Month and Yearly cycles. Yearly plans include built-in savings — for example, Pro Yearly is ₹1,499 (MRP ₹1,996, save ₹497) which works out to ₹4.11/day.',
   },
   {
-    question: 'What happens when I exceed worker or site limits?',
+    question: 'What payment methods are supported?',
     answer:
-      'You will be prompted to upgrade to a higher tier plan (Super or Premium) so your team can continue adding sites and workers without interruption.',
+      'Subscriptions are securely processed via Google Play Billing and Razorpay (UPI, Credit/Debit Cards, Netbanking).',
   },
   {
-    question: 'What payment options are supported?',
+    question: 'What happens when I exceed my Labour, Site, or Supervisor limits?',
     answer:
-      'We support all major payment methods in India including UPI (Google Pay, PhonePe, Paytm), Credit & Debit Cards, and Netbanking with secure encrypted processing.',
+      'You can upgrade anytime from Starter (15 Labour, 3 Sites) to Pro (75 Labour, 10 Sites, 3 Supervisors), Business (250 Labour, 30 Sites, 10 Supervisors, 2 Admins), or Enterprise (250+ / Custom).',
   },
   {
-    question: 'Is there custom pricing available for enterprise contractors?',
+    question: 'How do I get a custom Enterprise quotation?',
     answer:
-      'Yes! If you require specialized custom integrations, dedicated account managers, or SLA agreements, contact our sales team for an enterprise quote.',
+      'Enterprise starts at ₹7,999 with custom Labour, Site, Supervisor, Admin, and Storage limits plus chargeable custom integrations. Contact our team at info.haajariapp@gmail.com or +91 70579 42248.',
   },
 ];
 
@@ -139,22 +191,17 @@ const scaleIn = {
 /* ═══════════════════════ COMPONENT ═══════════════════════ */
 
 const Pricing = () => {
-  // Cycle state: 'monthly' | 'quarterly' | 'yearly'
-  const [billingCycle, setBillingCycle] = useState('monthly');
+  // Cycle state: 'quarterly' | 'yearly'
+  const [billingCycle, setBillingCycle] = useState('yearly');
   const [openFaq, setOpenFaq] = useState(null);
 
   const toggleFaq = (index) =>
     setOpenFaq((prev) => (prev === index ? null : index));
 
-  const getCycleLabel = () => {
-    switch (billingCycle) {
-      case 'quarterly':
-        return '/ 3 months';
-      case 'yearly':
-        return '/ year';
-      default:
-        return '/ month';
-    }
+  const getCycleLabel = (plan) => {
+    if (plan.id === 'free') return 'Forever';
+    if (plan.id === 'enterprise') return 'Custom';
+    return billingCycle === 'yearly' ? '/ year' : '/ 3 months';
   };
 
   return (
@@ -189,12 +236,12 @@ const Pricing = () => {
             custom={2}
             className="section-subheading mx-auto text-base sm:text-lg"
           >
-            Power your construction business with plans tailored for every workforce size.
+            Start with a 30-Day Free Trial. Upgrade anytime via Google Play Billing or Razorpay — plus earn bonus Pro days with Refer &amp; Earn.
           </motion.p>
         </motion.div>
       </section>
 
-      {/* ─── 3-Way Billing Cycle Selector ─── */}
+      {/* ─── 2-Way Billing Cycle Selector ─── */}
       <section className="pb-10 px-4">
         <motion.div
           className="flex justify-center"
@@ -205,55 +252,42 @@ const Pricing = () => {
           custom={0}
         >
           <div className="inline-flex items-center p-1.5 rounded-2xl bg-gray-100 dark:bg-slate-900 border border-gray-200 dark:border-white/10 shadow-inner">
-            
-            <button
-              onClick={() => setBillingCycle('monthly')}
-              className={`px-5 py-2.5 rounded-xl text-xs sm:text-sm font-bold transition-all duration-300 ${
-                billingCycle === 'monthly'
-                  ? 'bg-brand-orange text-white shadow-md shadow-brand-orange/30'
-                  : 'text-gray-600 dark:text-slate-400 hover:text-gray-900 dark:hover:text-white'
-              }`}
-            >
-              Monthly
-            </button>
-
             <button
               onClick={() => setBillingCycle('quarterly')}
-              className={`relative px-5 py-2.5 rounded-xl text-xs sm:text-sm font-bold transition-all duration-300 flex items-center gap-1.5 ${
+              className={`relative px-6 py-2.5 rounded-xl text-xs sm:text-sm font-bold transition-all duration-300 flex items-center gap-1.5 ${
                 billingCycle === 'quarterly'
                   ? 'bg-brand-orange text-white shadow-md shadow-brand-orange/30'
                   : 'text-gray-600 dark:text-slate-400 hover:text-gray-900 dark:hover:text-white'
               }`}
             >
-              <span>3-Month</span>
-              <span className="hidden sm:inline-block text-[10px] px-1.5 py-0.5 rounded-md bg-green-500/20 text-green-400 font-extrabold uppercase">
-                Save
-              </span>
+              <span>3-Month Plan</span>
             </button>
 
             <button
               onClick={() => setBillingCycle('yearly')}
-              className={`relative px-5 py-2.5 rounded-xl text-xs sm:text-sm font-bold transition-all duration-300 flex items-center gap-1.5 ${
+              className={`relative px-6 py-2.5 rounded-xl text-xs sm:text-sm font-bold transition-all duration-300 flex items-center gap-1.5 ${
                 billingCycle === 'yearly'
                   ? 'bg-brand-orange text-white shadow-md shadow-brand-orange/30'
                   : 'text-gray-600 dark:text-slate-400 hover:text-gray-900 dark:hover:text-white'
               }`}
             >
-              <span>Yearly</span>
+              <span>Yearly Plan</span>
               <span className="hidden sm:inline-block text-[10px] px-1.5 py-0.5 rounded-md bg-amber-500/20 text-amber-300 font-extrabold uppercase">
-                Best Value
+                Save up to ₹997
               </span>
             </button>
-
           </div>
         </motion.div>
       </section>
 
       {/* ─── Pricing Cards Grid ─── */}
       <section className="pb-20 px-4">
-        <div className="max-w-7xl mx-auto grid grid-cols-1 md:grid-cols-3 gap-8 items-stretch">
+        <div className="max-w-7xl mx-auto grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8 items-stretch">
           {plansData.map((plan, idx) => {
             const price = plan.pricing[billingCycle];
+            const mrp = plan.mrp?.[billingCycle];
+            const saveText = plan.saveText?.[billingCycle];
+            const dailyRate = plan.dailyRate?.[billingCycle];
 
             return (
               <motion.div
@@ -291,14 +325,25 @@ const Pricing = () => {
                     </div>
 
                     {/* Price Header */}
-                    <div className="mt-4 flex items-baseline gap-1">
+                    <div className="mt-4 flex items-baseline gap-2 flex-wrap">
                       <span className="text-4xl sm:text-5xl font-black text-gray-900 dark:text-white tracking-tight">
-                        ₹{price}
+                        ₹{price.toLocaleString('en-IN')}
                       </span>
                       <span className="text-sm font-semibold text-gray-500 dark:text-slate-400">
-                        {getCycleLabel()}
+                        {getCycleLabel(plan)}
                       </span>
+                      {mrp && (
+                        <span className="text-xs line-through text-gray-400">
+                          ₹{mrp.toLocaleString('en-IN')}
+                        </span>
+                      )}
                     </div>
+                    {(saveText || dailyRate) && (
+                      <div className="mt-1.5 flex items-center gap-2 text-xs font-bold">
+                        {saveText && <span className="text-green-500">{saveText}</span>}
+                        {dailyRate && <span className="text-slate-400">• {dailyRate}</span>}
+                      </div>
+                    )}
 
                     <p className="mt-2 text-xs sm:text-sm text-gray-600 dark:text-slate-400 leading-relaxed">
                       {plan.description}
@@ -306,15 +351,20 @@ const Pricing = () => {
                   </div>
 
                   {/* Limits Highlight Box */}
-                  <div className="grid grid-cols-2 gap-2 p-3 rounded-2xl bg-gray-50 dark:bg-white/5 border border-gray-100 dark:border-white/5 mb-6 text-xs font-bold text-gray-800 dark:text-slate-200">
-                    <div className="flex items-center gap-2">
-                      <HiUsers className="w-4 h-4 text-brand-orange" />
-                      <span>{plan.workerLimit}</span>
+                  <div className="p-3 rounded-2xl bg-gray-50 dark:bg-white/5 border border-gray-100 dark:border-white/5 mb-6 space-y-1.5 text-xs font-bold text-gray-800 dark:text-slate-200">
+                    <div className="grid grid-cols-2 gap-2">
+                      <div className="flex items-center gap-2">
+                        <HiUsers className="w-4 h-4 text-brand-orange" />
+                        <span>{plan.workerLimit}</span>
+                      </div>
+                      <div className="flex items-center gap-2">
+                        <HiOfficeBuilding className="w-4 h-4 text-brand-orange" />
+                        <span>{plan.siteLimit}</span>
+                      </div>
                     </div>
-                    <div className="flex items-center gap-2">
-                      <HiOfficeBuilding className="w-4 h-4 text-brand-orange" />
-                      <span>{plan.siteLimit}</span>
-                    </div>
+                    <p className="text-[11px] font-medium text-gray-500 dark:text-slate-400">
+                      {plan.extraLimits}
+                    </p>
                   </div>
 
                   {/* Features list */}
@@ -379,36 +429,50 @@ const Pricing = () => {
                 <thead>
                   <tr className="bg-gray-50 dark:bg-slate-900/80 border-b border-gray-200 dark:border-white/10">
                     <th className="p-4 sm:p-5 font-bold text-gray-900 dark:text-white">Plan</th>
-                    <th className="p-4 sm:p-5 font-bold text-gray-900 dark:text-white">Worker Limit</th>
-                    <th className="p-4 sm:p-5 font-bold text-gray-900 dark:text-white">Site Limit</th>
+                    <th className="p-4 sm:p-5 font-bold text-gray-900 dark:text-white">Labour / Sites</th>
+                    <th className="p-4 sm:p-5 font-bold text-gray-900 dark:text-white">Supervisors / Admins / Storage</th>
                     <th className="p-4 sm:p-5 font-bold text-gray-900 dark:text-white">Key Features</th>
-                    <th className="p-4 sm:p-5 font-bold text-gray-900 dark:text-white text-right">Pricing (Monthly / 3-Mo / Yearly)</th>
+                    <th className="p-4 sm:p-5 font-bold text-gray-900 dark:text-white text-right">3-Month / Yearly</th>
                   </tr>
                 </thead>
                 <tbody className="divide-y divide-gray-100 dark:divide-white/5">
                   <tr className="hover:bg-gray-50/50 dark:hover:bg-white/5 transition-colors">
-                    <td className="p-4 sm:p-5 font-bold text-brand-orange">Free / Basic</td>
-                    <td className="p-4 sm:p-5 font-medium text-gray-700 dark:text-slate-300">Up to 20 Workers</td>
-                    <td className="p-4 sm:p-5 font-medium text-gray-700 dark:text-slate-300">Up to 2 Sites</td>
-                    <td className="p-4 sm:p-5 text-gray-600 dark:text-slate-400">Attendance, Worker Management, Salary Tracking, Basic Reports</td>
-                    <td className="p-4 sm:p-5 font-extrabold text-gray-900 dark:text-white text-right">₹70 / ₹149 / ₹499</td>
+                    <td className="p-4 sm:p-5 font-bold text-brand-orange">Free</td>
+                    <td className="p-4 sm:p-5 font-medium text-gray-700 dark:text-slate-300">5 Labour / 1 Site</td>
+                    <td className="p-4 sm:p-5 font-medium text-gray-700 dark:text-slate-300">0 Sup / 1 Admin / 50 MB</td>
+                    <td className="p-4 sm:p-5 text-gray-600 dark:text-slate-400">Attendance, Monthly Grid, QR Connection, Daily Wage, SOS</td>
+                    <td className="p-4 sm:p-5 font-extrabold text-gray-900 dark:text-white text-right">₹0 Forever</td>
+                  </tr>
+                  <tr className="hover:bg-gray-50/50 dark:hover:bg-white/5 transition-colors">
+                    <td className="p-4 sm:p-5 font-bold text-brand-orange">Starter</td>
+                    <td className="p-4 sm:p-5 font-medium text-gray-700 dark:text-slate-300">15 Labour / 3 Sites</td>
+                    <td className="p-4 sm:p-5 font-medium text-gray-700 dark:text-slate-300">0 Sup / 1 Admin / 250 MB</td>
+                    <td className="p-4 sm:p-5 text-gray-600 dark:text-slate-400">Peshgi, Payment History, PDF Salary Slips, Daily Work, Cloud Backup</td>
+                    <td className="p-4 sm:p-5 font-extrabold text-gray-900 dark:text-white text-right">₹199 / ₹599</td>
                   </tr>
                   <tr className="bg-brand-orange/5 hover:bg-brand-orange/10 transition-colors">
                     <td className="p-4 sm:p-5 font-bold text-brand-orange flex items-center gap-1.5">
-                      <span>Super</span>
-                      <span className="px-2 py-0.5 rounded-full bg-brand-orange text-white text-[10px] uppercase font-bold">Popular</span>
+                      <span>Pro</span>
+                      <span className="px-2 py-0.5 rounded-full bg-brand-orange text-white text-[10px] uppercase font-bold">Best Value</span>
                     </td>
-                    <td className="p-4 sm:p-5 font-medium text-gray-700 dark:text-slate-300">Up to 100 Workers</td>
-                    <td className="p-4 sm:p-5 font-medium text-gray-700 dark:text-slate-300">Up to 10 Sites</td>
-                    <td className="p-4 sm:p-5 text-gray-600 dark:text-slate-400">Materials, Expense Management, PDF/Excel Exports, Supervisors</td>
-                    <td className="p-4 sm:p-5 font-extrabold text-brand-orange text-right">₹149 / ₹249 / ₹999</td>
+                    <td className="p-4 sm:p-5 font-medium text-gray-700 dark:text-slate-300">75 Labour / 10 Sites</td>
+                    <td className="p-4 sm:p-5 font-medium text-gray-700 dark:text-slate-300">3 Sup / 1 Admin / 2 GB</td>
+                    <td className="p-4 sm:p-5 text-gray-600 dark:text-slate-400">GPS Attendance, Site Photos, Materials, Expenses, Excel/CSV, Live Collab</td>
+                    <td className="p-4 sm:p-5 font-extrabold text-brand-orange text-right">₹499 / ₹1,499</td>
                   </tr>
                   <tr className="hover:bg-gray-50/50 dark:hover:bg-white/5 transition-colors">
-                    <td className="p-4 sm:p-5 font-bold text-brand-orange">Premium</td>
-                    <td className="p-4 sm:p-5 font-bold text-green-600 dark:text-green-400">Unlimited</td>
-                    <td className="p-4 sm:p-5 font-bold text-green-600 dark:text-green-400">Unlimited</td>
-                    <td className="p-4 sm:p-5 text-gray-600 dark:text-slate-400">Multi-Admin, Organization Control, Live Dashboards, Priority Support</td>
-                    <td className="p-4 sm:p-5 font-extrabold text-gray-900 dark:text-white text-right">₹199 / ₹499 / ₹1599</td>
+                    <td className="p-4 sm:p-5 font-bold text-brand-orange">Business</td>
+                    <td className="p-4 sm:p-5 font-medium text-gray-700 dark:text-slate-300">250 Labour / 30 Sites</td>
+                    <td className="p-4 sm:p-5 font-medium text-gray-700 dark:text-slate-300">10 Sup / 2 Admins / 10 GB</td>
+                    <td className="p-4 sm:p-5 text-gray-600 dark:text-slate-400">Business Analytics, Multi-Site Financial Reports, RBAC, WhatsApp Priority</td>
+                    <td className="p-4 sm:p-5 font-extrabold text-gray-900 dark:text-white text-right">₹999 / ₹2,999</td>
+                  </tr>
+                  <tr className="hover:bg-gray-50/50 dark:hover:bg-white/5 transition-colors">
+                    <td className="p-4 sm:p-5 font-bold text-brand-orange">Enterprise</td>
+                    <td className="p-4 sm:p-5 font-bold text-green-600 dark:text-green-400">250+ / Custom</td>
+                    <td className="p-4 sm:p-5 font-bold text-green-600 dark:text-green-400">Custom</td>
+                    <td className="p-4 sm:p-5 text-gray-600 dark:text-slate-400">Multi-Admin, Advanced Permissions, Custom Reports &amp; Integrations</td>
+                    <td className="p-4 sm:p-5 font-extrabold text-gray-900 dark:text-white text-right">₹7,999 (Custom)</td>
                   </tr>
                 </tbody>
               </table>

@@ -1,90 +1,107 @@
 import React from 'react';
 import { Helmet } from 'react-helmet-async';
-import { HiOutlineDocumentText, HiOutlineMail, HiOutlineGlobeAlt, HiOutlinePrinter, HiOutlineChevronLeft } from 'react-icons/hi';
+import { HiOutlineDocumentText, HiOutlinePrinter, HiOutlineChevronLeft } from 'react-icons/hi';
 import { Link } from 'react-router-dom';
 
 const TermsConditions = () => {
   const sections = [
     {
       num: '1',
-      title: 'Agreement to Terms',
+      title: 'Acceptance of Terms',
       content: (
         <p className="text-slate-600 dark:text-slate-300 leading-relaxed text-sm">
-          By accessing or using the <strong>Haajari Manager</strong> application and website, you agree to be bound by these Terms &amp; Conditions. If you do not agree with all of these terms, you are prohibited from using the app and must discontinue use immediately.
+          By accessing and using the Haajari App, you accept and agree to be bound by the terms and provision of this agreement. If you do not agree to abide by the above, please do not use this service.
         </p>
       )
     },
     {
       num: '2',
-      title: 'User Representation',
+      title: 'Commercial & Business Use License',
       content: (
-        <p className="text-slate-600 dark:text-slate-300 leading-relaxed text-sm">
-          By using our services, you represent and warrant that: (1) all registration information you submit will be true, accurate, current, and complete; (2) you will maintain the accuracy of such information; (3) you have the legal capacity and agree to comply with these terms; and (4) your use of the services will not violate any applicable law or regulation.
-        </p>
+        <div className="space-y-2">
+          <p className="text-slate-600 dark:text-slate-300 leading-relaxed text-sm">
+            Haajari Manager is a commercial business-to-business (B2B) workforce and construction site management platform. Subject to your compliance with these Terms and any applicable subscription plan, we grant you a limited, non-exclusive, non-transferable, revocable license to access and use the Haajari App and its services for your legitimate commercial, business, and site-management operations (including managing workers, attendance, payroll, peshgi, materials, and reports). Under this license, you may not:
+          </p>
+          <ul className="list-disc pl-5 text-slate-600 dark:text-slate-300 text-sm space-y-1">
+            <li>Resell, sublicense, rent, lease, or redistribute the Haajari App software or platform as a standalone service to third parties</li>
+            <li>Modify, copy, or create derivative works of the app&apos;s source code, UI, or proprietary materials</li>
+            <li>Attempt to decompile, disassemble, or reverse engineer any software contained in the app</li>
+            <li>Remove any copyright, trademark, or other proprietary notations from the app or its generated templates</li>
+            <li>Use automated scrapers or &lsquo;mirror&rsquo; the platform&apos;s content or infrastructure on any other server</li>
+          </ul>
+        </div>
       )
     },
     {
       num: '3',
-      title: 'Site Attendance & Permissions',
+      title: 'Disclaimer',
       content: (
         <p className="text-slate-600 dark:text-slate-300 leading-relaxed text-sm">
-          The application requires specific device permissions (Location, Camera, Storage) to function correctly. You acknowledge that attendance verification depends on GPS coordinates and camera logs, and you agree to provide access to these permissions solely for operational workforce management purposes.
+          The materials on the Haajari App are provided on an &lsquo;as is&rsquo; basis. The Haajari App makes no warranties, expressed or implied, and hereby disclaims and negates all other warranties including, without limitation, implied warranties or conditions of merchantability, fitness for a particular purpose, or non-infringement of intellectual property or other violation of rights.
         </p>
       )
     },
     {
       num: '4',
-      title: 'Prohibited Activities',
+      title: 'Limitations',
       content: (
         <p className="text-slate-600 dark:text-slate-300 leading-relaxed text-sm">
-          You may not access or use the application for any purpose other than that for which we make it available. Prohibited activities include attempting to bypass security boundaries, spoofing GPS location coordinates to fake attendance, or upload malicious files.
+          In no event shall the Haajari App or its suppliers be liable for any damages (including, without limitation, damages for loss of data or profit, or due to business interruption) arising out of the use or inability to use the materials on the Haajari App.
         </p>
       )
     },
     {
       num: '5',
-      title: 'Limitation of Liability',
+      title: 'Accuracy of Materials',
       content: (
         <p className="text-slate-600 dark:text-slate-300 leading-relaxed text-sm">
-          In no event will we, our directors, or employees be liable to you or any third party for any direct, indirect, consequential, exemplary, incidental, special, or punitive damages arising from your use of the application, including lost profits, lost data, or attendance log disputes.
+          The materials appearing on the Haajari App could include technical, typographical, or photographic errors. The Haajari App does not warrant that any of the materials on the app are accurate, complete, or current. The Haajari App may make changes to the materials contained on the app at any time without notice.
         </p>
       )
     },
     {
       num: '6',
-      title: 'Termination & Account Deletion',
+      title: 'Materials on Other Sites',
       content: (
         <p className="text-slate-600 dark:text-slate-300 leading-relaxed text-sm">
-          We reserve the right to suspend or terminate accounts that violate these terms. Users can permanently delete their accounts and purge all company registries at any time via the Profile settings.
+          The Haajari App has not reviewed all of the sites linked to its website and is not responsible for the contents of any such linked site. The inclusion of any link does not imply endorsement by the Haajari App of the site. Use of any such linked website is at the user&apos;s own risk.
         </p>
       )
     },
     {
       num: '7',
-      title: 'Contact Us',
+      title: 'Modifications',
       content: (
-        <div className="space-y-4 pt-2">
-          <p className="text-slate-600 dark:text-slate-300 text-sm">
-            For questions or concerns regarding these terms, please contact:
-          </p>
-          <div className="bg-slate-50 dark:bg-slate-800/50 p-4 rounded-2xl border border-slate-100 dark:border-slate-800 space-y-3 max-w-md">
-            <h4 className="font-bold text-sm text-slate-800 dark:text-white">Haajari Manager Legal Team</h4>
-            <div className="flex items-center gap-2 text-xs text-slate-600 dark:text-slate-300">
-              <HiOutlineMail className="w-4 h-4 text-orange-500" />
-              <span>Email: </span>
-              <a href="mailto:support@haajarimanager.com" className="hover:text-orange-500 hover:underline font-semibold text-slate-800 dark:text-white">
-                support@haajarimanager.com
-              </a>
-            </div>
-            <div className="flex items-center gap-2 text-xs text-slate-600 dark:text-slate-300">
-              <HiOutlineGlobeAlt className="w-4 h-4 text-orange-500" />
-              <span>Website: </span>
-              <a href="https://haajarimanager.com" target="_blank" rel="noopener noreferrer" className="hover:text-orange-500 hover:underline font-semibold text-slate-800 dark:text-white">
-                https://haajarimanager.com
-              </a>
-            </div>
-          </div>
-        </div>
+        <p className="text-slate-600 dark:text-slate-300 leading-relaxed text-sm">
+          The Haajari App may revise these terms of service for the app at any time without notice. By using this app, you are agreeing to be bound by the then current version of these terms of service.
+        </p>
+      )
+    },
+    {
+      num: '8',
+      title: 'Governing Law',
+      content: (
+        <p className="text-slate-600 dark:text-slate-300 leading-relaxed text-sm">
+          These terms and conditions are governed by and construed in accordance with the laws of India, and you irrevocably submit to the exclusive jurisdiction of the courts in that location.
+        </p>
+      )
+    },
+    {
+      num: '9',
+      title: 'User Responsibilities',
+      content: (
+        <p className="text-slate-600 dark:text-slate-300 leading-relaxed text-sm">
+          Users are responsible for maintaining the confidentiality of their login information and for all activities that occur under their account. Users agree to accept responsibility for all activities that occur under their account and agree to inform the Haajari App immediately of any unauthorized use of their account.
+        </p>
+      )
+    },
+    {
+      num: '10',
+      title: 'Data Privacy',
+      content: (
+        <p className="text-slate-600 dark:text-slate-300 leading-relaxed text-sm">
+          Your use of the Haajari App is also governed by our <Link to="/privacy" className="text-brand-orange underline">Privacy Policy</Link>. Please review the Privacy Policy to understand our practices.
+        </p>
       )
     }
   ];
@@ -97,20 +114,19 @@ const TermsConditions = () => {
     <div className="min-h-screen bg-slate-50 dark:bg-brand-navyDeep transition-colors duration-300 py-12 px-4 sm:px-6 lg:px-8">
       <Helmet>
         <title>Terms &amp; Conditions — Haajari Manager</title>
-        <meta name="description" content="Official Terms &amp; Conditions for using Haajari Manager application services." />
+        <meta name="description" content="Terms and Conditions governing the use of Haajari Manager mobile application and web services." />
       </Helmet>
 
       <div className="max-w-[900px] mx-auto">
-        {/* Back Link */}
-        <div className="flex justify-between items-center mb-8 no-print">
-          <Link 
-            to="/" 
+        <div className="flex items-center justify-between mb-8 no-print">
+          <Link
+            to="/"
             className="flex items-center gap-1.5 text-xs font-semibold text-slate-500 hover:text-orange-500 dark:text-slate-400 dark:hover:text-orange-400 transition"
           >
             <HiOutlineChevronLeft className="w-4 h-4" />
             <span>Back to Home</span>
           </Link>
-          
+
           <button
             onClick={handlePrint}
             className="flex items-center gap-1.5 text-xs font-semibold bg-white dark:bg-slate-800 hover:bg-slate-100 dark:hover:bg-slate-700 text-slate-700 dark:text-white border border-slate-200 dark:border-slate-700 px-3.5 py-2 rounded-full shadow-sm transition"
@@ -120,14 +136,11 @@ const TermsConditions = () => {
           </button>
         </div>
 
-        {/* Header */}
         <div className="bg-white dark:bg-slate-900 border border-slate-100 dark:border-slate-800 rounded-3xl p-8 md:p-10 mb-8 shadow-sm text-left">
           <div className="flex items-center gap-3 mb-4">
-            <span className="w-10 h-10 rounded-2xl bg-orange-500 flex items-center justify-center text-white font-extrabold text-lg shadow-md shadow-orange-500/20">
-              H
-            </span>
+            <img src="/images/branding/app_icon_512.png" alt="Haajari Manager" className="w-10 h-10 rounded-2xl object-cover shadow-md shadow-orange-500/20" />
             <span className="font-sans font-bold text-lg text-slate-800 dark:text-white">
-              Haajari Manager
+              Haajari Manager (India)
             </span>
           </div>
 
@@ -135,20 +148,20 @@ const TermsConditions = () => {
             <HiOutlineDocumentText className="w-8 h-8 text-orange-500" />
             <span>Terms &amp; Conditions</span>
           </h1>
-          
+
           <p className="text-sm text-slate-500 dark:text-slate-400">
-            Please read these terms carefully before using our application.
+            Please read these terms carefully before using Haajari Manager.
           </p>
-          
+
           <div className="mt-6 pt-4 border-t border-slate-100 dark:border-slate-800/80 flex flex-wrap gap-4 text-xs font-semibold text-slate-400">
-            <span>Last Updated: 1 August 2026</span>
+            <span>Governing Law: India</span>
+            <span>Effective Version: 2026-12-01</span>
           </div>
         </div>
 
-        {/* Content */}
         <div className="space-y-6 text-left">
           {sections.map((sec, idx) => (
-            <section 
+            <section
               key={idx}
               className="bg-white dark:bg-slate-900 border border-slate-100 dark:border-slate-800 rounded-3xl p-6 md:p-8 shadow-sm"
             >
@@ -170,7 +183,7 @@ const TermsConditions = () => {
         </div>
 
         <div className="mt-12 text-center text-xs text-slate-400 no-print">
-          <p>© {new Date().getFullYear()} Haajari Manager. All Rights Reserved.</p>
+          <p>© {new Date().getFullYear()} Haajari Manager (India). All Rights Reserved.</p>
         </div>
       </div>
     </div>

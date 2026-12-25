@@ -106,7 +106,7 @@ const AccountDeletion = () => {
           </h1>
           
           <p className="text-slate-500 dark:text-slate-400 text-sm leading-relaxed">
-            In compliance with Google Play Store Data Safety requirements, you can submit a request to permanently delete your Haajari Manager user profile, company registry, sites, and worker rosters. Once submitted, our legal and compliance team will review and fulfill your request within 7 business days.
+            In compliance with India&apos;s DPDP Act 2023 and Google Play Data Safety requirements, you can permanently delete your account inside the app via <strong>Settings &rarr; Delete Account</strong> (confirmation modal: <em>&ldquo;Delete Account Permanently?&rdquo;</em>, which clears your profile, tokens, and biometric SecureStore keys immediately), or submit this web request form below.
           </p>
         </div>
 

@@ -1,55 +1,54 @@
 import React from 'react';
 import { Link } from 'react-router-dom';
 import { motion } from 'framer-motion';
-import { HiShieldCheck, HiCloud, HiCurrencyRupee, HiCode, HiDatabase, HiGlobeAlt, HiTerminal, HiArrowRight, HiMap, HiFolderOpen } from 'react-icons/hi';
-import { FaBrain, FaBuilding, FaRoad } from 'react-icons/fa';
+import { HiShieldCheck, HiCloud, HiCurrencyRupee, HiArrowRight } from 'react-icons/hi';
 
 const About = () => {
   const problems = [
     {
       id: 'fraud',
       title: 'Attendance Fraud',
-      description: 'Geofencing boundaries combined with photo verification eliminate proxy attendance and "buddy punching" entirely.',
+      description: 'Foreground GPS geofencing combined with morning & evening site photo logs eliminate proxy attendance and buddy punching.',
       icon: HiShieldCheck
     },
     {
       id: 'paperwork',
       title: 'Paper Register Loss',
-      description: 'Eliminate torn books and lost cards. All records are securely synced to the cloud, accessible offline on-site.',
+      description: 'Replace torn paper diaries with a live cloud-synced monthly attendance grid, materials log, and Daily Progress Reports (DPRs).',
       icon: HiCloud
     },
     {
       id: 'disputes',
-      title: 'Salary Disputes',
-      description: 'Automated wage calculation tracks daily rates, half-days, and overtime in real-time, eliminating wage reconciliation arguments.',
+      title: 'Wage & Peshgi Disputes',
+      description: 'Automated wage calculation tracks daily rates, half-days, overtime, advances (peshgi), and payment handovers with proof uploads.',
       icon: HiCurrencyRupee
     }
   ];
 
   const milestones = [
     {
-      quarter: 'Q1 2026',
-      status: 'Done',
-      title: 'Material Requests Launch',
-      description: 'Released materials requesting modules allowing supervisors to place material orders directly from sites.'
+      quarter: 'Phase 1',
+      status: 'Live',
+      title: 'Attendance, Monthly Grid & QR Connections',
+      description: 'Launched 5-tab Floating Pill navigation with center QR Scanner, Contractor/Supervisor/Worker roles, and 10+ worker skill categories.'
     },
     {
-      quarter: 'Q3 2026',
-      status: 'Current',
-      title: 'AI Assistant & Regional Voice',
-      description: 'Enabling regional language support, voice instructions, and AI analytics to help contractors query salaries verbally.'
+      quarter: 'Phase 2',
+      status: 'Live',
+      title: 'Site Control Center & Payment Handovers',
+      description: 'Released Daily Work tasks, Morning/Evening site photos, Materials inventory, Site Expenses, Issues & Emergency SOS, and Peshgi/Payroll.'
     },
     {
-      quarter: 'Q4 2026',
-      status: 'Upcoming',
-      title: 'ERP Integrations',
-      description: 'Adding seamless integrations with common accounting software such as Tally and Busy ERP for payroll auto-sync.'
+      quarter: 'Phase 3',
+      status: 'Live',
+      title: 'Ask HAI AI (Groq & Gemini) + 23 Languages',
+      description: 'Added RAG-powered Ask HAI assistant with voice entry in Hindi, Hinglish, Marathi, and English, plus full localization across 23 Indian languages.'
     },
     {
-      quarter: 'Q2 2027',
-      status: 'Future',
-      title: 'Biometric Device Sync',
-      description: 'Syncing physical site biometric thumbprint or facial scanners directly into the Haajari cloud database.'
+      quarter: 'Phase 4',
+      status: 'Live',
+      title: 'DPDP Act 2023 Compliance & Biometric Security',
+      description: 'Implemented on-device biometric lock, new-device login security alerts, consent controls, and one-tap DPDP personal data export.'
     }
   ];
 
@@ -92,13 +91,13 @@ const About = () => {
             className="space-y-6 text-left"
           >
             <h2 className="text-2xl md:text-3xl font-extrabold text-brand-navy dark:text-white tracking-tight">
-              What is Haajari App?
+              What is Haajari Manager?
             </h2>
             <p className="text-gray-600 dark:text-slate-300 leading-relaxed text-sm md:text-base">
-              Haajari App is a mobile-first construction management and workforce attendance tool designed to help developers, builders, and contractors track site activities effortlessly. 
+              Haajari Manager (India) is an online-first construction workforce and site management platform designed for Contractors, Site Supervisors, and Workers.
             </p>
             <p className="text-gray-600 dark:text-slate-300 leading-relaxed text-sm md:text-base">
-              By removing traditional paper diaries, Haajari registers geofenced check-ins, calculates salaries, registers material requests, and lets supervisors communicate in local dialects via an offline-first mobile sync model.
+              By replacing paper diaries with real-time Socket.IO cloud sync, Haajari Manager handles GPS-verified attendance, monthly grids, peshgi &amp; payroll, materials, site expenses, Daily Progress Reports, and Ask HAI AI in 23 Indian languages.
             </p>
             <div className="pt-2">
               <Link to="/features" className="btn-primary inline-flex">
@@ -113,18 +112,30 @@ const About = () => {
             whileInView={{ opacity: 1, x: 0 }}
             viewport={{ once: true }}
             transition={{ duration: 0.7 }}
-            className="h-[300px] sm:h-[400px] rounded-3xl bg-gradient-to-br from-brand-orange/20 to-blue-500/10 border border-brand-orange/10 dark:border-white/5 flex items-center justify-center p-8 relative overflow-hidden"
+            className="h-[300px] sm:h-[400px] rounded-3xl border border-brand-orange/20 dark:border-white/10 flex items-end p-6 relative overflow-hidden shadow-xl"
           >
-            {/* Visual compositions */}
-            <div className="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-48 h-48 bg-brand-orange/10 rounded-full blur-3xl pointer-events-none"></div>
-            <div className="z-10 flex flex-col items-center gap-4 text-center">
-              <span className="w-16 h-16 rounded-2xl bg-brand-orange text-white flex items-center justify-center text-3xl font-extrabold shadow-lg shadow-brand-orange/30">
-                H
-              </span>
-              <div className="flex gap-2">
-                <span className="bg-white/90 dark:bg-white/10 px-3 py-1 rounded-full text-xs font-bold shadow-sm flex items-center gap-1">👷 Attendance</span>
-                <span className="bg-white/90 dark:bg-white/10 px-3 py-1 rounded-full text-xs font-bold shadow-sm flex items-center gap-1">📍 Geofence</span>
-                <span className="bg-white/90 dark:bg-white/10 px-3 py-1 rounded-full text-xs font-bold shadow-sm flex items-center gap-1">🤖 AI Assist</span>
+            <img
+              src="/images/backgrounds/site_engineers.jpg"
+              alt="Construction site engineers using Haajari Manager"
+              className="absolute inset-0 w-full h-full object-cover"
+            />
+            <div className="absolute inset-0 bg-gradient-to-t from-brand-navyDeep/95 via-brand-navyDeep/40 to-transparent" />
+            <div className="relative z-10 flex flex-col gap-3 text-left w-full">
+              <div className="flex items-center gap-3">
+                <img
+                  src="/images/branding/app_icon_512.png"
+                  alt="Haajari Manager Icon"
+                  className="w-12 h-12 rounded-2xl shadow-lg shadow-brand-orange/30"
+                />
+                <div>
+                  <p className="text-white font-bold text-base">Haajari Manager</p>
+                  <p className="text-xs text-slate-300">com.haajari.app • 23 Indian Languages</p>
+                </div>
+              </div>
+              <div className="flex flex-wrap gap-2">
+                <span className="bg-white/15 backdrop-blur-md text-white px-3 py-1 rounded-full text-xs font-bold">👷 3 User Roles</span>
+                <span className="bg-white/15 backdrop-blur-md text-white px-3 py-1 rounded-full text-xs font-bold">📍 Foreground GPS</span>
+                <span className="bg-white/15 backdrop-blur-md text-white px-3 py-1 rounded-full text-xs font-bold">🤖 Ask HAI AI</span>
               </div>
             </div>
           </motion.div>
@@ -164,9 +175,9 @@ const About = () => {
           
           <div className="space-y-4 text-left">
             <span className="text-[10px] font-bold tracking-widest text-brand-orange uppercase">Our Mission</span>
-            <h3 className="text-2xl font-extrabold leading-tight">To empower builders with simple, transparent, offline-first tools that ensure fair records for every worker.</h3>
+            <h3 className="text-2xl font-extrabold leading-tight">To empower builders with simple, transparent, real-time tools that ensure fair records for every worker.</h3>
             <p className="text-slate-400 text-xs leading-relaxed max-w-lg">
-              We design software specifically for the rugged field conditions of construction sites. Our interface operates effortlessly even in low connectivity zones.
+              We design software specifically for Indian construction sites — supporting 23 regional languages, QR team linking, and transparent peshgi &amp; wage tracking.
             </p>
           </div>
 
@@ -196,7 +207,7 @@ const About = () => {
               >
                 {/* Timeline dot */}
                 <span className={`absolute -left-[31px] sm:-left-[39px] top-1.5 w-4 h-4 rounded-full border-4 border-brand-grayBg dark:border-brand-navyDeep ${
-                  milestone.status === 'Done' ? 'bg-green-500' : milestone.status === 'Current' ? 'bg-brand-orange animate-pulse' : 'bg-gray-400'
+                  milestone.status === 'Live' || milestone.status === 'Done' ? 'bg-green-500' : milestone.status === 'Current' ? 'bg-brand-orange animate-pulse' : 'bg-gray-400'
                 }`}></span>
                 
                 <div className="flex flex-col sm:flex-row sm:items-center gap-1 sm:gap-4 mb-1.5">

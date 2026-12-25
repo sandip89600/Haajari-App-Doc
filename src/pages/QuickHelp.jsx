@@ -3,7 +3,7 @@ import { useNavigate } from 'react-router-dom';
 import { motion } from 'framer-motion';
 import { 
   HiUser, HiCalendar, HiOfficeBuilding, HiUsers, 
-  HiLightningBolt, HiDocumentReport, HiShieldCheck, 
+  HiLightningBolt, HiChevronRight,
   HiArrowRight, HiSparkles, HiSupport 
 } from 'react-icons/hi';
 import { FaBrain } from 'react-icons/fa';
@@ -95,12 +95,12 @@ const QuickHelp = () => {
     },
     {
       title: 'Troubleshooting & Fixes',
-      desc: 'Resolve offline sync errors, crashing, camera device locks, and microphone settings.',
+      desc: 'Resolve real-time sync issues, crashing, camera device locks, and microphone settings.',
       icon: HiSupport,
       color: 'text-red-500 bg-red-50 dark:bg-red-950/30',
       articles: [
         { name: 'App Freezes or Crashes', id: 'app-not-opening' },
-        { name: 'Offline Mode & Syncing', id: 'internet-issues' },
+        { name: 'Online-First & Real-Time Sync', id: 'internet-issues' },
         { name: 'Camera Permissions', id: 'camera-permission' }
       ],
       categorySlug: 'troubleshooting'

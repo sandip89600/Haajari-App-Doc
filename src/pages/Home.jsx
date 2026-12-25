@@ -14,32 +14,65 @@ import ThreeBackground from '../components/ThreeBackground';
 /* ──────────────────────────── data ──────────────────────────── */
 
 const features = [
-  { icon: HiFingerPrint,    title: 'Smart Attendance',     desc: 'One-tap check-in with geofencing, photo proof, and offline sync for remote sites.' },
-  { icon: HiOfficeBuilding, title: 'Site Management',      desc: 'Create unlimited sites, assign supervisors, and monitor daily progress in real time.' },
-  { icon: FaBrain,          title: 'AI Assistant',          desc: 'Ask anything — get instant answers, voice commands, and smart workforce insights.' },
-  { icon: HiDocumentReport, title: 'Reports & Analytics',  desc: 'Auto-generated PDF reports, attendance logs, and exportable dashboards.' },
-  { icon: HiCurrencyDollar, title: 'Salary Management',    desc: 'Automated payroll calculations based on attendance, overtime, and advance deductions.' },
-  { icon: HiMicrophone,     title: 'Voice Commands',       desc: 'Hands-free operation with voice-powered attendance marking and site queries.' },
-  { icon: HiViewGrid,       title: 'Multi-Site Dashboard', desc: 'Unified command center across every project, team, and location — at a glance.' },
-  { icon: HiCamera,         title: 'Photo Verification',   desc: 'Identity verification through real-time photo capture — prevent ghost workers.' },
+  { icon: HiFingerPrint,    title: 'Smart Attendance & Grid', desc: 'Mark Present, Absent, Half-Day, or Overtime with GPS verification and a monthly spreadsheet grid.' },
+  { icon: HiOfficeBuilding, title: 'Site Control Center',     desc: 'Manage Daily Work, Morning/Evening Photos, Materials, Expenses, Instructions, Issues & SOS, and DPRs.' },
+  { icon: FaBrain,          title: 'Ask HAI AI Assistant',    desc: 'Powered by Groq & Gemini AI — query attendance, wages, and sites in English, Hindi, Hinglish, or Marathi.' },
+  { icon: HiDocumentReport, title: 'PDF & Excel Reports',     desc: 'Export Attendance PDFs, Salary Slips, Payment Summaries, CSV/Excel sheets, and Print HTML.' },
+  { icon: HiCurrencyDollar, title: 'Payroll & Peshgi',        desc: 'Automated daily wage calculation, advance (peshgi) tracking, payment handovers, and proof uploads.' },
+  { icon: HiMicrophone,     title: 'Voice Entry & 23 Languages', desc: 'Hands-free voice commands and full app interface in 23 Indian languages including Hindi & Marathi.' },
+  { icon: HiViewGrid,       title: 'Floating Pill & QR Dock', desc: '5-tab Floating Pill navigation with center QR Scanner to connect Contractors, Supervisors & Workers.' },
+  { icon: HiCamera,         title: 'Site Photo & Security',   desc: 'GPS-stamped work photos, on-device biometric lock, new-device alerts, and DPDP Act 2023 compliance.' },
+];
+
+const appRoles = [
+  {
+    title: 'Contractor / Builder',
+    image: '/images/roles/role_contractor.png',
+    tabs: 'Dashboard • Connection • Scan QR • Payroll • Site Control',
+    desc: 'Full command over multiple sites, supervisors, peshgi/payroll, materials, expenses, and Ask HAI analytics.'
+  },
+  {
+    title: 'Site Supervisor',
+    image: '/images/roles/role_supervisor.png',
+    tabs: 'Dashboard • Connection • Scan QR • Payroll • Site Control',
+    desc: 'Mark daily attendance, upload morning/evening site photos, log materials & expenses, and submit DPRs.'
+  },
+  {
+    title: 'Worker / Labour',
+    image: '/images/roles/role_labour.png',
+    tabs: 'Home • Site Cam • Scan QR • Summary • Profile',
+    desc: 'Link via QR/Unique ID, track your own attendance & daily wages, view peshgi balance, and share site cam updates.'
+  }
+];
+
+const workerCategories = [
+  { name: 'Bandhkam', img: '/images/categories/cat_bandkam.png' },
+  { name: 'Mistri', img: '/images/categories/cat_mistri.png' },
+  { name: 'Plaster', img: '/images/categories/cat_plaster.png' },
+  { name: 'Tiles', img: '/images/categories/cat_tiles.png' },
+  { name: 'Sutar', img: '/images/categories/cat_sutar.png' },
+  { name: 'Electrician', img: '/images/categories/cat_electrician.png' },
+  { name: 'Plumber', img: '/images/categories/cat_plumber.png' },
+  { name: 'Labour', img: '/images/categories/cat_labour.png' },
+  { name: 'Bai', img: '/images/categories/cat_bai.png' },
 ];
 
 const steps = [
-  { icon: HiUserAdd,        title: 'Create Account',        desc: 'Sign up in seconds with your phone number or email.' },
-  { icon: HiBriefcase,      title: 'Create Company',        desc: 'Set up your company profile with branding and preferences.' },
-  { icon: HiLocationMarker, title: 'Add Sites',             desc: 'Register construction sites with geofenced boundaries.' },
-  { icon: HiUsers,          title: 'Add Workers',           desc: 'Onboard your workforce with role-based access control.' },
-  { icon: HiClipboardCheck, title: 'Mark Attendance',       desc: 'One-tap check-in with photo proof and GPS verification.' },
-  { icon: HiTrendingUp,     title: 'Track Site Progress',   desc: 'Monitor daily logs, material usage, and milestones.' },
-  { icon: HiChartBar,       title: 'Generate Reports',      desc: 'Export PDF reports for attendance, salary, and site analytics.' },
-  { icon: HiSparkles,       title: 'Use AI Assistant',      desc: 'Get smart insights, voice commands, and instant answers.' },
+  { icon: HiUserAdd,        title: 'Sign Up with OTP or Google', desc: 'Register in seconds via Firebase Mobile OTP or Google Sign-In in your preferred language.' },
+  { icon: HiBriefcase,      title: 'Select Your Role',           desc: 'Choose Contractor/Builder, Site Supervisor, or Worker — each gets a tailored 5-tab workspace.' },
+  { icon: HiLocationMarker, title: 'Create Sites & Geofence',    desc: 'Add construction sites with foreground GPS boundaries and assign site supervisors.' },
+  { icon: HiUsers,          title: 'Connect Team via QR / ID',   desc: 'Add workers by skill category (Mistri, Bandhkam, Tiles, etc.) or link instantly via Scan QR.' },
+  { icon: HiClipboardCheck, title: 'Mark Attendance & Grid',     desc: 'Record Present, Half-Day, Absent, or Overtime in the daily view or monthly spreadsheet grid.' },
+  { icon: HiTrendingUp,     title: 'Site Control & DPRs',        desc: 'Track Daily Work, Morning/Evening Photos, Materials, Site Expenses, Issues & Emergency SOS.' },
+  { icon: HiChartBar,       title: 'Payroll, Peshgi & Reports',  desc: 'Settle advances (peshgi), log payment handovers, and export PDF Salary Slips or Excel/CSV.' },
+  { icon: HiSparkles,       title: 'Ask HAI AI & Voice',         desc: 'Use voice commands or chat with HAI in Hindi, Hinglish, Marathi, or English for instant answers.' },
 ];
 
 const stats = [
-  { value: 500,   suffix: '+', label: 'Sites Managed' },
-  { value: 10000, suffix: '+', label: 'Workers Tracked' },
-  { value: 99.9,  suffix: '%', label: 'Uptime' },
-  { value: 50,    suffix: '+', label: 'Features' },
+  { value: 23, suffix: '',  label: 'Indian Languages' },
+  { value: 3,  suffix: '',  label: 'Role-Based Workspaces' },
+  { value: 30, suffix: 'd', label: 'Free Trial Period' },
+  { value: 10, suffix: '+', label: 'Worker Skill Trades' },
 ];
 
 /* ──────────────── reusable animation variants ──────────────── */
@@ -265,14 +298,14 @@ const Home = () => {
         {/* 8 Screen Card Grid */}
         <div className="grid grid-cols-2 sm:grid-cols-2 lg:grid-cols-4 gap-6 max-w-7xl mx-auto mb-12">
           {[
-            { name: 'Dashboard', desc: 'Real-time overview of workforce and site stats.', icon: '📊', color: 'from-blue-500/20 to-cyan-500/10' },
-            { name: 'Attendance Screen', desc: 'Tap-to-mark monthly attendance logs.', icon: '📅', color: 'from-emerald-500/20 to-teal-500/10' },
-            { name: 'Site Management', desc: 'Geofenced site boundaries & supervisor roles.', icon: '📍', color: 'from-orange-500/20 to-yellow-500/10' },
-            { name: 'AI Chat', desc: 'Regional language querying for quick calculations.', icon: '🤖', color: 'from-purple-500/20 to-pink-500/10' },
-            { name: 'Reports', desc: 'Daily logs exportable to PDF and Excel.', icon: '📥', color: 'from-indigo-500/20 to-blue-500/10' },
-            { name: 'Worker Profile', desc: 'Complete history, rates, and skill classification.', icon: '👤', color: 'from-teal-500/20 to-green-500/10' },
-            { name: 'Salary Summary', desc: 'Advance logs and automated wage sheets.', icon: '💰', color: 'from-yellow-500/20 to-orange-500/10' },
-            { name: 'Settings Screen', desc: 'Billing details, push alerts, and global access.', icon: '⚙️', color: 'from-slate-500/20 to-zinc-500/10' }
+            { name: 'Navigation & Tabs', desc: '5-slot Floating Pill Navigation with elevated center QR Scanner.', icon: '🧭', color: 'from-orange-500/20 to-amber-500/10' },
+            { name: 'Dashboard', desc: 'Contractor, Supervisor & Worker role-based live dashboards.', icon: '📊', color: 'from-blue-500/20 to-cyan-500/10' },
+            { name: 'Attendance', desc: 'Daily marking + Monthly spreadsheet grid with GPS verification.', icon: '📅', color: 'from-emerald-500/20 to-teal-500/10' },
+            { name: 'Site Control', desc: 'Daily Work, Site Photos, Materials, Expenses, Issues & SOS, DPR.', icon: '🏗️', color: 'from-orange-500/20 to-yellow-500/10' },
+            { name: 'Payroll', desc: 'Automated wages, Peshgi (advances), handovers & payment proofs.', icon: '💰', color: 'from-yellow-500/20 to-orange-500/10' },
+            { name: 'Ask HAI', desc: 'Groq & Gemini AI chat + voice queries in Hindi, Hinglish & Marathi.', icon: '🤖', color: 'from-purple-500/20 to-pink-500/10' },
+            { name: 'Reports', desc: 'Export Attendance PDF, Salary Slips, CSV/Excel & Print HTML.', icon: '📥', color: 'from-indigo-500/20 to-blue-500/10' },
+            { name: 'Roles & Trades', desc: 'Contractor, Supervisor & Worker roles + 10+ trade skill categories.', icon: '👷', color: 'from-teal-500/20 to-green-500/10' }
           ].map((scr, idx) => (
             <motion.div
               key={idx}
@@ -295,14 +328,46 @@ const Home = () => {
               </div>
               
               <Link 
-                to={`/screenshots?tab=${scr.name}`}
+                to={`/screenshots?tab=${encodeURIComponent(scr.name)}`}
                 className="text-[10px] font-bold text-blue-500 group-hover:text-brand-orange mt-4 flex items-center gap-1"
               >
-                <span>View Mockup</span>
+                <span>Explore Screen</span>
                 <HiArrowRight className="w-3 h-3 transition-transform group-hover:translate-x-1" />
               </Link>
             </motion.div>
           ))}
+        </div>
+
+        {/* Role-Based Workspaces & Worker Trades */}
+        <div className="max-w-7xl mx-auto mt-16 mb-12 space-y-10">
+          <div className="grid grid-cols-1 md:grid-cols-3 gap-6">
+            {appRoles.map((role, idx) => (
+              <div key={idx} className="glass-card rounded-3xl p-6 border border-gray-100 dark:border-white/10 text-left flex flex-col gap-4">
+                <div className="flex items-center gap-4">
+                  <img src={role.image} alt={role.title} className="w-16 h-16 rounded-2xl object-contain bg-brand-orange/10 p-1.5" />
+                  <div>
+                    <h4 className="font-bold text-lg text-brand-navy dark:text-white">{role.title}</h4>
+                    <p className="text-[11px] font-semibold text-brand-orange">{role.tabs}</p>
+                  </div>
+                </div>
+                <p className="text-xs text-gray-500 dark:text-slate-400 leading-relaxed">{role.desc}</p>
+              </div>
+            ))}
+          </div>
+
+          <div className="glass-card rounded-3xl p-6 border border-gray-100 dark:border-white/10">
+            <p className="text-xs font-bold uppercase tracking-widest text-brand-orange mb-4 text-center">
+              Built-in Worker Skill Categories
+            </p>
+            <div className="flex flex-wrap justify-center gap-4">
+              {workerCategories.map((cat) => (
+                <div key={cat.name} className="flex items-center gap-2 px-3.5 py-2 rounded-2xl bg-white/70 dark:bg-brand-navyDark/80 border border-gray-100 dark:border-white/10">
+                  <img src={cat.img} alt={cat.name} className="w-7 h-7 object-contain" />
+                  <span className="text-xs font-semibold text-brand-navy dark:text-slate-200">{cat.name}</span>
+                </div>
+              ))}
+            </div>
+          </div>
         </div>
 
         <div className="text-center">
@@ -517,19 +582,23 @@ const Home = () => {
               <span className="gradient-text">Workforce Management?</span>
             </h2>
             <p className="text-base md:text-lg text-slate-300 max-w-xl mx-auto leading-relaxed">
-              Join hundreds of construction teams already on the waitlist for Haajari.
+              Start your 30-day free trial on Haajari Manager — manage attendance, peshgi, sites, and Ask HAI AI in 23 Indian languages.
             </p>
-            <a
-              href="#waitlist"
-              onClick={(e) => {
-                e.preventDefault();
-                document.getElementById('waitlist')?.scrollIntoView({ behavior: 'smooth' });
-              }}
-              className="btn-primary inline-flex"
-            >
-              Join Waitlist
-              <HiArrowRight className="w-4 h-4" />
-            </a>
+            <div className="flex flex-wrap justify-center gap-4">
+              <a
+                href="https://play.google.com/store/apps/details?id=com.haajari.app"
+                target="_blank"
+                rel="noopener noreferrer"
+                className="btn-primary inline-flex"
+              >
+                <FaGooglePlay className="w-4 h-4" />
+                <span>Download on Google Play</span>
+              </a>
+              <Link to="/pricing" className="btn-secondary inline-flex">
+                <span>View Plans &amp; Pricing</span>
+                <HiArrowRight className="w-4 h-4" />
+              </Link>
+            </div>
           </div>
         </motion.div>
       </section>

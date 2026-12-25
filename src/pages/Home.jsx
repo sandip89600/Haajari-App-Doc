@@ -282,7 +282,7 @@ const Home = () => {
             viewport={{ once: true }}
             transition={{ duration: 0.6, delay: 0.1 }}
           >
-            See Haajari App <span className="gradient-text">in Action</span>
+            See Haajari Manager <span className="gradient-text">in Action</span>
           </motion.h2>
           <motion.p
             className="section-subheading mx-auto"
@@ -402,7 +402,7 @@ const Home = () => {
             viewport={{ once: true }}
             transition={{ duration: 0.6, delay: 0.2 }}
           >
-            From sign-up to AI-powered insights — here&rsquo;s how Haajari transforms your workflow.
+            From sign-up to AI-powered insights — here&rsquo;s how Haajari Manager transforms your workflow.
           </motion.p>
         </div>
 
@@ -478,7 +478,7 @@ const Home = () => {
             viewport={{ once: true }}
             transition={{ duration: 0.6, delay: 0.1 }}
           >
-            Get Haajari on <span className="gradient-text">Google Play</span>
+            Get Haajari Manager on <span className="gradient-text">Google Play</span>
           </motion.h2>
           <motion.p
             className="section-subheading mx-auto"
@@ -487,7 +487,7 @@ const Home = () => {
             viewport={{ once: true }}
             transition={{ duration: 0.6, delay: 0.2 }}
           >
-            Download the official Haajari App directly for your Android smartphone and start managing your site today.
+            Download the official Haajari Manager app directly for your Android smartphone and start managing your site today.
           </motion.p>
         </div>
 

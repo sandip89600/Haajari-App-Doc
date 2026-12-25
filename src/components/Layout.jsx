@@ -83,7 +83,7 @@ const Layout = ({ children }) => {
                   className="w-10 h-10 rounded-2xl object-cover shadow-lg shadow-brand-orange/30 group-hover:shadow-xl group-hover:shadow-brand-orange/40 transition-all duration-300 group-hover:scale-105"
                 />
                 <span className="font-sans font-bold text-xl md:text-2xl tracking-tight text-brand-navy dark:text-white">
-                  Haajari<span className="text-brand-orange">.</span>
+                  Haajari<span className="text-brand-orange">Manager</span>
                 </span>
               </Link>
             </div>
@@ -221,7 +221,7 @@ const Layout = ({ children }) => {
                     className="w-10 h-10 rounded-2xl object-cover shadow-lg shadow-brand-orange/30"
                   />
                   <span className="font-sans font-bold text-2xl tracking-tight text-white">
-                    Haajari<span className="text-brand-orange">.</span>
+                    Haajari<span className="text-brand-orange">Manager</span>
                   </span>
                 </Link>
                 <p className="text-sm text-slate-400 mt-4 max-w-sm leading-relaxed">

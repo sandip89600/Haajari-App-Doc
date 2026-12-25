@@ -7,18 +7,18 @@ export const docsData = [
       {
         id: "how-to-sign-up",
         title: "How to Sign Up",
-        summary: "Learn how to register a new supervisor or contractor account on Haajari App.",
+        summary: "Learn how to register a new supervisor or contractor account on Haajari Manager.",
         readTime: "2 min read",
         lastUpdated: "July 7, 2026",
         content: `
-# How to Sign Up on Haajari App
+# How to Sign Up on Haajari Manager
 
-Welcome to Haajari App! Getting started takes less than two minutes. Follow this guide to set up your contractor or supervisor account.
+Welcome to Haajari Manager! Getting started takes less than two minutes. Follow this guide to set up your contractor or supervisor account.
 
 ### Step-by-Step Registration
 
-1. **Download the App**: Install Haajari App directly from the [Google Play Store](https://play.google.com/store/apps/details?id=com.haajari.app).
-2. **Open the App**: Tap the Haajari icon on your device.
+1. **Download the App**: Install Haajari Manager directly from the [Google Play Store](https://play.google.com/store/apps/details?id=com.haajari.app).
+2. **Open the App**: Tap the Haajari Manager icon on your device.
 3. **Select Language**: Choose your preferred language (English, Hindi, Marathi, Gujarati, etc.).
 4. **Enter Mobile Number**: Input your 10-digit mobile phone number.
 5. **Verify OTP**: You will receive a 6-digit One-Time Password via SMS. Enter it to verify your number.
@@ -552,7 +552,7 @@ View historic performance metrics.
 
 - Attendance consistency chart (e.g., 92% attendance).
 - Log of all historical sites they worked on.
-- Total lifetime payouts received through Haajari App.
+- Total lifetime payouts received through Haajari Manager.
 `
       }
     ]
@@ -571,7 +571,7 @@ View historic performance metrics.
         content: `
 # Salary Calculation Engine
 
-Haajari App calculates wages in real-time, eliminating manual diary errors.
+Haajari Manager calculates wages in real-time, eliminating manual diary errors.
 
 ### The Formula:
 $$\\text{Total Payable} = (\\text{Days Worked} \\times \\text{Daily Rate}) + \\text{Overtime Pay} - \\text{Advance Payments}$$
@@ -606,7 +606,7 @@ Assign specific daily values to skilled vs. unskilled workers.
         content: `
 # Custom Wages & Advances
 
-Workers frequently require advance cash (kharchi). Haajari handles this gracefully.
+Workers frequently require advance cash (kharchi / peshgi). Haajari Manager handles this gracefully.
 
 - Tap **Add Advance / Debit** on the worker's dashboard.
 - Input the amount (e.g., ₹2000) and the reason (e.g., festival advance).
@@ -648,7 +648,7 @@ Make payroll handovers easy.
   {
     id: "ai-assistant",
     title: "AI Assistant",
-    description: "Interact with Haajari AI for instant voice updates and analysis",
+    description: "Interact with Ask HAI AI for instant voice updates and analysis",
     articles: [
       {
         id: "ai-chat",
@@ -987,7 +987,7 @@ You can cancel anytime.
 
 If the app freezes on the splash screen, follow these fixes:
 
-1. **Clear App Cache**: Go to Android settings -> Apps -> Haajari -> Storage -> Clear Cache.
+1. **Clear App Cache**: Go to Android settings -> Apps -> Haajari Manager -> Storage -> Clear Cache.
 2. **Update App**: Make sure you are running the latest version from the Play Store.
 3. **Restart Device**: Reboots clear temporary RAM glitches.
 `
@@ -1060,7 +1060,7 @@ Common issues:
 
 Photo verification requires camera access.
 
-- Go to Phone Settings -> Apps -> Haajari -> **Permissions**.
+- Go to Phone Settings -> Apps -> Haajari Manager -> **Permissions**.
 - Select **Camera** -> **Allow only while using the app**.
 `
       },
@@ -1075,7 +1075,7 @@ Photo verification requires camera access.
 
 Enable voice notes.
 
-- Go to Settings -> Apps -> Haajari -> **Permissions**.
+- Go to Settings -> Apps -> Haajari Manager -> **Permissions**.
 - Set **Microphone** to **Allow**.
 `
       }

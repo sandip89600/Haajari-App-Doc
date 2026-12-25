@@ -60,7 +60,7 @@ const Blog = () => {
           transition={{ delay: 0.2 }}
           className="text-base md:text-lg text-gray-500 dark:text-slate-400"
         >
-          Stay updated with the latest construction technologies, workforce management tips, and Haajari updates.
+          Stay updated with the latest construction technologies, workforce management tips, and Haajari Manager updates.
         </motion.p>
       </section>
 

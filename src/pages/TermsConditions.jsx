@@ -10,7 +10,7 @@ const TermsConditions = () => {
       title: 'Acceptance of Terms',
       content: (
         <p className="text-slate-600 dark:text-slate-300 leading-relaxed text-sm">
-          By accessing and using the Haajari App, you accept and agree to be bound by the terms and provision of this agreement. If you do not agree to abide by the above, please do not use this service.
+          By accessing and using Haajari Manager, you accept and agree to be bound by the terms and provision of this agreement. If you do not agree to abide by the above, please do not use this service.
         </p>
       )
     },
@@ -20,10 +20,10 @@ const TermsConditions = () => {
       content: (
         <div className="space-y-2">
           <p className="text-slate-600 dark:text-slate-300 leading-relaxed text-sm">
-            Haajari Manager is a commercial business-to-business (B2B) workforce and construction site management platform. Subject to your compliance with these Terms and any applicable subscription plan, we grant you a limited, non-exclusive, non-transferable, revocable license to access and use the Haajari App and its services for your legitimate commercial, business, and site-management operations (including managing workers, attendance, payroll, peshgi, materials, and reports). Under this license, you may not:
+            Haajari Manager is a commercial business-to-business (B2B) workforce and construction site management platform. Subject to your compliance with these Terms and any applicable subscription plan, we grant you a limited, non-exclusive, non-transferable, revocable license to access and use Haajari Manager and its services for your legitimate commercial, business, and site-management operations (including managing workers, attendance, payroll, peshgi, materials, and reports). Under this license, you may not:
           </p>
           <ul className="list-disc pl-5 text-slate-600 dark:text-slate-300 text-sm space-y-1">
-            <li>Resell, sublicense, rent, lease, or redistribute the Haajari App software or platform as a standalone service to third parties</li>
+            <li>Resell, sublicense, rent, lease, or redistribute Haajari Manager software or platform as a standalone service to third parties</li>
             <li>Modify, copy, or create derivative works of the app&apos;s source code, UI, or proprietary materials</li>
             <li>Attempt to decompile, disassemble, or reverse engineer any software contained in the app</li>
             <li>Remove any copyright, trademark, or other proprietary notations from the app or its generated templates</li>
@@ -37,7 +37,7 @@ const TermsConditions = () => {
       title: 'Disclaimer',
       content: (
         <p className="text-slate-600 dark:text-slate-300 leading-relaxed text-sm">
-          The materials on the Haajari App are provided on an &lsquo;as is&rsquo; basis. The Haajari App makes no warranties, expressed or implied, and hereby disclaims and negates all other warranties including, without limitation, implied warranties or conditions of merchantability, fitness for a particular purpose, or non-infringement of intellectual property or other violation of rights.
+          The materials on Haajari Manager are provided on an &lsquo;as is&rsquo; basis. The Haajari App makes no warranties, expressed or implied, and hereby disclaims and negates all other warranties including, without limitation, implied warranties or conditions of merchantability, fitness for a particular purpose, or non-infringement of intellectual property or other violation of rights.
         </p>
       )
     },
@@ -46,7 +46,7 @@ const TermsConditions = () => {
       title: 'Limitations',
       content: (
         <p className="text-slate-600 dark:text-slate-300 leading-relaxed text-sm">
-          In no event shall the Haajari App or its suppliers be liable for any damages (including, without limitation, damages for loss of data or profit, or due to business interruption) arising out of the use or inability to use the materials on the Haajari App.
+          In no event shall Haajari Manager or its suppliers be liable for any damages (including, without limitation, damages for loss of data or profit, or due to business interruption) arising out of the use or inability to use the materials on Haajari Manager.
         </p>
       )
     },
@@ -55,7 +55,7 @@ const TermsConditions = () => {
       title: 'Accuracy of Materials',
       content: (
         <p className="text-slate-600 dark:text-slate-300 leading-relaxed text-sm">
-          The materials appearing on the Haajari App could include technical, typographical, or photographic errors. The Haajari App does not warrant that any of the materials on the app are accurate, complete, or current. The Haajari App may make changes to the materials contained on the app at any time without notice.
+          The materials appearing on Haajari Manager could include technical, typographical, or photographic errors. The Haajari App does not warrant that any of the materials on the app are accurate, complete, or current. The Haajari App may make changes to the materials contained on the app at any time without notice.
         </p>
       )
     },
@@ -64,7 +64,7 @@ const TermsConditions = () => {
       title: 'Materials on Other Sites',
       content: (
         <p className="text-slate-600 dark:text-slate-300 leading-relaxed text-sm">
-          The Haajari App has not reviewed all of the sites linked to its website and is not responsible for the contents of any such linked site. The inclusion of any link does not imply endorsement by the Haajari App of the site. Use of any such linked website is at the user&apos;s own risk.
+          The Haajari App has not reviewed all of the sites linked to its website and is not responsible for the contents of any such linked site. The inclusion of any link does not imply endorsement by Haajari Manager of the site. Use of any such linked website is at the user&apos;s own risk.
         </p>
       )
     },
@@ -73,7 +73,7 @@ const TermsConditions = () => {
       title: 'Modifications',
       content: (
         <p className="text-slate-600 dark:text-slate-300 leading-relaxed text-sm">
-          The Haajari App may revise these terms of service for the app at any time without notice. By using this app, you are agreeing to be bound by the then current version of these terms of service.
+          Haajari Manager may revise these terms of service for the app at any time without notice. By using this app, you are agreeing to be bound by the then current version of these terms of service.
         </p>
       )
     },
@@ -91,7 +91,7 @@ const TermsConditions = () => {
       title: 'User Responsibilities',
       content: (
         <p className="text-slate-600 dark:text-slate-300 leading-relaxed text-sm">
-          Users are responsible for maintaining the confidentiality of their login information and for all activities that occur under their account. Users agree to accept responsibility for all activities that occur under their account and agree to inform the Haajari App immediately of any unauthorized use of their account.
+          Users are responsible for maintaining the confidentiality of their login information and for all activities that occur under their account. Users agree to accept responsibility for all activities that occur under their account and agree to inform Haajari Manager immediately of any unauthorized use of their account.
         </p>
       )
     },

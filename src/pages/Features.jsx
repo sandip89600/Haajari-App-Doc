@@ -252,7 +252,7 @@ export default function Features() {
             custom={2}
             className="section-subheading mx-auto mt-6 max-w-2xl"
           >
-            Haajari brings attendance, payroll, site management, AI analytics,
+            Haajari Manager brings attendance, payroll, site management, AI analytics,
             and workforce tools into one powerful platform — designed
             specifically for the construction industry.
           </motion.p>
@@ -309,7 +309,7 @@ export default function Features() {
             className="mx-auto mt-6 max-w-xl text-lg text-gray-600 dark:text-gray-400"
           >
             Built for contractors, site supervisors, and builders who want to
-            streamline their construction management with Haajari.
+            streamline their construction management with Haajari Manager.
           </motion.p>
 
           <motion.div

@@ -108,10 +108,10 @@ const LaunchCountdown = ({ id = 'countdown' }) => {
 
           <h3 className="font-sans font-extrabold text-xl sm:text-2xl md:text-3xl text-white tracking-tight flex items-center justify-center gap-2">
             {timeLeft.isLive ? (
-              <span className="gradient-text">🎉 Haajari is Live!</span>
+              <span className="gradient-text">🎉 Haajari Manager is Live!</span>
             ) : (
               <>
-                <span>Haajari Launches In</span>
+                <span>Haajari Manager Launches In</span>
               </>
             )}
           </h3>

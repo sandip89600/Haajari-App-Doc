@@ -77,11 +77,11 @@ const About = () => {
             Building the Future of <span className="gradient-text">Construction Management</span>
           </h1>
           <p className="section-subheading mx-auto">
-            Haajari App was built to bridge the gap between contractor offices and site activities. We digitize worker presence, protect payroll records, and power sites with AI.
+            Haajari Manager was built to bridge the gap between contractor offices and site activities. We digitize worker presence, protect payroll records, and power sites with AI.
           </p>
         </div>
 
-        {/* What is Haajari */}
+        {/* What is Haajari Manager */}
         <div className="grid grid-cols-1 lg:grid-cols-2 gap-12 items-center mb-28">
           <motion.div 
             initial={{ opacity: 0, x: -30 }}
@@ -144,7 +144,7 @@ const About = () => {
         {/* Problems We Solve */}
         <div className="mb-28 text-center">
           <span className="section-badge mb-3">Problems Solved</span>
-          <h2 className="section-heading mb-12 text-brand-navy dark:text-white">Why We Built Haajari</h2>
+          <h2 className="section-heading mb-12 text-brand-navy dark:text-white">Why We Built Haajari Manager</h2>
           
           <motion.div 
             variants={containerVariants}

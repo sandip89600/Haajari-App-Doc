@@ -1,4 +1,4 @@
-import React from 'react';
+import React, { useState } from 'react';
 import { motion } from 'framer-motion';
 import { Link } from 'react-router-dom';
 import {
@@ -10,15 +10,21 @@ import {
   HiMicrophone,
   HiCamera,
   HiArrowRight,
+  HiSparkles,
 } from 'react-icons/hi';
-import { FaBrain } from 'react-icons/fa';
+import { FaBrain, FaGooglePlay } from 'react-icons/fa';
 
-/* ------------------------------------------------------------------ */
-/*  Data                                                               */
-/* ------------------------------------------------------------------ */
+const categories = [
+  { id: 'all', label: 'All Features' },
+  { id: 'attendance', label: 'Attendance & Sites' },
+  { id: 'payroll', label: 'Payroll & Reports' },
+  { id: 'ai', label: 'Ask HAI & Languages' },
+  { id: 'security', label: 'Team & Security' },
+];
 
 const features = [
   {
+    category: 'attendance',
     icon: HiCheckCircle,
     title: 'Smart Attendance & Monthly Grid',
     description:
@@ -32,6 +38,7 @@ const features = [
     accent: true,
   },
   {
+    category: 'attendance',
     icon: HiLocationMarker,
     title: 'Site Control Center',
     description:
@@ -45,19 +52,7 @@ const features = [
     accent: false,
   },
   {
-    icon: FaBrain,
-    title: 'Ask HAI (AI Assistant)',
-    description:
-      'RAG-powered construction AI assistant built with Groq & Google Gemini AI. Query attendance, wages, payments, and site progress naturally in English, Hindi, Hinglish, or Marathi.',
-    bullets: [
-      'Understands English, Hindi, Hinglish & Marathi',
-      'Instant wage, peshgi & attendance queries',
-      'Voice command processing (/voice/process)',
-      'Read-only safety — never alters registers without approval',
-    ],
-    accent: false,
-  },
-  {
+    category: 'payroll',
     icon: HiCurrencyRupee,
     title: 'Salary, Peshgi & Payment Handover',
     description:
@@ -71,6 +66,7 @@ const features = [
     accent: true,
   },
   {
+    category: 'payroll',
     icon: HiChartBar,
     title: 'Reports & Exports',
     description:
@@ -81,9 +77,37 @@ const features = [
       'CSV / Excel export & Print HTML support',
       'Multi-site Business Pulse analytics',
     ],
+    accent: false,
+  },
+  {
+    category: 'ai',
+    icon: FaBrain,
+    title: 'Ask HAI (AI Assistant)',
+    description:
+      'RAG-powered construction AI assistant built with Groq & Google Gemini AI. Query attendance, wages, payments, and site progress naturally in English, Hindi, Hinglish, or Marathi.',
+    bullets: [
+      'Understands English, Hindi, Hinglish & Marathi',
+      'Instant wage, peshgi & attendance queries',
+      'Voice command processing (/voice/process)',
+      'Read-only safety — never alters registers without approval',
+    ],
     accent: true,
   },
   {
+    category: 'ai',
+    icon: HiMicrophone,
+    title: '23 Indian Languages & Voice Entry',
+    description:
+      'Operate Haajari Manager in 23 Indian languages — including Hindi, Marathi, Gujarati, Bengali, Tamil, Telugu, Kannada, Punjabi, and Urdu — with voice command support.',
+    bullets: [
+      'Full UI localized in 23 Indian languages',
+      'Voice notes in site Instructions & Ask HAI (Sarvam AI)',
+      'Real-time Socket.IO updates & Expo push alerts',
+    ],
+    accent: false,
+  },
+  {
+    category: 'security',
     icon: HiUserGroup,
     title: 'Workforce & QR / Unique ID Connections',
     description:
@@ -94,21 +118,10 @@ const features = [
       '10+ built-in construction skill categories',
       'Optional contact sync to find & connect your team',
     ],
-    accent: false,
+    accent: true,
   },
   {
-    icon: HiMicrophone,
-    title: '23 Indian Languages & Voice Entry',
-    description:
-      'Operate Haajari Manager in 23 Indian languages — including Hindi, Marathi, Gujarati, Bengali, Tamil, Telugu, Kannada, Punjabi, and Urdu — with voice command support.',
-    bullets: [
-      'Full UI localized in 23 Indian languages',
-      'Voice notes in site Instructions & Ask HAI',
-      'Real-time Socket.IO updates & Expo push alerts',
-    ],
-    accent: false,
-  },
-  {
+    category: 'security',
     icon: HiCamera,
     title: 'Site Photos, Biometric & DPDP Security',
     description:
@@ -119,215 +132,152 @@ const features = [
       'Real-time new-device security alert modals',
       'DPDP Act 2023 data export & consent controls',
     ],
-    accent: true,
+    accent: false,
   },
 ];
 
-/* ------------------------------------------------------------------ */
-/*  Animation Variants                                                 */
-/* ------------------------------------------------------------------ */
-
-const containerVariants = {
-  hidden: {},
-  visible: {
-    transition: { staggerChildren: 0.12 },
-  },
-};
-
-const cardVariants = {
-  hidden: { opacity: 0, y: 40 },
-  visible: {
-    opacity: 1,
-    y: 0,
-    transition: { duration: 0.6, ease: [0.22, 1, 0.36, 1] },
-  },
-};
-
 const fadeUp = {
-  hidden: { opacity: 0, y: 30 },
+  hidden: { opacity: 0, y: 24 },
   visible: (i = 0) => ({
     opacity: 1,
     y: 0,
-    transition: { duration: 0.6, delay: i * 0.1, ease: [0.22, 1, 0.36, 1] },
+    transition: { delay: i * 0.06, duration: 0.45, ease: [0.16, 1, 0.3, 1] },
   }),
 };
 
-/* ------------------------------------------------------------------ */
-/*  Feature Card                                                       */
-/* ------------------------------------------------------------------ */
-
-function FeatureCard({ feature, index }) {
-  const Icon = feature.icon;
-
-  return (
-    <motion.div
-      variants={cardVariants}
-      className={`feature-card relative overflow-hidden rounded-2xl p-8 md:p-10 transition-all duration-300 ${
-        feature.accent
-          ? 'bg-brand-orange/5 dark:bg-brand-orange/[0.07]'
-          : ''
-      }`}
-    >
-      {/* Decorative gradient blob */}
-      <div
-        className="pointer-events-none absolute -right-16 -top-16 h-48 w-48 rounded-full opacity-[0.04]"
-        style={{
-          background:
-            index % 2 === 0
-              ? 'radial-gradient(circle, #FF5B06 0%, transparent 70%)'
-              : 'radial-gradient(circle, #0C1E29 0%, transparent 70%)',
-        }}
-      />
-
-      {/* Icon */}
-      <div className="mb-6 flex h-14 w-14 items-center justify-center rounded-xl bg-brand-orange/10 text-brand-orange dark:bg-brand-orange/20">
-        <Icon className="h-7 w-7" />
-      </div>
-
-      {/* Title */}
-      <h3 className="mb-3 text-xl font-bold text-brand-navy dark:text-white md:text-2xl">
-        {feature.title}
-      </h3>
-
-      {/* Description */}
-      <p className="mb-6 leading-relaxed text-gray-600 dark:text-gray-400">
-        {feature.description}
-      </p>
-
-      {/* Bullet points */}
-      <ul className="space-y-2.5">
-        {feature.bullets.map((point, i) => (
-          <li key={i} className="flex items-start gap-2.5 text-sm text-gray-700 dark:text-gray-300">
-            <HiCheckCircle className="mt-0.5 h-5 w-5 flex-shrink-0 text-brand-orange" />
-            <span>{point}</span>
-          </li>
-        ))}
-      </ul>
-    </motion.div>
-  );
-}
-
-/* ------------------------------------------------------------------ */
-/*  Page Component                                                     */
-/* ------------------------------------------------------------------ */
-
 export default function Features() {
-  return (
-    <main className="overflow-hidden">
-      {/* ============================================================ */}
-      {/*  HERO                                                        */}
-      {/* ============================================================ */}
-      <section className="relative bg-gradient-to-b from-brand-grayBg to-white py-24 dark:from-brand-navyDeep dark:to-brand-navyDark md:py-32">
-        {/* Ambient glow */}
-        <div className="pointer-events-none absolute inset-0 overflow-hidden">
-          <div className="absolute left-1/2 top-0 h-[600px] w-[900px] -translate-x-1/2 -translate-y-1/2 rounded-full bg-brand-orange/10 blur-[120px] dark:bg-brand-orange/5" />
-        </div>
+  const [selectedCategory, setSelectedCategory] = useState('all');
 
-        <div className="container relative mx-auto max-w-4xl px-4 text-center">
+  const filteredFeatures =
+    selectedCategory === 'all'
+      ? features
+      : features.filter((f) => f.category === selectedCategory);
+
+  return (
+    <main className="min-h-screen overflow-hidden">
+      {/* Hero */}
+      <section className="relative bg-grid-pattern py-16 md:py-24 border-b border-slate-200/70 dark:border-slate-800">
+        <div className="max-w-4xl mx-auto px-4 text-center space-y-5">
           <motion.span
-            initial="hidden"
-            animate="visible"
-            variants={fadeUp}
-            custom={0}
+            initial={{ opacity: 0, y: 12 }}
+            animate={{ opacity: 1, y: 0 }}
             className="section-badge"
           >
+            <HiSparkles className="w-3.5 h-3.5" />
             Platform Features
           </motion.span>
 
           <motion.h1
-            initial="hidden"
-            animate="visible"
-            variants={fadeUp}
-            custom={1}
-            className="section-heading mt-6"
+            initial={{ opacity: 0, y: 18 }}
+            animate={{ opacity: 1, y: 0 }}
+            transition={{ delay: 0.08 }}
+            className="section-heading"
           >
-            Everything You Need to{' '}
-            <span className="gradient-text">Manage Construction</span>
+            Powerful Tools for{' '}
+            <span className="gradient-text">Modern Construction Teams</span>
           </motion.h1>
 
           <motion.p
-            initial="hidden"
-            animate="visible"
-            variants={fadeUp}
-            custom={2}
-            className="section-subheading mx-auto mt-6 max-w-2xl"
+            initial={{ opacity: 0, y: 18 }}
+            animate={{ opacity: 1, y: 0 }}
+            transition={{ delay: 0.14 }}
+            className="section-subheading mx-auto"
           >
-            Haajari Manager brings attendance, payroll, site management, AI analytics,
-            and workforce tools into one powerful platform — designed
-            specifically for the construction industry.
+            Haajari Manager brings attendance, payroll, site control, Ask HAI AI, and workforce management into one real-time platform built specifically for Indian sites.
           </motion.p>
-        </div>
-      </section>
 
-      {/* ============================================================ */}
-      {/*  FEATURE GRID                                                */}
-      {/* ============================================================ */}
-      <section className="relative bg-white py-20 dark:bg-brand-navyDark md:py-28">
-        <div className="container mx-auto max-w-6xl px-4">
-          <motion.div
-            variants={containerVariants}
-            initial="hidden"
-            whileInView="visible"
-            viewport={{ once: true, amount: 0.05 }}
-            className="grid gap-8 md:grid-cols-2"
-          >
-            {features.map((feature, index) => (
-              <FeatureCard key={feature.title} feature={feature} index={index} />
+          {/* Category Filter Pills */}
+          <div className="flex flex-wrap justify-center gap-2.5 pt-4">
+            {categories.map((cat) => (
+              <button
+                key={cat.id}
+                onClick={() => setSelectedCategory(cat.id)}
+                className={`px-4 py-2 rounded-full text-xs font-bold transition-all ${
+                  selectedCategory === cat.id
+                    ? 'bg-brand-orange text-white shadow-md shadow-brand-orange/25'
+                    : 'bg-white dark:bg-slate-800 text-slate-600 dark:text-slate-300 border border-slate-200 dark:border-slate-700 hover:border-brand-orange/40'
+                }`}
+              >
+                {cat.label}
+              </button>
             ))}
-          </motion.div>
+          </div>
         </div>
       </section>
 
-      {/* ============================================================ */}
-      {/*  BOTTOM CTA                                                  */}
-      {/* ============================================================ */}
-      <section className="relative bg-gradient-to-b from-white to-brand-grayBg py-24 dark:from-brand-navyDark dark:to-brand-navyDeep md:py-32">
-        {/* Ambient glow */}
-        <div className="pointer-events-none absolute inset-0 overflow-hidden">
-          <div className="absolute bottom-0 left-1/2 h-[500px] w-[800px] -translate-x-1/2 translate-y-1/3 rounded-full bg-brand-orange/10 blur-[100px] dark:bg-brand-orange/5" />
+      {/* Feature Grid */}
+      <section className="py-16 md:py-24">
+        <div className="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
+          <div className="grid gap-7 md:grid-cols-2">
+            {filteredFeatures.map((feature, index) => {
+              const Icon = feature.icon;
+              return (
+                <motion.div
+                  key={feature.title}
+                  initial="hidden"
+                  whileInView="visible"
+                  viewport={{ once: true, margin: '-40px' }}
+                  custom={index}
+                  variants={fadeUp}
+                  className="feature-card flex flex-col justify-between"
+                >
+                  <div>
+                    <div className="flex items-center gap-4 mb-4">
+                      <div className="w-12 h-12 rounded-2xl bg-brand-orange/10 text-brand-orange flex items-center justify-center shrink-0">
+                        <Icon className="w-6 h-6" />
+                      </div>
+                      <h2 className="text-xl font-extrabold text-brand-navy dark:text-white">
+                        {feature.title}
+                      </h2>
+                    </div>
+
+                    <p className="text-sm text-slate-600 dark:text-slate-300 leading-relaxed mb-5">
+                      {feature.description}
+                    </p>
+
+                    <ul className="space-y-2.5 border-t border-slate-200/70 dark:border-slate-700/60 pt-4">
+                      {feature.bullets.map((b) => (
+                        <li
+                          key={b}
+                          className="flex items-start gap-2.5 text-xs sm:text-sm text-slate-600 dark:text-slate-300"
+                        >
+                          <HiCheckCircle className="w-4 h-4 text-brand-orange shrink-0 mt-0.5" />
+                          <span>{b}</span>
+                        </li>
+                      ))}
+                    </ul>
+                  </div>
+                </motion.div>
+              );
+            })}
+          </div>
         </div>
+      </section>
 
-        <div className="container relative mx-auto max-w-3xl px-4 text-center">
-          <motion.h2
-            initial="hidden"
-            whileInView="visible"
-            viewport={{ once: true, amount: 0.5 }}
-            variants={fadeUp}
-            custom={0}
-            className="text-3xl font-bold text-brand-navy dark:text-white md:text-4xl lg:text-5xl"
-          >
-            Ready to Get{' '}
-            <span className="gradient-text">Started?</span>
-          </motion.h2>
-
-          <motion.p
-            initial="hidden"
-            whileInView="visible"
-            viewport={{ once: true, amount: 0.5 }}
-            variants={fadeUp}
-            custom={1}
-            className="mx-auto mt-6 max-w-xl text-lg text-gray-600 dark:text-gray-400"
-          >
-            Built for contractors, site supervisors, and builders who want to
-            streamline their construction management with Haajari Manager.
-          </motion.p>
-
-          <motion.div
-            initial="hidden"
-            whileInView="visible"
-            viewport={{ once: true, amount: 0.5 }}
-            variants={fadeUp}
-            custom={2}
-            className="mt-10 flex flex-col items-center justify-center gap-4 sm:flex-row"
-          >
-            <Link to="/contact" className="btn-primary group inline-flex items-center gap-2">
-              Get In Touch
-              <HiArrowRight className="transition-transform duration-300 group-hover:translate-x-1" />
-            </Link>
+      {/* Bottom CTA */}
+      <section className="py-16 md:py-24 bg-white dark:bg-brand-navyDark/40 border-t border-slate-200/70 dark:border-slate-800">
+        <div className="max-w-3xl mx-auto px-4 text-center space-y-6">
+          <h2 className="section-heading">
+            Ready to Get <span className="gradient-text">Started?</span>
+          </h2>
+          <p className="section-subheading mx-auto">
+            Built for contractors, site supervisors, and builders who want to streamline their construction management with Haajari Manager.
+          </p>
+          <div className="flex flex-wrap items-center justify-center gap-4 pt-2">
+            <a
+              href="https://play.google.com/store/apps/details?id=com.haajari.app"
+              target="_blank"
+              rel="noopener noreferrer"
+              className="btn-primary"
+            >
+              <FaGooglePlay className="w-4 h-4" />
+              <span>Download on Google Play</span>
+            </a>
             <Link to="/pricing" className="btn-outline">
-              View Pricing
+              <span>View Pricing</span>
+              <HiArrowRight className="w-4 h-4" />
             </Link>
-          </motion.div>
+          </div>
         </div>
       </section>
     </main>

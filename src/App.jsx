@@ -1,28 +1,33 @@
-import React from 'react';
+import React, { Suspense, lazy } from 'react';
 import { HashRouter as Router, Routes, Route } from 'react-router-dom';
 import { HelmetProvider, Helmet } from 'react-helmet-async';
 import { ThemeProvider } from './context/ThemeContext';
 import Layout from './components/Layout';
 
-// Main Pages
-import Home from './pages/Home';
-import Features from './pages/Features';
-import About from './pages/About';
-import Screenshots from './pages/Screenshots';
-import Pricing from './pages/Pricing';
-import Contact from './pages/Contact';
+// Lazy-loaded pages for clean code-splitting
+const Home = lazy(() => import('./pages/Home'));
+const Features = lazy(() => import('./pages/Features'));
+const About = lazy(() => import('./pages/About'));
+const Screenshots = lazy(() => import('./pages/Screenshots'));
+const Pricing = lazy(() => import('./pages/Pricing'));
+const Contact = lazy(() => import('./pages/Contact'));
+const HelpCenter = lazy(() => import('./pages/HelpCenter'));
+const Blog = lazy(() => import('./pages/Blog'));
+const BlogPost = lazy(() => import('./pages/BlogPost'));
+const QuickHelp = lazy(() => import('./pages/QuickHelp'));
+const PrivacyPolicy = lazy(() => import('./pages/PrivacyPolicy'));
+const TermsConditions = lazy(() => import('./pages/TermsConditions'));
+const AccountDeletion = lazy(() => import('./pages/AccountDeletion'));
+const NotFound = lazy(() => import('./pages/NotFound'));
 
-// Support & Resources Pages (Footer Only)
-import HelpCenter from './pages/HelpCenter';
-import Blog from './pages/Blog';
-import BlogPost from './pages/BlogPost';
-import QuickHelp from './pages/QuickHelp';
-import PrivacyPolicy from './pages/PrivacyPolicy';
-import TermsConditions from './pages/TermsConditions';
-import AccountDeletion from './pages/AccountDeletion';
-
-// Utilities
-import NotFound from './pages/NotFound';
+const PageLoader = () => (
+  <div className="min-h-[60vh] flex items-center justify-center">
+    <div className="flex flex-col items-center gap-3">
+      <div className="w-10 h-10 rounded-full border-4 border-brand-orange/20 border-t-brand-orange animate-spin" />
+      <p className="text-xs font-semibold text-slate-400">Loading Haajari Manager...</p>
+    </div>
+  </div>
+);
 
 function App() {
   return (
@@ -36,27 +41,24 @@ function App() {
             <meta name="robots" content="index, follow" />
           </Helmet>
           <Layout>
-            <Routes>
-              {/* Main Routes (Navbar) */}
-              <Route path="/" element={<Home />} />
-              <Route path="/features" element={<Features />} />
-              <Route path="/about" element={<About />} />
-              <Route path="/screenshots" element={<Screenshots />} />
-              <Route path="/pricing" element={<Pricing />} />
-              <Route path="/contact" element={<Contact />} />
-
-              {/* Support & Resources (Footer Only) */}
-              <Route path="/help-center" element={<HelpCenter />} />
-              <Route path="/blog" element={<Blog />} />
-              <Route path="/blog/:id" element={<BlogPost />} />
-              <Route path="/quick-help" element={<QuickHelp />} />
-              <Route path="/privacy" element={<PrivacyPolicy />} />
-              <Route path="/terms" element={<TermsConditions />} />
-              <Route path="/delete-account" element={<AccountDeletion />} />
-
-              {/* Catch-all */}
-              <Route path="*" element={<NotFound />} />
-            </Routes>
+            <Suspense fallback={<PageLoader />}>
+              <Routes>
+                <Route path="/" element={<Home />} />
+                <Route path="/features" element={<Features />} />
+                <Route path="/about" element={<About />} />
+                <Route path="/screenshots" element={<Screenshots />} />
+                <Route path="/pricing" element={<Pricing />} />
+                <Route path="/contact" element={<Contact />} />
+                <Route path="/help-center" element={<HelpCenter />} />
+                <Route path="/blog" element={<Blog />} />
+                <Route path="/blog/:id" element={<BlogPost />} />
+                <Route path="/quick-help" element={<QuickHelp />} />
+                <Route path="/privacy" element={<PrivacyPolicy />} />
+                <Route path="/terms" element={<TermsConditions />} />
+                <Route path="/delete-account" element={<AccountDeletion />} />
+                <Route path="*" element={<NotFound />} />
+              </Routes>
+            </Suspense>
           </Layout>
         </Router>
       </ThemeProvider>
